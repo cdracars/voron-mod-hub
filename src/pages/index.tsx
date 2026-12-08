@@ -30,36 +30,27 @@ const PRINTER_KEYS: PrinterKey[] = ["v0", "v0_1", "v1_8", "v2_4", "trident"];
 export default function Home({ mods, lastUpdated }: HomeProps) {
   const router = useRouter();
   const { isReady, pathname, replace } = router;
-  const initialQuery = useMemo(() => {
-    if (typeof window === "undefined") {
-      return { search: "", printers: [] as PrinterKey[], sortBy: "recent" as SortOption, queryString: "" };
-    }
+  const [search, setSearch] = useState("");
+  const [selectedPrinters, setSelectedPrinters] = useState<PrinterKey[]>([]);
+  const [sortBy, setSortBy] = useState<SortOption>("recent");
+  const [queryLoaded, setQueryLoaded] = useState(false);
+  useEffect(() => {
+    if (!isReady) return;
+    // Read the URL after hydration so the first client render matches the static HTML.
     const params = new URLSearchParams(window.location.search);
-    const searchValue = params.get("q") ?? "";
-    const sortParam = params.get("sort");
-    const sortValue: SortOption =
-      sortParam === "title" || sortParam === "creator" || sortParam === "recent" ? (sortParam as SortOption) : "recent";
-    const printersParam = params.get("printers");
-    const parsedPrinters = printersParam
-      ? printersParam
-          .split(",")
-          .map((value) => value.trim())
-          .filter((value): value is PrinterKey => PRINTER_KEYS.includes(value as PrinterKey))
-      : [];
-    return {
-      search: searchValue,
-      printers: parsedPrinters,
-      sortBy: sortValue,
-      queryString: params.toString(),
-    };
-  }, []);
-  const [search, setSearch] = useState(initialQuery.search);
-  const [selectedPrinters, setSelectedPrinters] = useState<PrinterKey[]>(initialQuery.printers);
-  const [sortBy, setSortBy] = useState<SortOption>(initialQuery.sortBy);
+    const sort = params.get("sort");
+    // One hydration pass synchronizes static HTML with external URL state.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSearch(params.get("q") ?? "");
+    setSortBy(sort === "title" || sort === "creator" ? sort : "recent");
+    setSelectedPrinters((params.get("printers") ?? "").split(",")
+      .filter((value): value is PrinterKey => PRINTER_KEYS.includes(value as PrinterKey)));
+    setQueryLoaded(true);
+  }, [isReady]);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
-  const lastQueryStringRef = useRef(initialQuery.queryString);
+  const lastQueryStringRef = useRef("");
   const filteredMods = useMemo(() => {
     const normalizedSearch = search.trim().toLowerCase();
 
@@ -111,6 +102,13 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
     setVisibleCount(PAGE_SIZE);
   };
 
+  const clearFilters = () => {
+    setSearch("");
+    setSelectedPrinters([]);
+    setSortBy("recent");
+    setVisibleCount(PAGE_SIZE);
+  };
+
   useEffect(() => {
     if (!hasMore) return;
     if (typeof window === "undefined" || typeof IntersectionObserver === "undefined") return;
@@ -139,7 +137,7 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
   };
 
   useEffect(() => {
-    if (!isReady) return;
+    if (!isReady || !queryLoaded) return;
     const params = new URLSearchParams();
     if (search.trim()) params.set("q", search.trim());
     if (selectedPrinters.length) params.set("printers", selectedPrinters.join(","));
@@ -157,7 +155,7 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
       undefined,
       { shallow: true, scroll: false },
     );
-  }, [isReady, pathname, replace, search, selectedPrinters, sortBy]);
+  }, [isReady, queryLoaded, pathname, replace, search, selectedPrinters, sortBy]);
 
   return (
     <>
@@ -203,39 +201,14 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
           <path className="octo-body" d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.6 C171.4,40.6 176.1,42.5 178.8,56.2 C183.8,58.6 187.2,61.8 189.8,65.4 C203.1,64.1 206.7,69.9 206.7,69.9 C203.7,78.2 197.8,81.0 196.1,81.4 C196.4,87.8 194.4,93.4 189.8,98.1 C173.7,114.2 159.5,107.5 149.9,99.4 C150.1,101.8 149.3,104.9 146.9,108.1 L133.0,121.9 C131.9,123.0 133.3,126.8 133.4,126.8 Z" />
         </svg>
       </a>
-      <main className="min-h-screen bg-gradient-to-b from-zinc-50 via-white to-zinc-100 px-4 py-10 text-zinc-900 dark:from-black dark:via-zinc-900 dark:to-black sm:px-8">
-        <div className="mx-auto flex w-full max-w-screen-2xl flex-col gap-10">
-          <header className="flex flex-col gap-6 rounded-3xl border border-white/10 bg-gradient-to-r from-zinc-900 via-zinc-800 to-emerald-800 p-8 text-white shadow-xl">
-            <div className="flex items-start gap-4 sm:gap-5">
-              <Image
-                src="favicon.svg"
-                alt="Voron Mod Hub mark"
-                width={56}
-                height={56}
-                priority
-                className="mt-1 size-12 shrink-0 sm:size-14"
-              />
-              <div className="flex flex-col gap-3">
-                <p className="text-sm uppercase tracking-[0.3em] text-emerald-300">Voron Mod Hub</p>
-                <h1 className="text-4xl font-semibold leading-tight sm:text-5xl">
-                  Browse Voron community mods in one searchable catalog
-                </h1>
-                <p className="max-w-2xl text-base text-white/80">
-                  This independent browser makes the community-maintained VoronUsers catalog easier to search and filter.
-                  Browse by mod name, creator, description, or supported printer family, then open the original listing for
-                  its full details.
-                </p>
-              </div>
-            </div>
-            <div className="flex flex-wrap gap-6 text-sm text-white/80">
-              <div>
-                <p className="text-3xl font-bold text-white">{mods.length.toLocaleString()}</p>
-                <p>Total mods tracked</p>
-              </div>
-              <div>
-                <p className="text-3xl font-bold text-white">{filteredMods.length.toLocaleString()}</p>
-                <p>Matching current filters</p>
-              </div>
+      <main className="min-h-screen bg-zinc-950 px-4 py-6 text-zinc-100 sm:px-8 sm:py-8">
+        <div className="mx-auto flex w-full max-w-screen-2xl flex-col gap-6">
+          <header className="catalog-header">
+            <Image src="favicon.svg" alt="" width={48} height={48} priority className="size-12 shrink-0" />
+            <div>
+              <p className="catalog-eyebrow">VORON MOD HUB</p>
+              <h1>Find a mod that fits your Voron.</h1>
+              <p className="catalog-intro">An unofficial, community-built index of the VoronUsers catalog.</p>
             </div>
           </header>
 
@@ -244,6 +217,7 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
             onSearchChange={handleSearchChange}
             activePrinters={selectedPrinters}
             onTogglePrinter={handleTogglePrinter}
+            onClearFilters={clearFilters}
             sortBy={sortBy}
             onSortChange={handleSortChange}
             totalMods={mods.length}
@@ -251,10 +225,10 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
             lastUpdated={lastUpdated}
           />
 
-          <ModGrid mods={visibleMods} />
+          <ModGrid mods={visibleMods} onClearFilters={clearFilters} />
 
           <div className="flex flex-col items-center gap-4">
-            <p className="text-sm text-zinc-600 dark:text-zinc-400">
+            <p className="text-sm text-zinc-400">
               Showing {visibleMods.length} of {filteredMods.length} matching mods
             </p>
             {hasMore ? (
@@ -262,7 +236,7 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
                 <button
                   type="button"
                   onClick={loadMore}
-                  className="rounded-full border border-white/30 px-6 py-2 text-sm font-semibold text-white hover:border-emerald-400 hover:text-emerald-200 dark:border-zinc-700 dark:text-zinc-200 dark:hover:border-emerald-400"
+                  className="rounded-full bg-emerald-500 px-6 py-2 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300"
                 >
                   Load more
                 </button>
@@ -272,14 +246,13 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
               <div className="h-1 w-full" aria-hidden />
             )}
           </div>
-
           <section
             aria-labelledby="catalog-notes-heading"
-            className="mx-auto w-full max-w-3xl border-t border-zinc-300/70 py-8 text-sm leading-6 text-zinc-700 dark:border-zinc-800 dark:text-zinc-300"
+            className="mx-auto w-full max-w-3xl border-t border-zinc-800 py-8 text-sm leading-6 text-zinc-400"
           >
             <h2
               id="catalog-notes-heading"
-              className="mb-2 text-lg font-semibold text-zinc-900 dark:text-zinc-100"
+              className="mb-2 text-lg font-semibold text-zinc-100"
             >
               About the catalog and compatibility
             </h2>

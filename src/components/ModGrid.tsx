@@ -3,13 +3,21 @@ import { ModCard } from "./ModCard";
 
 interface ModGridProps {
   mods: Mod[];
+  onClearFilters: () => void;
 }
 
-export function ModGrid({ mods }: ModGridProps) {
+export function ModGrid({ mods, onClearFilters }: ModGridProps) {
   if (mods.length === 0) {
     return (
-      <div className="rounded-3xl border border-dashed border-zinc-300 bg-white/80 p-8 text-center text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900/70 dark:text-zinc-300">
-        No mods match the current filters. Try widening your search.
+      <div className="rounded-2xl border border-dashed border-zinc-700 bg-zinc-900 p-8 text-center text-zinc-300">
+        <p>No mods match the current filters.</p>
+        <button
+          type="button"
+          onClick={onClearFilters}
+          className="mt-4 min-h-11 rounded-full bg-emerald-500 px-4 py-2 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300"
+        >
+          Clear filters and show all mods
+        </button>
       </div>
     );
   }

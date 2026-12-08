@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import type { MouseEvent } from "react";
 
 import type { Mod } from "@/lib/types";
 import type { PrinterKey } from "./FilterPanel";
@@ -32,33 +31,16 @@ export function ModCard({ mod }: ModCardProps) {
   const resolvedImage =
     mod.image && !mod.image.startsWith("http") ? `${basePath}${mod.image}` : mod.image;
 
-  const openExternal = (url?: string) => {
-    if (!url || typeof window === "undefined") return;
-    window.open(url, "_blank", "noopener,noreferrer");
-  };
-
-  const handleCreatorClick = (event: MouseEvent<HTMLButtonElement>) => {
-    event.stopPropagation();
-    event.preventDefault();
-    openExternal(mod.authorSlug ? `https://github.com/${mod.authorSlug}` : undefined);
-  };
-
-  const handleReadmeClick = (event: MouseEvent<HTMLButtonElement>) => {
-    event.stopPropagation();
-    event.preventDefault();
-    openExternal(mod.readmeUrl);
-  };
-
   return (
-    <article>
-      <Link
-        href={mod.link}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-white/90 shadow-sm transition hover:-translate-y-1 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 dark:bg-zinc-900/70"
-      >
+    <article className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900 shadow-sm transition hover:-translate-y-1 hover:border-emerald-700 hover:shadow-lg">
         <div className="flex flex-col gap-3 p-5">
-          <div className="relative -mx-1 -mt-1 overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/40">
+          <Link
+            href={mod.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Open ${mod.title} on GitHub`}
+            className="relative -mx-1 -mt-1 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+          >
             {resolvedImage ? (
               <Image
                 src={resolvedImage}
@@ -87,46 +69,55 @@ export function ModCard({ mod }: ModCardProps) {
                 <span className="text-xs font-medium uppercase tracking-wide">No preview</span>
               </div>
             )}
-          </div>
+          </Link>
           <div>
             {mod.authorSlug ? (
-              <button
-                type="button"
-                onClick={handleCreatorClick}
-                className="text-xs uppercase tracking-wide text-emerald-600 underline-offset-2 hover:text-emerald-400 hover:underline dark:text-emerald-300"
+              <a
+                href={`https://github.com/${mod.authorSlug}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs uppercase tracking-wide text-emerald-300 underline-offset-2 hover:text-emerald-200 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
               >
                 {mod.creator}
-              </button>
+              </a>
             ) : (
-              <p className="text-xs uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+              <p className="text-xs uppercase tracking-wide text-zinc-400">
                 {mod.creator}
               </p>
             )}
-            <h3 className="mt-1 text-xl font-semibold text-zinc-900 transition group-hover:text-emerald-700 dark:text-white dark:group-hover:text-emerald-300">
-              {mod.title}
+            <h3 className="mt-1 text-xl font-semibold text-white">
+              <Link
+                href={mod.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition hover:text-emerald-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+              >
+                {mod.title}
+              </Link>
             </h3>
             {lastChanged ? (
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">Updated {lastChanged}</p>
+              <p className="text-xs text-zinc-400">Updated {lastChanged}</p>
             ) : null}
           </div>
-          <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+          <p className="text-sm leading-relaxed text-zinc-300">
             {mod.description}
           </p>
           {mod.readmeUrl ? (
             <div>
-              <button
-                type="button"
-                onClick={handleReadmeClick}
-                className="inline-flex items-center gap-1 rounded-full border border-zinc-300 px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-emerald-600 transition hover:border-emerald-400 hover:text-emerald-400 dark:border-zinc-600 dark:text-emerald-300"
+              <a
+                href={mod.readmeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 rounded-full border border-zinc-600 min-h-11 px-3 py-2 text-xs font-semibold uppercase tracking-wide text-emerald-300 transition hover:border-emerald-400 hover:text-emerald-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
               >
-                README
+                Read README
                 <span aria-hidden>↗</span>
-              </button>
+              </a>
             </div>
           ) : null}
         </div>
 
-        <div className="mt-2 flex flex-col gap-4 border-t border-white/10 p-5 pt-4">
+        <div className="mt-2 flex flex-col gap-4 border-t border-zinc-800 p-5 pt-4">
           <div className="flex flex-wrap gap-2">
             {COMPATIBILITY_ORDER.map(({ key, label }) => {
               const status = mod.compatibility[key];
@@ -143,12 +134,16 @@ export function ModCard({ mod }: ModCardProps) {
             })}
           </div>
 
-          <span className="inline-flex items-center justify-center gap-2 rounded-2xl bg-zinc-900 px-4 py-2 text-sm font-semibold text-white transition group-hover:bg-emerald-600 dark:bg-emerald-600">
-            View on GitHub
-            <span aria-hidden>→</span>
-          </span>
+          <Link
+            href={mod.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 min-h-11 px-4 py-2 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300"
+          >
+            Open repository
+            <span aria-hidden>↗</span>
+          </Link>
         </div>
-      </Link>
     </article>
   );
 }
