@@ -7,7 +7,7 @@ Voron Mod Hub is a static Next.js experience for browsing the community-maintain
 - ⚡️ **Instant filtering** – search by title, creator, or description and filter by core printer families completely on the client.
 - 📦 **Static export ready** – `npm run build:static` emits an `out/` folder that deploys directly to GitHub Pages.
 - 🚀 **Daily rebuilds** – a GitHub Actions workflow (push, schedule, manual) refreshes the data, commits it when necessary, builds, and deploys.
-- 🖼 **Automatic previews** – nightly builds try to grab the first image from each mod’s README so cards feel more visual without any manual curation.
+- 🖼 **Automatic previews** – nightly builds reuse declared image assets, README images, or a checked-in fallback; they do not generate CAD renders.
 - ☀️ **Theme + permalinked filters** – visitors can toggle light/dark/system modes and share URLs (`?q=query&printers=v2_4`) that restore search/filter state automatically.
 
 ## Project Structure
@@ -34,6 +34,7 @@ npm install
 npm run parse       # Fetch & rebuild public/mods.json
 npm run dev         # Start Next.js on http://localhost:3000
 npm run lint        # ESLint with Next.js config
+npm test            # Preview-import regression tests (no network)
 npm run build       # Production build (SSR)
 npm run build:static  # Build + export to ./out for GitHub Pages
 npm run smoke       # Lint + static build (matches CI smoke step)
@@ -42,8 +43,9 @@ npm run smoke       # Lint + static build (matches CI smoke step)
 ### Data Refresh Details
 1. `scripts/parseReadme.ts` downloads `printer_mods/README.md` (override with `VORON_USERS_README_URL`).
 2. The script walks the markdown table, carries forward blank creator cells, infers compatibility flags for the five primary printer families, and stores the result in `public/mods.json` with a `lastUpdated` timestamp.
-3. GIF previews are cached as JPGs in `public/mod-images/` with metadata recorded in `data/imageCache.json` so subsequent runs only refetch changed mods.
-4. The Next.js page reads `public/mods.json` at build time via `getStaticProps` and hydrates the client-side filters.
+3. The importer uses the upstream repository tree to find each mod’s README with its actual filename and case. It prefers images from `.metadata.yml`, then images in the README, then a verified image already in the mod folder. Repository assets and GitHub attachments are checked before selection; other external README image URLs are linked as-is.
+4. A versioned cache reuses successful choices when the relevant source files have not changed. Missing previews are retried on future runs. Trusted GIFs may be cached as JPGs in `public/mod-images/`.
+5. The Next.js page reads `public/mods.json` at build time via `getStaticProps` and hydrates the client-side filters. To audit one upstream snapshot in a scratch directory, set `VORON_USERS_REVISION` to the VoronUsers Git commit SHA.
 
 ### GitHub Pages Workflow
 `.github/workflows/build.yml` runs on pushes to `main`, on a nightly cron (`0 0 * * *`), and manually:

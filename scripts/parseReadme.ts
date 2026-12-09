@@ -5,17 +5,15 @@ import { createHash } from "crypto";
 import sharp from "sharp";
 
 import type { Compatibility, Mod, ModsData } from "@/lib/types";
+import { fetchModSources, findPreview, isTrustedImageUrl, rawUrl, readmeLink, REVISION, sourceKey } from "./previewSources";
 
 const README_URL =
   process.env.VORON_USERS_README_URL ??
-  "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/README.md";
+  rawUrl("printer_mods/README.md");
 
-const MOD_BASE_URL = "https://github.com/VoronDesign/VoronUsers/tree/master/printer_mods";
-const MOD_BLOB_BASE_URL = "https://github.com/VoronDesign/VoronUsers/blob/master/printer_mods";
-const RAW_BASE_URL = "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods";
-const README_FILENAME = "README.md";
+const MOD_BASE_URL = `https://github.com/VoronDesign/VoronUsers/tree/${encodeURIComponent(REVISION)}/printer_mods`;
 const IMAGE_FETCH_CONCURRENCY = 8;
-const IMAGE_EXTENSIONS = [".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".svg"];
+const PREVIEW_CACHE_VERSION = 2;
 const MOD_IMAGE_DIR = path.join(process.cwd(), "public", "mod-images");
 const IMAGE_CACHE_PATH = path.join(process.cwd(), "data", "imageCache.json");
 
@@ -49,15 +47,16 @@ async function fileExists(filePath: string) {
 }
 
 async function downloadBuffer(url: string) {
-  const response = await fetch(url);
+  const response = await fetch(url, { signal: AbortSignal.timeout(8_000) });
   if (!response.ok) return undefined;
   const arrayBuffer = await response.arrayBuffer();
   return Buffer.from(arrayBuffer);
 }
 
 type ImageCacheEntry = {
-  image: string | null;
-  lastChanged?: string;
+  image: string;
+  sourceKey: string;
+  version: number;
 };
 
 type ImageCache = Record<string, ImageCacheEntry>;
@@ -77,7 +76,7 @@ async function saveImageCache(cache: ImageCache) {
 }
 
 async function fetchReadme() {
-  const response = await fetch(README_URL);
+  const response = await fetch(README_URL, { signal: AbortSignal.timeout(20_000) });
   if (!response.ok) {
     throw new Error(`Failed to fetch README: ${response.status} ${response.statusText}`);
   }
@@ -112,56 +111,29 @@ function extractLink(cell: string) {
   const normalized = rawLink.replace(/^\.\//, "");
   const isExternal = /^https?:\/\//i.test(normalized);
   const link = isExternal ? normalized : `${MOD_BASE_URL}/${normalized}`;
-  const sourcePath = isExternal ? undefined : normalized;
+  let sourcePath: string | undefined;
+  if (!isExternal) {
+    try {
+      sourcePath = decodeURIComponent(normalized).replace(/\/$/, "");
+    } catch {
+      sourcePath = normalized;
+    }
+  }
   return { title: title.trim(), link, sourcePath };
-}
-
-function stripTitle(url: string) {
-  return url.trim().split(/\s+/)[0];
-}
-
-function isValidImage(url: string) {
-  const target = url.toLowerCase().split(/[?#]/)[0];
-  return IMAGE_EXTENSIONS.some((ext) => target.endsWith(ext));
-}
-
-function resolveImageUrl(url: string, relativePath: string) {
-  const cleaned = stripTitle(url);
-  if (!isValidImage(cleaned)) return undefined;
-  if (/^https?:\/\//i.test(cleaned)) return cleaned;
-  if (cleaned.startsWith("//")) return `https:${cleaned}`;
-  const relative = cleaned.startsWith("./") ? cleaned.slice(2) : cleaned;
-  return new URL(relative, `${RAW_BASE_URL}/${relativePath}/`).href;
-}
-
-function extractFirstImage(markdown: string, relativePath: string) {
-  const markdownImageRegex = /!\[[^\]]*\]\(([^)]+)\)/g;
-  for (const match of markdown.matchAll(markdownImageRegex)) {
-    const candidate = resolveImageUrl(match[1], relativePath);
-    if (candidate) return candidate;
-  }
-
-  const htmlImageRegex = /<img[^>]*src=["']([^"']+)["'][^>]*>/gi;
-  for (const match of markdown.matchAll(htmlImageRegex)) {
-    const candidate = resolveImageUrl(match[1], relativePath);
-    if (candidate) return candidate;
-  }
-
-  return undefined;
 }
 
 async function maybeMaterializeImage(url: string) {
   const normalized = url.toLowerCase().split(/[?#]/)[0];
-  if (!normalized.endsWith(".gif")) return url;
+  if (!normalized.endsWith(".gif") || !isTrustedImageUrl(url)) return url;
 
   await ensureImageDir();
   const filename = `${createHash("md5").update(url).digest("hex")}.jpg`;
   const localPath = path.join(MOD_IMAGE_DIR, filename);
 
   if (!(await fileExists(localPath))) {
-    const buffer = await downloadBuffer(url);
-    if (!buffer) return url;
     try {
+      const buffer = await downloadBuffer(url);
+      if (!buffer) return url;
       const frame = await sharp(buffer).jpeg({ quality: 85 }).toBuffer();
       await fs.writeFile(localPath, frame);
     } catch (error) {
@@ -240,21 +212,11 @@ function parseMods(markdown: string): DraftMod[] {
   return mods;
 }
 
-async function fetchPreviewImage(relativePath: string) {
-  const readmeUrl = `${RAW_BASE_URL}/${relativePath}/${README_FILENAME}`;
-
-  try {
-    const response = await fetch(readmeUrl);
-    if (!response.ok) return undefined;
-    const markdown = await response.text();
-    return extractFirstImage(markdown, relativePath);
-  } catch (error) {
-    console.warn(`Failed to fetch preview image for ${relativePath}`, error);
-    return undefined;
-  }
-}
-
-async function addPreviewImages(mods: DraftMod[], cache: ImageCache) {
+async function addPreviewImages(
+  mods: DraftMod[],
+  cache: ImageCache,
+  sources: Awaited<ReturnType<typeof fetchModSources>>,
+) {
   await ensureImageDir();
   const usedLocalImages = new Set<string>();
   let cacheHits = 0;
@@ -266,37 +228,33 @@ async function addPreviewImages(mods: DraftMod[], cache: ImageCache) {
     await Promise.all(
       batch.map(async (mod) => {
         if (!mod.sourcePath) return;
-        const cacheEntry = cache[mod.sourcePath];
-        if (cacheEntry && cacheEntry.lastChanged === mod.lastChanged) {
-          if (cacheEntry.image) {
-            if (!isLocalImage(cacheEntry.image) || (await fileExists(getLocalImagePath(cacheEntry.image)))) {
-              mod.image = cacheEntry.image;
-              if (isLocalImage(cacheEntry.image)) {
-                usedLocalImages.add(cacheEntry.image);
-              }
-              cacheHits += 1;
-              return;
-            }
-          } else {
-            return;
-          }
+        const source = sources.get(mod.sourcePath);
+        if (!source) return;
+        const key = sourceKey(source);
+        const entry = cache[mod.sourcePath];
+        if (entry?.version === PREVIEW_CACHE_VERSION && entry.sourceKey === key && entry.image &&
+            (!isLocalImage(entry.image) || (await fileExists(getLocalImagePath(entry.image))))) {
+          mod.image = entry.image;
+          if (isLocalImage(entry.image)) usedLocalImages.add(entry.image);
+          cacheHits += 1;
+          return;
         }
 
-        const image = await fetchPreviewImage(mod.sourcePath);
+        // Do not cache absence: the old negative cache could obscure new previews
+        // and temporary upstream failures for as long as a table date was unchanged.
+        const image = await findPreview(source);
         if (!image) {
-          cache[mod.sourcePath] = { image: null, lastChanged: mod.lastChanged };
+          delete cache[mod.sourcePath];
           return;
         }
 
         downloads += 1;
         const finalImage = await maybeMaterializeImage(image);
-        cache[mod.sourcePath] = { image: finalImage ?? null, lastChanged: mod.lastChanged };
-        if (finalImage) {
-          mod.image = finalImage;
-          if (isLocalImage(finalImage)) {
-            usedLocalImages.add(finalImage);
-            gifConversions += 1;
-          }
+        cache[mod.sourcePath] = { image: finalImage, sourceKey: key, version: PREVIEW_CACHE_VERSION };
+        mod.image = finalImage;
+        if (isLocalImage(finalImage)) {
+          usedLocalImages.add(finalImage);
+          gifConversions += 1;
         }
       }),
     );
@@ -325,16 +283,14 @@ async function cleanupUnusedLocalImages(usedImages: Set<string>) {
 
 async function main() {
   console.log(`Fetching VoronUsers README from ${README_URL}`);
-  const markdown = await fetchReadme();
+  const [markdown, sources] = await Promise.all([fetchReadme(), fetchModSources()]);
   const drafts = parseMods(markdown).sort((a, b) => a.title.localeCompare(b.title));
   const imageCache = await loadImageCache();
-  const { usedLocalImages, stats } = await addPreviewImages(drafts, imageCache);
+  const { usedLocalImages, stats } = await addPreviewImages(drafts, imageCache, sources);
   const mods: Mod[] = drafts.map((draft) => {
     const { sourcePath, ...rest } = draft;
     const repoPath = sourcePath ? `printer_mods/${sourcePath}` : undefined;
-    const readmeUrl = sourcePath
-      ? `${MOD_BLOB_BASE_URL}/${sourcePath}/${README_FILENAME}`
-      : undefined;
+    const readmeUrl = sourcePath ? readmeLink(sources.get(sourcePath)) : undefined;
     return {
       ...rest,
       repoPath,
