@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test:search": "node --import tsx --test scripts/mod-search.test.ts",
     "parse": "tsx scripts/parseReadme.ts",
     "build:static": "next build",
     "smoke": "npm run lint && npm run build:static"

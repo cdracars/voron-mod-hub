@@ -1,7 +1,8 @@
 import type { Compatibility } from "@/lib/types";
+import type { ModSort } from "@/lib/modSearch";
 
 export type PrinterKey = keyof Compatibility;
-export type SortOption = "title" | "creator" | "recent";
+export type SortOption = ModSort;
 
 const PRINTER_LABELS: Record<PrinterKey, string> = {
   v0: "Voron V0",
@@ -25,6 +26,7 @@ interface FilterPanelProps {
 }
 
 const sortOptions: { value: SortOption; label: string }[] = [
+  { value: "relevance", label: "Best Match" },
   { value: "title", label: "Title (A-Z)" },
   { value: "creator", label: "Creator (A-Z)" },
   { value: "recent", label: "Recently Updated" },
@@ -50,7 +52,7 @@ export function FilterPanel(props: FilterPanelProps) {
         timeStyle: "short",
       })
     : undefined;
-  const hasActiveFilters = search.trim().length > 0 || activePrinters.length > 0 || sortBy !== "recent";
+  const hasActiveFilters = search.trim().length > 0 || activePrinters.length > 0 || sortBy !== "relevance";
 
   return (
     <section className="filter-panel w-full rounded-2xl border border-zinc-800 bg-zinc-900 p-4 sm:p-5">
