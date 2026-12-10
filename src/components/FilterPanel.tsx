@@ -5,7 +5,12 @@ export type PrinterKey = keyof Compatibility;
 export type SortOption = ModSort;
 
 const PRINTER_LABELS: Record<PrinterKey, string> = {
-  v0: "Voron V0",
+  v0: "Voron V0 family",
+  v0_2: "Voron V0.2",
+  switchwire: "Voron Switchwire",
+  v1_6: "Voron V1.6 (legacy)",
+  v2_1: "Voron V2.1 (legacy)",
+  v2_2: "Voron V2.2 (legacy)",
   v1_8: "Voron V1.8",
   v2_4: "Voron V2.4",
   trident: "Voron Trident",

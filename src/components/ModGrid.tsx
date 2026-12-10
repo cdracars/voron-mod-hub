@@ -25,7 +25,7 @@ export function ModGrid({ mods, onClearFilters }: ModGridProps) {
   return (
     <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
       {mods.map((mod) => (
-        <ModCard key={`${mod.creator}-${mod.title}`} mod={mod} />
+        <ModCard key={mod.repoPath ?? mod.link} mod={mod} />
       ))}
     </div>
   );

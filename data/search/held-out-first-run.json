@@ -1,0 +1,1318 @@
+{
+  "catalogSha256": "e2560b0878095b9f342d40361714591cf36ed556ea54b9a5f56098fd2e656985",
+  "judgmentsSha256": "7df08f0355e5cae9382477ad57b3be77a6473269e50e4ff577ba6d1b86eade14",
+  "scope": "100 manually authored known-item queries. Only the specifically named source mod is judged relevant. Precision@5 uses a fixed denominator of five, including unfilled slots.",
+  "cases": 100,
+  "top1": 99,
+  "precisionAt5": 0.19799999999999962,
+  "recall": 0.99,
+  "meanReciprocalRank": 0.99,
+  "results": [
+    {
+      "query": "1515 led mount",
+      "relevant": [
+        "printer_mods/Jon/1515_led_mount"
+      ],
+      "top5": [
+        "printer_mods/Jon/1515_led_mount"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "10x11 cable chain endcaps",
+      "relevant": [
+        "printer_mods/mjoaris/10x11_Cable_Chain_Endcaps"
+      ],
+      "top5": [
+        "printer_mods/mjoaris/10x11_Cable_Chain_Endcaps"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "relay din rail bracket 2 channel",
+      "relevant": [
+        "printer_mods/ByteChild/2_Channel_Relay_DIN_Rail_Bracket"
+      ],
+      "top5": [
+        "printer_mods/ByteChild/2_Channel_Relay_DIN_Rail_Bracket"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "z tensioners 2 piece",
+      "relevant": [
+        "printer_mods/MasturMynd/V2-2-Piece_Z_Tensioners"
+      ],
+      "top5": [
+        "printer_mods/MasturMynd/V2-2-Piece_Z_Tensioners"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "bedfan backplates 2.4",
+      "relevant": [
+        "printer_mods/Ferdi360/2.4_Bedfan_Backplates"
+      ],
+      "top5": [
+        "printer_mods/Ferdi360/2.4_Bedfan_Backplates"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "2020 aplic cam mount",
+      "relevant": [
+        "printer_mods/techprolet/2020_aplic_cam_mount"
+      ],
+      "top5": [
+        "printer_mods/techprolet/2020_aplic_cam_mount"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "profile covers 20x20mm",
+      "relevant": [
+        "printer_mods/chri.kai.in/20x20mm_Profile_Covers"
+      ],
+      "top5": [
+        "printer_mods/chri.kai.in/20x20mm_Profile_Covers"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "clamping hinges 270",
+      "relevant": [
+        "printer_mods/AlexanderT-Moss/270-Clamping-Hinges"
+      ],
+      "top5": [
+        "printer_mods/AlexanderT-Moss/270-Clamping-Hinges"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "x extrusion endcap 300mm",
+      "relevant": [
+        "printer_mods/sgr33n/300mm-x-extrusion-endcap"
+      ],
+      "top5": [
+        "printer_mods/sgr33n/300mm-x-extrusion-endcap"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "top hat panels clips 3mm",
+      "relevant": [
+        "printer_mods/LoCoCNC/3mm_tophat_panel_parts"
+      ],
+      "top5": [
+        "printer_mods/LoCoCNC/3mm_tophat_panel_parts"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "keystone plugpanel 3x",
+      "relevant": [
+        "printer_mods/khay/V2_3x_Keystone_Plugpanel"
+      ],
+      "top5": [
+        "printer_mods/khay/V2_3x_Keystone_Plugpanel"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "relay under deck mount 4 channel",
+      "relevant": [
+        "printer_mods/samwiseg0/4channel_relay_under_deck_mount"
+      ],
+      "top5": [
+        "printer_mods/samwiseg0/4channel_relay_under_deck_mount"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "fly screen mount 4.3",
+      "relevant": [
+        "printer_mods/jaysuk/4.3_fly_screen_mount"
+      ],
+      "top5": [
+        "printer_mods/jaysuk/4.3_fly_screen_mount"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "fan cover 60mm",
+      "relevant": [
+        "printer_mods/Rhastlyn/60mmFanCover"
+      ],
+      "top5": [
+        "printer_mods/Rhastlyn/60mmFanCover"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "shaft jig 60mm",
+      "relevant": [
+        "printer_mods/Nomsplease/60mm_Shaft_Jig"
+      ],
+      "top5": [
+        "printer_mods/Nomsplease/60mm_Shaft_Jig"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "tempered glass mod 6mm",
+      "relevant": [
+        "printer_mods/Koios/6mm_Glass"
+      ],
+      "top5": [
+        "printer_mods/Koios/6mm_Glass"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "ab dial indicator mount",
+      "relevant": [
+        "printer_mods/teookie/AB_dial_indicator_mount"
+      ],
+      "top5": [
+        "printer_mods/teookie/AB_dial_indicator_mount"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "ab bn after burner 5015",
+      "relevant": [
+        "printer_mods/Badnoob/AB-BN"
+      ],
+      "top5": [
+        "printer_mods/Badnoob/AB-BN"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "adxl345 skirt keystone",
+      "relevant": [
+        "printer_mods/Jon/adxl345_skirt_keystone"
+      ],
+      "top5": [
+        "printer_mods/Jon/adxl345_skirt_keystone"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "adxl345 v0 mount",
+      "relevant": [
+        "printer_mods/xbst_/ADXL345_V0_Mount"
+      ],
+      "top5": [
+        "printer_mods/xbst_/ADXL345_V0_Mount",
+        "printer_mods/Andre/Mini_Afterburner_ADXL345_Mount"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "after burner turbo mod",
+      "relevant": [
+        "printer_mods/maximilian-foerg/AB_Turbo_Mod"
+      ],
+      "top5": [
+        "printer_mods/maximilian-foerg/AB_Turbo_Mod"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "analog timer mount",
+      "relevant": [
+        "printer_mods/al3ph/analog_timer_mount"
+      ],
+      "top5": [
+        "printer_mods/al3ph/analog_timer_mount"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "angry cam usb",
+      "relevant": [
+        "printer_mods/chri.kai.in/Angry_CAM_USB"
+      ],
+      "top5": [
+        "printer_mods/chri.kai.in/Angry_CAM_USB",
+        "printer_mods/jangrewe/Bitter_USB_Cam"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "badge retractor mount",
+      "relevant": [
+        "printer_mods/Ellis/Badge_Retractor_Mount"
+      ],
+      "top5": [
+        "printer_mods/Ellis/Badge_Retractor_Mount"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "ballpoint pen spring din clips",
+      "relevant": [
+        "printer_mods/aeresov/ballpoint-pen-spring-DIN-clips"
+      ],
+      "top5": [
+        "printer_mods/aeresov/ballpoint-pen-spring-DIN-clips"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "belt tension helper",
+      "relevant": [
+        "printer_mods/MSA/V0-Belt-tension-helper"
+      ],
+      "top5": [
+        "printer_mods/MSA/V0-Belt-tension-helper"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "belt tension meter",
+      "relevant": [
+        "printer_mods/Kruppes/Tension_Meter"
+      ],
+      "top5": [
+        "printer_mods/Kruppes/Tension_Meter"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "belt tension wrench",
+      "relevant": [
+        "printer_mods/Hobson318/Belt_Tension_Wrench"
+      ],
+      "top5": [
+        "printer_mods/Hobson318/Belt_Tension_Wrench"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "bitter usb cam",
+      "relevant": [
+        "printer_mods/jangrewe/Bitter_USB_Cam"
+      ],
+      "top5": [
+        "printer_mods/jangrewe/Bitter_USB_Cam"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "bottom panel mag clip",
+      "relevant": [
+        "printer_mods/hernsl/bottom_panel_mag_clip"
+      ],
+      "top5": [
+        "printer_mods/hernsl/bottom_panel_mag_clip"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "bowden fence",
+      "relevant": [
+        "printer_mods/BlueBear/Bowden_Fence"
+      ],
+      "top5": [
+        "printer_mods/BlueBear/Bowden_Fence"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "bowden tube guide",
+      "relevant": [
+        "printer_mods/Galvanic/Bowden_Tube_Guide"
+      ],
+      "top5": [
+        "printer_mods/Galvanic/Bowden_Tube_Guide"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "bruag skirts",
+      "relevant": [
+        "printer_mods/lakai/Bruag_Skirts"
+      ],
+      "top5": [
+        "printer_mods/lakai/Bruag_Skirts"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "btt 24v ups metal din mount",
+      "relevant": [
+        "printer_mods/Oakman/BTT_24V_UPS_Metal_DIN_Mount"
+      ],
+      "top5": [
+        "printer_mods/Oakman/BTT_24V_UPS_Metal_DIN_Mount"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "btt 5160t plus mounts",
+      "relevant": [
+        "printer_mods/Dr-Info/BTT_5160T_Plus_Mounts"
+      ],
+      "top5": [
+        "printer_mods/Dr-Info/BTT_5160T_Plus_Mounts"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "btt octopus din vertical mount",
+      "relevant": [
+        "printer_mods/rsheng118/BTT_octopus_DIN_vertical_mount"
+      ],
+      "top5": [
+        "printer_mods/rsheng118/BTT_octopus_DIN_vertical_mount"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "btt pitft50 v2 mount",
+      "relevant": [
+        "printer_mods/alanho/BTT_PITFT50_v2_Mount"
+      ],
+      "top5": [
+        "printer_mods/alanho/BTT_PITFT50_v2_Mount"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "c17 ext filter hepa carbon",
+      "relevant": [
+        "printer_mods/OboMaker3D/C17-EXT"
+      ],
+      "top5": [
+        "printer_mods/OboMaker3D/C17-EXT"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "c920 low profile mount",
+      "relevant": [
+        "printer_mods/Koios/C920_Mount"
+      ],
+      "top5": [
+        "printer_mods/Koios/C920_Mount"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "c92x psych o shafts mount",
+      "relevant": [
+        "printer_mods/PsychoShaft/C92X_PsycHoShafts_Mount"
+      ],
+      "top5": [],
+      "precisionAt5": 0,
+      "recall": 0,
+      "reciprocalRank": 0,
+      "rank": 0
+    },
+    {
+      "query": "cable management duct",
+      "relevant": [
+        "printer_mods/ryandam/Cable_management_duct"
+      ],
+      "top5": [
+        "printer_mods/ryandam/Cable_management_duct",
+        "printer_mods/davidauvergne/Center_cable_management_duct"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "cable port flush mount skirt",
+      "relevant": [
+        "printer_mods/ppak10/Cable_Port_Flush_Mount_Skirt"
+      ],
+      "top5": [
+        "printer_mods/ppak10/Cable_Port_Flush_Mount_Skirt"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "cable tie din mount",
+      "relevant": [
+        "printer_mods/aeresov/cable_tie_DIN_mount"
+      ],
+      "top5": [
+        "printer_mods/aeresov/cable_tie_DIN_mount"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "cablegator cable comb",
+      "relevant": [
+        "printer_mods/Kyleisah/CableGator"
+      ],
+      "top5": [
+        "printer_mods/Kyleisah/CableGator"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "car hood style bed hinge",
+      "relevant": [
+        "printer_mods/xbst_/Bed_Hinge"
+      ],
+      "top5": [
+        "printer_mods/xbst_/Bed_Hinge"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "center cable management duct",
+      "relevant": [
+        "printer_mods/davidauvergne/Center_cable_management_duct"
+      ],
+      "top5": [
+        "printer_mods/davidauvergne/Center_cable_management_duct"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "chain anchor adxl345 mount mod",
+      "relevant": [
+        "printer_mods/padok/chain_anchor-ADXL345_mount"
+      ],
+      "top5": [
+        "printer_mods/padok/chain_anchor-ADXL345_mount"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "clip on front door frame",
+      "relevant": [
+        "printer_mods/scanlory/clip_on_door_frame"
+      ],
+      "top5": [
+        "printer_mods/scanlory/clip_on_door_frame"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "clippable wago 221 mounts",
+      "relevant": [
+        "printer_mods/BlueBear/Wago_221_mount"
+      ],
+      "top5": [
+        "printer_mods/BlueBear/Wago_221_mount"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "comb inlet",
+      "relevant": [
+        "printer_mods/LoganFraser/ComboInlet"
+      ],
+      "top5": [
+        "printer_mods/LoganFraser/ComboInlet"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "corner cable cover drop holes",
+      "relevant": [
+        "printer_mods/Dr-Info/corner_cable_cover_with_drop_down_holes"
+      ],
+      "top5": [
+        "printer_mods/Dr-Info/corner_cable_cover_with_drop_down_holes"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "corner panel clip cable",
+      "relevant": [
+        "printer_mods/42bios/corner_panel_clip_cable"
+      ],
+      "top5": [
+        "printer_mods/42bios/corner_panel_clip_cable"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "corner panel spool holder",
+      "relevant": [
+        "printer_mods/BladeScraper-Designs/CornerPanel_SpoolHolder"
+      ],
+      "top5": [
+        "printer_mods/BladeScraper-Designs/CornerPanel_SpoolHolder"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "corsair flash voyager gtx din mount",
+      "relevant": [
+        "printer_mods/samwiseg0/voyager_gtx_din_mount"
+      ],
+      "top5": [
+        "printer_mods/samwiseg0/voyager_gtx_din_mount"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "crazy mozzie hf toolhead sb cw2",
+      "relevant": [
+        "printer_mods/gauravmm/crazy_mozzie_cw2"
+      ],
+      "top5": [
+        "printer_mods/gauravmm/crazy_mozzie_cw2"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "creality tool head stealth burner",
+      "relevant": [
+        "printer_mods/strayr/stealthburner_creality_toolhead"
+      ],
+      "top5": [
+        "printer_mods/strayr/stealthburner_creality_toolhead"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "creative live camera mount",
+      "relevant": [
+        "printer_mods/dankeeling/CreativeLiveCameraMount"
+      ],
+      "top5": [
+        "printer_mods/dankeeling/CreativeLiveCameraMount"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "cricut voron logos",
+      "relevant": [
+        "printer_mods/GadgetAngel/Cricut_Voron_Logos"
+      ],
+      "top5": [
+        "printer_mods/GadgetAngel/Cricut_Voron_Logos"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "crossrail",
+      "relevant": [
+        "printer_mods/Fiction/Crossrail"
+      ],
+      "top5": [
+        "printer_mods/Fiction/Crossrail"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "crydom gn terminal guard",
+      "relevant": [
+        "printer_mods/evandepol/Crydom-GN-Guard"
+      ],
+      "top5": [
+        "printer_mods/evandepol/Crydom-GN-Guard"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "cyd screen case",
+      "relevant": [
+        "printer_mods/Reemuson/SW_CYD_Screen_Case"
+      ],
+      "top5": [
+        "printer_mods/Reemuson/SW_CYD_Screen_Case"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "deck panel backpack",
+      "relevant": [
+        "printer_mods/BlueBear/Deck_Panel_Backpack"
+      ],
+      "top5": [
+        "printer_mods/BlueBear/Deck_Panel_Backpack"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "deck panel support clips",
+      "relevant": [
+        "printer_mods/wile-e1/Deck_Panel_Support_Clips"
+      ],
+      "top5": [
+        "printer_mods/wile-e1/Deck_Panel_Support_Clips"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "dial test indicator mount",
+      "relevant": [
+        "printer_mods/arkeet/dti-mount"
+      ],
+      "top5": [
+        "printer_mods/arkeet/dti-mount"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "din mount max31865",
+      "relevant": [
+        "printer_mods/xbst_/Max31865_DIN_Mount"
+      ],
+      "top5": [
+        "printer_mods/xbst_/Max31865_DIN_Mount"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "din mount omron relay",
+      "relevant": [
+        "printer_mods/xbst_/Omron_DIN_Mount"
+      ],
+      "top5": [
+        "printer_mods/xbst_/Omron_DIN_Mount"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "din mount pi 4x relay board",
+      "relevant": [
+        "printer_mods/xbst_/Relay_DIN_Mount"
+      ],
+      "top5": [
+        "printer_mods/xbst_/Relay_DIN_Mount"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "din mount rs 15 5 psu",
+      "relevant": [
+        "printer_mods/Tircown/DIN_mount_RS-15-5"
+      ],
+      "top5": [
+        "printer_mods/Tircown/DIN_mount_RS-15-5"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "din rail 2020 holder",
+      "relevant": [
+        "printer_mods/tameike/DIN_Rail_2020_holder"
+      ],
+      "top5": [
+        "printer_mods/tameike/DIN_Rail_2020_holder"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "din rail skr 90 deg",
+      "relevant": [
+        "printer_mods/tameike/DIN_Rail_SKR_1.3_90deg"
+      ],
+      "top5": [
+        "printer_mods/tameike/DIN_Rail_SKR_1.3_90deg"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "door hinges m3 screws shafts",
+      "relevant": [
+        "printer_mods/mosher/m3_door_hinges"
+      ],
+      "top5": [
+        "printer_mods/mosher/m3_door_hinges"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "double gear ratio z",
+      "relevant": [
+        "printer_mods/ZZP8202/Double_GEAR_ratio_Z"
+      ],
+      "top5": [
+        "printer_mods/ZZP8202/Double_GEAR_ratio_Z"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "ds18b20 sensor mount",
+      "relevant": [
+        "printer_mods/antoinecellerier/ds18b20-sensor-mount"
+      ],
+      "top5": [
+        "printer_mods/antoinecellerier/ds18b20-sensor-mount"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "dual rail installation guide",
+      "relevant": [
+        "printer_mods/geoffreyyoung/dual_rail_guide"
+      ],
+      "top5": [
+        "printer_mods/geoffreyyoung/dual_rail_guide"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "duet 3 3hc din bracket",
+      "relevant": [
+        "printer_mods/DorjeDorf/Duet_3_3HC_Din_Bracket"
+      ],
+      "top5": [
+        "printer_mods/DorjeDorf/Duet_3_3HC_Din_Bracket"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "duet 3 6hc din bracket",
+      "relevant": [
+        "printer_mods/DorjeDorf/Duet_3_6HC_Din_Bracket"
+      ],
+      "top5": [
+        "printer_mods/DorjeDorf/Duet_3_6HC_Din_Bracket"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "duet wifi mount",
+      "relevant": [
+        "printer_mods/Nomsplease/V0_duet_wifi_mount"
+      ],
+      "top5": [
+        "printer_mods/Nomsplease/V0_duet_wifi_mount",
+        "printer_mods/DaGlo/Voron_V0_Duet_2_WiFi_Mounting_Brackets"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "duetzero",
+      "relevant": [
+        "printer_mods/xbst_/DuetZero"
+      ],
+      "top5": [
+        "printer_mods/xbst_/DuetZero"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "easy access rear panels",
+      "relevant": [
+        "printer_mods/xbst_/Easy_Access_Rear_Panels_v0"
+      ],
+      "top5": [
+        "printer_mods/xbst_/Easy_Access_Rear_Panels_v0"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "enclosed z chain guide",
+      "relevant": [
+        "printer_mods/ppak10/Enclosed_Z_Chain_Guide"
+      ],
+      "top5": [
+        "printer_mods/ppak10/Enclosed_Z_Chain_Guide"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "ender 3 switchwire taller z mod",
+      "relevant": [
+        "printer_mods/buzzdalf/ender_switchwire_taller_z"
+      ],
+      "top5": [
+        "printer_mods/buzzdalf/ender_switchwire_taller_z"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "ender 3 switchwire y tensioner mod",
+      "relevant": [
+        "printer_mods/buzzdalf/ytension"
+      ],
+      "top5": [
+        "printer_mods/buzzdalf/ytension"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "esp32 din rail bracket",
+      "relevant": [
+        "printer_mods/ByteChild/ESP32_DIN_Rail_Bracket"
+      ],
+      "top5": [
+        "printer_mods/ByteChild/ESP32_DIN_Rail_Bracket"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "esp8266 nodemcu din mount",
+      "relevant": [
+        "printer_mods/samwiseg0/esp8266_nodemcu_din_mount"
+      ],
+      "top5": [
+        "printer_mods/samwiseg0/esp8266_nodemcu_din_mount"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "euclid probe carriage",
+      "relevant": [
+        "printer_mods/frankaf/mgn12-euclid"
+      ],
+      "top5": [
+        "printer_mods/frankaf/mgn12-euclid"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "exhaust adapter 100mm",
+      "relevant": [
+        "printer_mods/chri.kai.in/Exhaust_Adapter_100mm"
+      ],
+      "top5": [
+        "printer_mods/chri.kai.in/Exhaust_Adapter_100mm"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "extrusion backers",
+      "relevant": [
+        "printer_mods/whoppingpochard/extrusion_backers"
+      ],
+      "top5": [
+        "printer_mods/whoppingpochard/extrusion_backers",
+        "printer_mods/bythorsthunder/MGN9_Backers"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "extrusion chamber thermistor mount",
+      "relevant": [
+        "printer_mods/samwiseg0/extrusion_thermistor_mount"
+      ],
+      "top5": [
+        "printer_mods/samwiseg0/extrusion_thermistor_mount"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "fannypack zero",
+      "relevant": [
+        "printer_mods/3dpandme/Fannypack_zero"
+      ],
+      "top5": [
+        "printer_mods/3dpandme/Fannypack_zero"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "flat v2.4 skirts",
+      "relevant": [
+        "printer_mods/xbst_/Flat_Skirts"
+      ],
+      "top5": [
+        "printer_mods/xbst_/Flat_Skirts"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "fly f407zg mount",
+      "relevant": [
+        "printer_mods/GiulianoM/FlyF407ZG"
+      ],
+      "top5": [
+        "printer_mods/GiulianoM/FlyF407ZG"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "fysetc s6 v2 mount",
+      "relevant": [
+        "printer_mods/claytono/fysetc-s6-v2-mount"
+      ],
+      "top5": [
+        "printer_mods/claytono/fysetc-s6-v2-mount"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "fysetc spider din rail mount",
+      "relevant": [
+        "printer_mods/hoschi/FYSETC_Spider_DIN_Mount"
+      ],
+      "top5": [
+        "printer_mods/hoschi/FYSETC_Spider_DIN_Mount"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "fysetc spider metal din mount",
+      "relevant": [
+        "printer_mods/Oakman/FYSETC_Spider_Metal_DIN_Mount"
+      ],
+      "top5": [
+        "printer_mods/Oakman/FYSETC_Spider_Metal_DIN_Mount"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "galileo chain mount befenybay",
+      "relevant": [
+        "printer_mods/btp/Galileo_Switchwire_Chain_Mount"
+      ],
+      "top5": [
+        "printer_mods/btp/Galileo_Switchwire_Chain_Mount"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "ghetto panels",
+      "relevant": [
+        "printer_mods/DrGhetto/GhettoPanels"
+      ],
+      "top5": [
+        "printer_mods/DrGhetto/GhettoPanels"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "hartk board mount galileo",
+      "relevant": [
+        "printer_mods/Majarspeed/Hartk_Mount_Galileo"
+      ],
+      "top5": [
+        "printer_mods/Majarspeed/Hartk_Mount_Galileo"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "hat led mount",
+      "relevant": [
+        "printer_mods/xbst_/Hat_LED_Mount"
+      ],
+      "top5": [
+        "printer_mods/xbst_/Hat_LED_Mount",
+        "printer_mods/See1807/Voron_V0_Exhaust_and_LED_Mod"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "hepa exhaust",
+      "relevant": [
+        "printer_mods/dePrintinator/HEPA_Filter_Exhaust"
+      ],
+      "top5": [
+        "printer_mods/dePrintinator/HEPA_Filter_Exhaust",
+        "printer_mods/DaGrooch13/Tophat_Exhaust_Filter",
+        "printer_mods/KevinAkaSam/VEFACH"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    },
+    {
+      "query": "horseshoe spool holder",
+      "relevant": [
+        "printer_mods/LoganFraser/HorseshoeSpoolHolder"
+      ],
+      "top5": [
+        "printer_mods/LoganFraser/HorseshoeSpoolHolder"
+      ],
+      "precisionAt5": 0.2,
+      "recall": 1,
+      "reciprocalRank": 1,
+      "rank": 1
+    }
+  ]
+}

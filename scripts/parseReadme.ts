@@ -3,14 +3,14 @@ import path from "path";
 import { createHash } from "crypto";
 
 import sharp from "sharp";
+import { fetchCatalogs, parseCatalog } from "./catalog";
 
-import type { Compatibility, Mod, ModsData } from "@/lib/types";
+import type { Mod, ModsData } from "@/lib/types";
 
 const README_URL =
   process.env.VORON_USERS_README_URL ??
   "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/README.md";
 
-const MOD_BASE_URL = "https://github.com/VoronDesign/VoronUsers/tree/master/printer_mods";
 const MOD_BLOB_BASE_URL = "https://github.com/VoronDesign/VoronUsers/blob/master/printer_mods";
 const RAW_BASE_URL = "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods";
 const README_FILENAME = "README.md";
@@ -18,22 +18,6 @@ const IMAGE_FETCH_CONCURRENCY = 8;
 const IMAGE_EXTENSIONS = [".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".svg"];
 const MOD_IMAGE_DIR = path.join(process.cwd(), "public", "mod-images");
 const IMAGE_CACHE_PATH = path.join(process.cwd(), "data", "imageCache.json");
-
-const PRINTER_SYNONYMS: Record<keyof Compatibility, string[]> = {
-  v0: ["V0", "V0.0", "V0.1", "V0.2", "V0.2r1"],
-  v0_1: ["V0.1"],
-  v1_8: ["V1.8", "V1"],
-  v2_4: ["V2.4", "V2.4r2"],
-  trident: ["VT", "Trident", "Voron Trident"],
-};
-
-const DEFAULT_COMPATIBILITY: Compatibility = {
-  v0: "✗",
-  v0_1: "✗",
-  v1_8: "✗",
-  v2_4: "✗",
-  trident: "✗",
-};
 
 async function ensureImageDir() {
   await fs.mkdir(MOD_IMAGE_DIR, { recursive: true });
@@ -82,38 +66,6 @@ async function fetchReadme() {
     throw new Error(`Failed to fetch README: ${response.status} ${response.statusText}`);
   }
   return response.text();
-}
-
-function sanitizeDescription(text: string) {
-  return text.replace(/\\n/g, " ").replace(/\s+/g, " ").trim();
-}
-
-function buildCompatibility(cell: string): Compatibility {
-  const normalized = cell
-    .split(/[,/]/)
-    .map((token) => token.trim())
-    .filter(Boolean);
-
-  const compatibility: Compatibility = { ...DEFAULT_COMPATIBILITY };
-
-  for (const [key, synonyms] of Object.entries(PRINTER_SYNONYMS) as [keyof Compatibility, string[]][]) {
-    if (normalized.some((token) => synonyms.includes(token))) {
-      compatibility[key] = "✓";
-    }
-  }
-
-  return compatibility;
-}
-
-function extractLink(cell: string) {
-  const linkMatch = cell.match(/\[([^\]]+)\]\(([^)]+)\)/);
-  if (!linkMatch) return { title: cell, link: MOD_BASE_URL, sourcePath: undefined };
-  const [, title, rawLink] = linkMatch;
-  const normalized = rawLink.replace(/^\.\//, "");
-  const isExternal = /^https?:\/\//i.test(normalized);
-  const link = isExternal ? normalized : `${MOD_BASE_URL}/${normalized}`;
-  const sourcePath = isExternal ? undefined : normalized;
-  return { title: title.trim(), link, sourcePath };
 }
 
 function stripTitle(url: string) {
@@ -184,60 +136,9 @@ function getLocalImagePath(image: string) {
 type DraftMod = Mod & { sourcePath?: string };
 
 function parseMods(markdown: string): DraftMod[] {
-  const lines = markdown.split(/\r?\n/);
-  const mods: DraftMod[] = [];
-  let inTable = false;
-  let lastCreator = "";
-
-  for (const line of lines) {
-    if (!inTable && line.trim().startsWith("| Creator")) {
-      inTable = true;
-      continue;
-    }
-
-    if (!inTable) continue;
-
-    if (line.trim().startsWith("| ---")) {
-      continue;
-    }
-
-    if (!line.trim().startsWith("|")) {
-      if (inTable) break;
-      continue;
-    }
-
-    const cells = line
-      .split("|")
-      .slice(1, -1)
-      .map((cell) => cell.trim());
-
-    if (cells.length < 5) continue;
-
-    const [initialCreator, ...rest] = cells as [string, string, string, string, string];
-    let creator = initialCreator;
-    const [titleCell, description, compatibilityCell, lastChanged] = rest;
-
-    if (creator) {
-      lastCreator = creator;
-    } else {
-      creator = lastCreator;
-    }
-
-    const { title, link, sourcePath } = extractLink(titleCell);
-
-    mods.push({
-      creator,
-      title,
-      description: sanitizeDescription(description),
-      link,
-      compatibility: buildCompatibility(compatibilityCell),
-      lastChanged: lastChanged || undefined,
-      sourcePath,
-      authorSlug: sourcePath?.split("/")?.[0],
-    });
-  }
-
-  return mods;
+  return parseCatalog(markdown, "printer_mods", "current").map((mod) => ({
+    ...mod, sourcePath: mod.repoPath?.replace(/^printer_mods\//, ""),
+  }));
 }
 
 async function fetchPreviewImage(relativePath: string) {
@@ -341,19 +242,29 @@ async function main() {
       readmeUrl,
     };
   });
+  const catalogs = await fetchCatalogs();
+  const previousText = await fs.readFile(path.join(process.cwd(), "public", "mods.json"), "utf-8")
+    .catch(() => '{"mods":[]}');
+  const previous = JSON.parse(previousText) as ModsData;
+  const images = new Map(previous.mods.map((mod) => [mod.repoPath, mod.image]));
+  // Keep the current README override and its freshly recovered previews.
+  const complete = [...mods, ...catalogs.slice(1).flat().map((mod) => ({ ...mod, image: images.get(mod.repoPath) }))];
   const payload: ModsData = {
-    mods,
+    mods: complete,
     lastUpdated: new Date().toISOString(),
   };
 
   const outputPath = path.join(process.cwd(), "public", "mods.json");
   await fs.writeFile(outputPath, JSON.stringify(payload, null, 2) + "\n", "utf-8");
-  console.log(`Wrote ${mods.length} mods to ${outputPath}`);
+  console.log(`Wrote ${complete.length} mods to ${outputPath}`);
   console.log(
     `Image cache hits: ${stats.cacheHits}, fetched readmes: ${stats.downloads}, GIFs converted: ${stats.gifConversions}`,
   );
   await saveImageCache(imageCache);
-  await cleanupUnusedLocalImages(usedLocalImages ?? new Set());
+  for (const mod of complete) {
+    if (mod.image && isLocalImage(mod.image)) usedLocalImages.add(mod.image);
+  }
+  await cleanupUnusedLocalImages(usedLocalImages);
 }
 
 main().catch((error) => {

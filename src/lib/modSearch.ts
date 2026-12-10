@@ -16,8 +16,12 @@ const nonWord = new RegExp("[^\\p{L}\\p{N}]+", "gu");
 const combiningMark = new RegExp("\\p{M}", "gu");
 
 function normalize(value: string) {
-  return value.normalize("NFKD").toLowerCase().replace(combiningMark, "")
-    .replace(/\b(?:voron\s*)?v?([012])[._ ]([0148])\b/g, "v$1$2")
+  return value.normalize("NFKD").replace(/([a-z])([A-Z][a-z])/g, "$1 $2").toLowerCase().replace(combiningMark, "")
+    .replace(/\b(?:voron\s*)?v([012])[._ -]([012468])\b/g, "v$1 $2")
+    .replace(/\bv([012])([012468])\b/g, "v$1 $2")
+    .replace(/\bvoron\s*([012])\b/g, "v$1")
+    .replace(/\b(?:0[._][12]|1[._][68]|2[._][124])\b/g, (match) => `v${match.replace(/[._]/, " ")}`)
+    .replace(/\bvsw\b/g, "switchwire").replace(/\bvt\b/g, "trident")
     .replace(/\bvoron\s+(?=v?\d|trident)/g, "")
     .replace(nonWord, " ").trim().split(" ")
     .map((word) => compoundSpellings.get(word) ?? word).join(" ");
@@ -69,6 +73,7 @@ export function buildModSearchIndex(mods: readonly Mod[]): IndexedMod[] {
       mod, title, creator, titleWords, order,
       allWords: [...new Set([...titleWords, ...words(creator), ...words(normalize(mod.description)),
         ...words(normalize(mod.repoPath ?? "")),
+        ...(mod.title.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []),
         ...Object.entries(mod.compatibility).filter(([, flag]) => flag === "\u2713")
           .flatMap(([printer]) => words(normalize(printer))),
       ])],
@@ -80,6 +85,8 @@ export function buildModSearchIndex(mods: readonly Mod[]): IndexedMod[] {
 function score(entry: IndexedMod, phrase: string, terms: readonly string[], fuzzy: boolean) {
   if (!terms.length) return 0;
   const exact = terms.every((term) => matchesToken(entry.allWords, term));
+  if (entry.title.replace(/ /g, "") === phrase.replace(/ /g, "")) return 68;
+  if (entry.creator.replace(/ /g, "") === phrase.replace(/ /g, "")) return 35;
   if (!exact) {
     return fuzzy && terms.every((term) => matchesToken(entry.allWords, term) ||
       entry.allWords.some((word) => isTypo(word, term))) ? 0 : -1;
@@ -102,12 +109,14 @@ export function searchMods(
   query: string,
   sort: ModSort = "relevance",
   printers: readonly (keyof Compatibility)[] = [],
+  allowTypos = true,
 ): Mod[] {
   const phrase = normalize(query);
   const terms = [...new Set(words(phrase))];
   const ranked = index
     .filter(({ mod }) => printers.every((printer) => mod.compatibility[printer] === "✓"))
-    .map((entry) => ({ entry, score: score(entry, phrase, terms, true) }))
+    .map((entry) => ({ entry, score: score(entry, phrase, terms, allowTypos) +
+      (entry.mod.title.trim().toLowerCase() === query.trim().toLowerCase() ? 100 : 0) }))
     .filter((result) => result.score >= 0);
   // Keep strict matches when available. Typo recovery only broadens an empty search.
   const strict = ranked.filter(({ entry }) => score(entry, phrase, terms, false) >= 0);

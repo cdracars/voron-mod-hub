@@ -1,0 +1,79 @@
+{
+  "upstreamCommit": "8e5067f4f6457da8a552983dd210ec48c40be2ca",
+  "sections": [
+    {
+      "section": "current",
+      "sha256": "6692b247a63a933df0e43d5c720bf94890a9a3b52ce486d68167b942291fc525",
+      "rows": 436
+    },
+    {
+      "section": "legacy",
+      "sha256": "9e1cf196af62288ff421a04716ea046e3d46fe8183ea0e09ba804bc03fc1c13d",
+      "rows": 133
+    },
+    {
+      "section": "orphaned",
+      "sha256": "bffd3b57479733e73ad274b9b779a56c6ad17ab23b6017cf3b53e593fdcae06b",
+      "rows": 8
+    }
+  ],
+  "missingSourceDirectories": [
+    {
+      "title": "V2.4 Z Drive Motor Tensioner Mod",
+      "path": "orphaned_mods/edwardyeeks/V2.4_z_drive_motor_tensioner_mod",
+      "source": "https://github.com/VoronDesign/VoronUsers/tree/main/orphaned_mods/edwardyeeks/V2.4_z_drive_motor_tensioner_mod"
+    }
+  ],
+  "duplicateNames": [
+    {
+      "query": "filament runout sensor",
+      "candidates": [
+        "printer_mods/al3ph/filament_runout",
+        "printer_mods/bobbleheed/Filament_Runout"
+      ]
+    },
+    {
+      "query": "led mount",
+      "candidates": [
+        "printer_mods/al3ph/led_mount",
+        "legacy_printers/printer_mods/synfinatic/LED-Mount",
+        "orphaned_mods/LED_mount"
+      ]
+    },
+    {
+      "query": "wago mount",
+      "candidates": [
+        "printer_mods/Boingomw/Wago_mount",
+        "legacy_printers/printer_mods/Jink/VORON_2.1/WAGO_Mount"
+      ]
+    },
+    {
+      "query": "led strip holder",
+      "candidates": [
+        "printer_mods/DerekBackus/LED_Holder",
+        "legacy_printers/printer_mods/Jasperkm/LED_strip_holder"
+      ]
+    },
+    {
+      "query": "v2.4 z drive motor tensioner mod",
+      "candidates": [
+        "printer_mods/Dr-Info/V2.4_z_drive_motor_tensioner_mod",
+        "orphaned_mods/edwardyeeks/V2.4_z_drive_motor_tensioner_mod"
+      ]
+    },
+    {
+      "query": "corner panel clip",
+      "candidates": [
+        "printer_mods/hijax_pl/corner_panel_clip",
+        "legacy_printers/printer_mods/ArmyAg08/Panels"
+      ]
+    },
+    {
+      "query": "c920 mount",
+      "candidates": [
+        "printer_mods/Iakabos/C920_mount",
+        "legacy_printers/printer_mods/PhilLeMint/c920_Mount"
+      ]
+    }
+  ]
+}
