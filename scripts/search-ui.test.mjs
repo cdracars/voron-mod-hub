@@ -29,7 +29,7 @@ async function withExportedSite(journey) {
     browser = await chromium.launch({ headless: true });
     const errors = [];
     // A new context per tab, so a shared link restores from its URL alone.
-    const openTab = async (query = "", { viewport, failImages = false, holdRouter = false } = {}) => {
+    const openTab = async (query = "", { viewport, failImages = false, holdRouter = false, holdScripts = false } = {}) => {
       const context = await browser.newContext(viewport ? { viewport } : {});
       // Remote preview images are not under test and can stall the load event.
       await context.route((url) => url.hostname !== "127.0.0.1", (route) => route.abort());
@@ -43,8 +43,17 @@ async function withExportedSite(journey) {
         const gate = new Promise((resolve) => { page.releaseRouter = resolve; });
         await context.route("**/_buildManifest.js", async (route) => { await gate; await route.continue(); });
       }
-      await page.goto(`http://127.0.0.1:${server.address().port}${basePath}/${query}`,
-        holdRouter ? { waitUntil: "commit" } : {});
+      // Without its scripts the static page is visible and typeable, but React has not attached to it.
+      if (holdScripts) {
+        const gate = new Promise((resolve) => { page.releaseScripts = resolve; });
+        await context.route("**/_next/static/**/*.js", async (route) => { await gate; await route.continue(); });
+      }
+      // A query string opens the site root, and a full copied link is opened as it is.
+      await page.goto(new URL(query, `http://127.0.0.1:${server.address().port}${basePath}/`).href,
+        holdRouter || holdScripts ? { waitUntil: "commit" } : {});
+      // The load event can beat React. Copy link is enabled once React is attached and the shared view is
+      // restored; the tests that hold a file back are the ones covering what happens before that.
+      if (!holdRouter && !holdScripts) await page.locator("button.copy-link:enabled").waitFor();
       return page;
     };
     await journey(openTab);
@@ -309,6 +318,19 @@ test("keyboard focus stays visible from the header to the first result", async (
   });
 });
 
+test("Copy link leaves the result count and sort readable on narrow phones", async () => {
+  await withExportedSite(async (openTab) => {
+    for (const width of [320, 390]) {
+      const page = await openTab("", { viewport: { width, height: 844 } });
+      const count = page.getByRole("status").filter({ hasText: / of \d+ mods/ });
+      // Two lines of count text at most; a squeezed column breaks it into a stack of letters.
+      assert.ok((await count.boundingBox()).height <= 48, `result count is squeezed at ${width}px`);
+      assert.ok(await onScreen(page.getByLabel("Sort by")));
+      assert.ok(await onScreen(copyLink(page)));
+    }
+  });
+});
+
 // The printer chooser only opens once the page is interactive.
 async function waitUntilInteractive(page) {
   await page.waitForFunction(() => {
@@ -360,6 +382,25 @@ test("a query typed and erased before the router is ready stays erased, in the b
 
     await page.waitForURL((url) => !url.searchParams.has("q"));
     assert.equal(await page.getByRole("searchbox").inputValue(), "");
+  });
+});
+
+test("a query and sort entered before React attaches still apply, and outrank the shared URL", async () => {
+  await withExportedSite(async (openTab) => {
+    const page = await openTab("?q=fan&sort=title&printers=trident", { holdScripts: true });
+    await page.getByRole("searchbox").fill("skirt");
+    await page.getByLabel("Sort by").selectOption("creator");
+    page.releaseScripts();
+
+    await page.getByRole("button", { name: "Remove Voron Trident filter" }).waitFor();
+    await page.waitForURL((url) => url.searchParams.get("q") === "skirt" &&
+      url.searchParams.get("sort") === "creator" && url.searchParams.get("printers") === "trident");
+    assert.equal(await page.getByRole("searchbox").inputValue(), "skirt");
+    assert.equal(await page.getByLabel("Sort by").inputValue(), "creator");
+    for (const { title, labels } of await results(page)) assert.ok(labels.some((label) => label.includes("Trident")), title);
+    const creators = await page.locator("article .mod-byline > :first-child").allTextContents();
+    assert.deepEqual(creators, creators.toSorted((a, b) => a.localeCompare(b)));
+    assert.match(await page.locator("article").first().textContent(), /skirt/i);
   });
 });
 
@@ -565,5 +606,101 @@ test("results section is keyboard-reachable and Load more keeps predictable focu
     await page.getByRole("button", { name: "Clear search", exact: true }).waitFor();
     assert.equal(await pagingStatus.count(), 0);
     assert.equal(await loadMore.count(), 0);
+  });
+});
+
+const copyLink = (page) => page.getByRole("button", { name: "Copy link", exact: true });
+const copyStatus = (page) => page.getByRole("status").filter({ hasText: /link/i });
+
+// Reads the real system clipboard, which a headless tab may only do once permitted.
+async function copiedLink(page) {
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.evaluate(() => navigator.clipboard.writeText("nothing copied yet"));
+  await copyLink(page).click();
+  await page.getByText("Link copied", { exact: true }).waitFor();
+  return new URL(await page.evaluate(() => navigator.clipboard.readText()));
+}
+
+test("Copy link shares the current view, and the link restores it in a fresh tab", async () => {
+  await withExportedSite(async (openTab) => {
+    // Tracking parameters and a fragment are not part of the view.
+    const page = await openTab("?utm_source=forum&sort=relevance#results");
+    const bare = await copiedLink(page);
+    assert.equal(bare.pathname, new URL(page.url()).pathname);
+    assert.equal(bare.search, "");
+    assert.equal(bare.hash, "");
+    assert.equal(await copyStatus(page).textContent(), "Link copied");
+    assert.equal(await copyStatus(page).getAttribute("aria-live"), "polite");
+
+    await page.getByRole("searchbox").fill("  skirt ");
+    // The earlier confirmation belongs to the earlier view.
+    await page.getByText("Link copied", { exact: true }).waitFor({ state: "detached" });
+    await choosePrinters(page);
+    await box(page, "Voron V2.4r2").check();
+    await box(page, "Voron Trident").check();
+    await page.getByLabel("Sort by").selectOption("title");
+    const link = await copiedLink(page);
+    assert.equal(link.pathname, bare.pathname);
+    assert.deepEqual([...link.searchParams], [["q", "skirt"], ["printers", "rev_v2_4r2,trident"], ["sort", "title"]]);
+    const shown = await results(page);
+    assert.ok(shown.length > 0);
+
+    const recipient = await openTab(link.href);
+    await recipient.getByRole("button", { name: "Remove Voron Trident filter" }).waitFor();
+    await recipient.getByRole("button", { name: "Remove Voron V2.4r2 filter" }).waitFor();
+    assert.equal(await recipient.getByRole("searchbox").inputValue(), "skirt");
+    assert.equal(await recipient.getByLabel("Sort by").inputValue(), "title");
+    assert.deepEqual(await results(recipient), shown);
+  });
+});
+
+test("a copied link keeps an older explicit-only revision key", async () => {
+  await withExportedSite(async (openTab) => {
+    const page = await openTab("?printers=v0_2");
+    await page.getByRole("button", { name: "Remove Voron V0.2, explicit listings only filter" }).waitFor();
+    const link = await copiedLink(page);
+    assert.deepEqual([...link.searchParams], [["printers", "v0_2"]]);
+    const recipient = await openTab(link.href);
+    await recipient.getByRole("button", { name: "Remove Voron V0.2, explicit listings only filter" }).waitFor();
+  });
+});
+
+test("Copy link waits for a shared view to restore rather than copying a partial one", async () => {
+  await withExportedSite(async (openTab) => {
+    const page = await openTab("?q=fan&sort=title&printers=trident", { holdRouter: true });
+    await waitUntilInteractive(page);
+    await page.getByRole("searchbox").fill("skirt");
+    assert.equal(await copyLink(page).isDisabled(), true);
+    page.releaseRouter();
+    const link = await copiedLink(page);
+    assert.deepEqual([...link.searchParams], [["q", "skirt"], ["printers", "trident"], ["sort", "title"]]);
+  });
+});
+
+test("a refused clipboard reports the failure and offers the link to copy by hand", async () => {
+  await withExportedSite(async (openTab) => {
+    const page = await openTab();
+    await page.evaluate(() => {
+      navigator.clipboard.writeText = () => Promise.reject(new DOMException("Denied", "NotAllowedError"));
+    });
+    await page.getByRole("searchbox").fill("skirt");
+    await copyLink(page).click();
+
+    const fallback = page.getByRole("textbox", { name: "Link to this view" });
+    await fallback.waitFor();
+    assert.match(await copyStatus(page).textContent(), /Couldn’t copy the link/);
+    assert.equal(await page.getByText("Link copied").count(), 0);
+    const link = new URL(await fallback.inputValue());
+    assert.equal(link.pathname, new URL(page.url()).pathname);
+    assert.deepEqual([...link.searchParams], [["q", "skirt"]]);
+    // Focused and selected, so the system copy shortcut works at once.
+    assert.deepEqual(
+      await fallback.evaluate((input) => [input === document.activeElement, input.selectionStart, input.selectionEnd]),
+      [true, 0, link.href.length],
+    );
+
+    await page.getByRole("searchbox").fill("fan");
+    await fallback.waitFor({ state: "detached" });
+    assert.equal(await copyStatus(page).count(), 0);
   });
 });

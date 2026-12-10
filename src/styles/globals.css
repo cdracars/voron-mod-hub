@@ -62,10 +62,15 @@ h1, h2, h3 { font-family: "Barlow Semi Condensed", "Arial Narrow", "Segoe UI", s
 .printer-options label { display: flex; align-items: center; gap: 8px; min-height: 44px; min-width: 0; font-size: .875rem; cursor: pointer; }
 .printer-options input { flex: none; width: 18px; height: 18px; accent-color: var(--graphite); }
 
-.results-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .875rem; }
-.results-bar p { min-width: 0; font-weight: 600; }
+.results-bar { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; font-size: .875rem; }
+.results-bar > p { flex: 1 1 3.5rem; min-width: 0; font-weight: 600; }
 .results-bar label { display: flex; flex: none; align-items: center; gap: 6px; color: var(--ink-soft); }
 .results-bar select { padding: 6px 8px; }
+.copy-link { margin-left: auto; padding: 8px 10px; background: var(--plate); color: var(--ink); }
+.copy-link:hover { background: #fff; }
+.copy-link:disabled { opacity: .55; cursor: default; }
+.copy-result { flex-basis: 100%; min-width: 0; text-align: right; }
+.copy-result input { width: 100%; min-height: 44px; margin-top: 4px; padding: 8px 12px; border: 1px solid #727e88; border-radius: 6px; background: #fff; color: var(--ink); }
 
 .close-matches { margin-bottom: 8px; color: var(--warning); font-size: .875rem; font-weight: 600; }
 .results-section { border-radius: 8px; }

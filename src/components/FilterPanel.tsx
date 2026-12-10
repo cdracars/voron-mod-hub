@@ -1,4 +1,4 @@
-import { useState, type KeyboardEvent, type RefObject } from "react";
+import { useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
 
 import type { ModSort } from "@/lib/modSearch";
 import { suggestPrinters, type PrinterKey } from "@/lib/printers";
@@ -43,7 +43,9 @@ interface FilterPanelProps {
   totalMods: number;
   filteredMods: number;
   searchInputRef: RefObject<HTMLInputElement | null>;
+  sortRef: RefObject<HTMLSelectElement | null>;
   printerChooserRef: RefObject<HTMLButtonElement | null>;
+  copyLink: ReactNode;
 }
 
 const sortOptions: { value: SortOption; label: string }[] = [
@@ -66,7 +68,9 @@ export function FilterPanel(props: FilterPanelProps) {
     totalMods,
     filteredMods,
     searchInputRef,
+    sortRef,
     printerChooserRef,
+    copyLink,
   } = props;
 
   const [chooserOpen, setChooserOpen] = useState(false);
@@ -174,7 +178,7 @@ export function FilterPanel(props: FilterPanelProps) {
         </p>
         <label>
           Sort by
-          <select value={sortBy} onChange={(event) => onSortChange(event.target.value as SortOption)}>
+          <select ref={sortRef} value={sortBy} onChange={(event) => onSortChange(event.target.value as SortOption)}>
             {sortOptions.map((option) => (
               <option key={option.value} value={option.value}>
                 {option.label}
@@ -182,6 +186,7 @@ export function FilterPanel(props: FilterPanelProps) {
             ))}
           </select>
         </label>
+        {copyLink}
       </div>
     </section>
   );

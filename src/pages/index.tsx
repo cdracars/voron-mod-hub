@@ -11,6 +11,7 @@ import { buildModSearchIndex, searchModGroups } from "@/lib/modSearch";
 import { printerKeys, type PrinterKey } from "@/lib/printers";
 import { FilterPanel, printerDisplayName, type SortOption } from "@/components/FilterPanel";
 import { ModGrid } from "@/components/ModGrid";
+import { CopyLink } from "@/components/CopyLink";
 
 interface HomeProps {
   mods: Mod[];
@@ -29,6 +30,24 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
   // The page takes input before the router is ready, and those edits outrank the shared URL.
   const editedRef = useRef({ search: false, printers: false, sort: false });
   const lastQueryStringRef = useRef("");
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const sortRef = useRef<HTMLSelectElement | null>(null);
+  // The static page also takes input before React attaches, with no change event to hear it by,
+  // so adopt what the controls already hold. This must run before the shared URL is read.
+  useEffect(() => {
+    const typed = searchInputRef.current?.value;
+    if (typed) {
+      editedRef.current.search = true;
+      // One mount pass synchronizes state with what the visitor entered into static HTML.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setSearch(typed);
+    }
+    const chosen = sortRef.current?.value as SortOption | undefined;
+    if (chosen && chosen !== "relevance") {
+      editedRef.current.sort = true;
+      setSortBy(chosen);
+    }
+  }, []);
   useEffect(() => {
     if (!isReady) return;
     // Read the URL after hydration so the first client render matches the static HTML.
@@ -51,7 +70,6 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
   const [showScrollTop, setShowScrollTop] = useState(false);
   const resultsRef = useRef<HTMLElement | null>(null);
   const pendingFocusIndexRef = useRef<number | null>(null);
-  const searchInputRef = useRef<HTMLInputElement | null>(null);
   const printerChooserRef = useRef<HTMLButtonElement | null>(null);
   const searchIndex = useMemo(() => buildModSearchIndex(mods), [mods]);
   const searchResult = useMemo(
@@ -64,6 +82,14 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
     [searchIndex, search, sortBy, selectedPrinters],
   );
   const { listed, revisionUnspecified, total } = searchResult;
+  // The one description of the current view, for both the address bar and Copy link. Defaults are left out.
+  const viewQuery = useMemo(() => {
+    const params = new URLSearchParams();
+    if (search.trim()) params.set("q", search.trim());
+    if (selectedPrinters.length) params.set("printers", selectedPrinters.join(","));
+    if (sortBy !== "relevance") params.set("sort", sortBy);
+    return params.toString();
+  }, [search, selectedPrinters, sortBy]);
   // Paging fills the listed group first, then the unspecified group.
   const visibleListed = listed.slice(0, visibleCount);
   const visibleUnspecified = revisionUnspecified.slice(0, Math.max(0, visibleCount - listed.length));
@@ -153,15 +179,10 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
 
   useEffect(() => {
     if (!isReady || !queryLoaded) return;
-    const params = new URLSearchParams();
-    if (search.trim()) params.set("q", search.trim());
-    if (selectedPrinters.length) params.set("printers", selectedPrinters.join(","));
-    if (sortBy !== "relevance") params.set("sort", sortBy);
-    const queryString = params.toString();
-    if (queryString === lastQueryStringRef.current) return;
-    lastQueryStringRef.current = queryString;
+    if (viewQuery === lastQueryStringRef.current) return;
+    lastQueryStringRef.current = viewQuery;
 
-    const queryObject = Object.fromEntries(params.entries());
+    const queryObject = Object.fromEntries(new URLSearchParams(viewQuery));
     replace(
       {
         pathname,
@@ -170,7 +191,7 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
       undefined,
       { shallow: true, scroll: false },
     );
-  }, [isReady, queryLoaded, pathname, replace, search, selectedPrinters, sortBy]);
+  }, [isReady, queryLoaded, pathname, replace, viewQuery]);
 
   const formattedUpdate = lastUpdated
     ? new Date(lastUpdated).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })
@@ -242,7 +263,10 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
           totalMods={mods.length}
           filteredMods={total}
           searchInputRef={searchInputRef}
+          sortRef={sortRef}
           printerChooserRef={printerChooserRef}
+          // Until a shared URL has been restored, the view is only part of what the visitor asked for.
+          copyLink={<CopyLink key={viewQuery} query={viewQuery} disabled={!queryLoaded} />}
         />
 
         <section id="results" ref={resultsRef} tabIndex={-1} aria-labelledby="results-heading" className="results-section">
