@@ -18,10 +18,15 @@ const combiningMark = new RegExp("\\p{M}", "gu");
 // Every listing sits under one of these, so searching them would match the whole catalog.
 const sourceFolder = /^(?:legacy_printers[/])?printer_mods[/]|^orphaned_mods[/]/;
 
+// A normalized printer version, such as v24 or v24r2. It is one indivisible name.
+const modelVersion = /^v\d+(?:r\d+)?$/;
+
 function normalize(value: string) {
   return value.normalize("NFKD").replace(/([a-z])([A-Z][a-z])/g, "$1 $2").toLowerCase().replace(combiningMark, "")
     .replace(/_/g, " ")
     .replace(/\bvoron\s*([012])\b/g, "v$1")
+    .replace(/\b(?:voron\s*)?(?:v([012])[. -]?|([012])\.)([012468]) ?r(\d+)\b/g,
+      (_, named, bare, minor, revision) => `v${named ?? bare}${minor}r${revision}`)
     .replace(/\b(?:voron\s*)?v([012])[. -]([012468])\b/g, "v$1$2")
     .replace(/\b(?:0[._][12]|1[._][68]|2[._][124])\b/g, (match) => `v${match.replace(/[._]/, "")}`)
     .replace(/\bvsw\b/g, "switchwire").replace(/\bvt\b/g, "trident")
@@ -40,12 +45,12 @@ function phraseStartsAtWord(text: string, phrase: string) {
 
 function matchesToken(tokens: readonly string[], query: string) {
   const singular = query.length > 3 && query.endsWith("s") ? query.slice(0, -1) : query;
-  return tokens.some((token) => token === query || (singular.length >= 2 && !/^v\d+$/.test(query) && token.startsWith(singular)));
+  return tokens.some((token) => token === query || (singular.length >= 2 && !modelVersion.test(query) && token.startsWith(singular)));
 }
 
 // One edit or adjacent transposition, restricted to longer words to protect short part names.
 function isTypo(word: string, query: string): boolean {
-  if (query.length < 5 || Math.abs(word.length - query.length) > 1) return false;
+  if (query.length < 5 || modelVersion.test(query) || Math.abs(word.length - query.length) > 1) return false;
   let offset = 0;
   while (offset < word.length && word[offset] === query[offset]) offset++;
   if (word.length === query.length) {
@@ -80,6 +85,7 @@ export function buildModSearchIndex(mods: readonly Mod[]): IndexedMod[] {
           .map((word) => word.replace(/^voron([012])$/, "v$1")),
         ...Object.entries(mod.compatibility).filter(([, flag]) => flag === "\u2713")
           .flatMap(([printer]) => words(normalize(printer))),
+        ...(mod.printerLabels ?? []).flatMap((label) => words(normalize(label))),
       ])],
       date: Date.parse(mod.lastChanged ?? "") || 0,
     };

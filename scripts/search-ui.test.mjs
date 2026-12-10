@@ -30,7 +30,8 @@ async function withExportedSite(journey) {
     const errors = [];
     // A new context per tab, so a shared link restores from its URL alone.
     const openTab = async (query = "", { viewport, failImages = false, holdRouter = false, holdScripts = false } = {}) => {
-      const context = await browser.newContext(viewport ? { viewport } : {});
+      // Every journey runs away from the build host's locale and clock, where server and browser could disagree.
+      const context = await browser.newContext({ locale: "de-DE", timezoneId: "Pacific/Auckland", ...(viewport && { viewport }) });
       // Remote preview images are not under test and can stall the load event.
       await context.route((url) => url.hostname !== "127.0.0.1", (route) => route.abort());
       if (failImages) await context.route("**/mod-images/**", (route) => route.abort());
@@ -103,6 +104,23 @@ test("exported search supports typing, filters, shared URLs, typo feedback and r
     await page.locator("article").first().waitFor();
     assert.equal(await page.getByRole("searchbox").inputValue(), "");
     await page.getByRole("button", { name: "Remove Voron Switchwire filter" }).waitFor();
+  });
+});
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+// "Jan 8, 2024", read straight off an ISO timestamp so it names the UTC day.
+const utcDay = (iso) => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${Number(iso.slice(8, 10))}, ${iso.slice(0, 4)}`;
+
+test("catalog dates read the same in any visitor locale and timezone", async () => {
+  await withExportedSite(async (openTab) => {
+    const { mods, lastUpdated } = JSON.parse(await fs.readFile("public/mods.json", "utf8"));
+    const page = await openTab("?q=CYD+screen+case");
+    await page.waitForFunction(() => document.querySelector("article h3")?.textContent === "CYD Screen Case");
+    const { lastChanged } = mods.find((mod) => mod.title === "CYD Screen Case");
+    assert.equal(await page.getByRole("article").first().getByText(/^Updated /).textContent(), `Updated ${utcDay(lastChanged)}`);
+    const refreshed = await page.getByText(/^Catalog refreshed /).textContent();
+    assert.ok(refreshed.startsWith(`Catalog refreshed ${utcDay(lastUpdated)}, `), refreshed);
+    assert.ok(refreshed.endsWith(" UTC"), refreshed);
   });
 });
 

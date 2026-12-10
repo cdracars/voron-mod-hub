@@ -2,6 +2,7 @@ import Image from "next/image";
 import { useRouter } from "next/router";
 import { useId, useState } from "react";
 
+import { formatDay } from "@/lib/dates";
 import type { Mod } from "@/lib/types";
 
 // The source's own spelling stays visible; the alias only explains it.
@@ -32,9 +33,7 @@ interface ModCardProps {
 export function ModCard({ mod }: ModCardProps) {
   const { basePath } = useRouter();
   const listedForId = useId();
-  const lastChanged = mod.lastChanged
-    ? new Date(mod.lastChanged).toLocaleDateString(undefined, { dateStyle: "medium" })
-    : undefined;
+  const lastChanged = mod.lastChanged ? formatDay(mod.lastChanged) : undefined;
   const resolvedImage =
     mod.image && !mod.image.startsWith("http") ? `${basePath}${mod.image}` : mod.image;
   const primarySource = resolvePrimarySource(mod);

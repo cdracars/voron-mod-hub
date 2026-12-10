@@ -7,6 +7,7 @@ import { useMemo, useState, useEffect, useRef } from "react";
 import { useRouter } from "next/router";
 
 import type { Mod, ModsData } from "@/lib/types";
+import { formatMoment } from "@/lib/dates";
 import { buildModSearchIndex, searchModGroups } from "@/lib/modSearch";
 import { printerKeys, type PrinterKey, type PrinterMode } from "@/lib/printers";
 import { FilterPanel, printerDisplayName, type SortOption } from "@/components/FilterPanel";
@@ -210,9 +211,7 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
     );
   }, [isReady, queryLoaded, pathname, replace, viewQuery]);
 
-  const formattedUpdate = lastUpdated
-    ? new Date(lastUpdated).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })
-    : undefined;
+  const formattedUpdate = lastUpdated ? formatMoment(lastUpdated) : undefined;
 
   return (
     <>

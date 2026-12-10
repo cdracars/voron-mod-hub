@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import type { ModsData } from "../src/lib/types";
+import type { Mod, ModsData } from "../src/lib/types";
 import { parseCatalog, resolveCatalogSources, type UpstreamTreeEntry } from "./catalog";
 import { resolvePreviewImages, type ImageCache } from "./previews";
 
@@ -206,4 +206,72 @@ test("refreshed catalog source metadata stays internally consistent", () => {
       assert.equal(mod.readmePath, undefined, mod.title);
     }
   }
+});
+
+// A README that cannot be read is not evidence that a mod has no picture.
+const readmeMod = (readmePath: string, lastChanged?: string): Mod => ({
+  creator: "casey", title: "Fan", description: "", link: "https://example.com/fan", lastChanged,
+  compatibility: { v0: "?", v0_1: "?", v1_8: "?", v2_4: "?", trident: "?" },
+  repoPath: "legacy_printers/printer_mods/casey/fan", readmePath, sourceStatus: "readme",
+});
+const readmePath = "legacy_printers/printer_mods/casey/fan/README.md";
+
+test("a failed README fetch is not remembered as no preview, and the next refresh retries", async () => {
+  const cache: ImageCache = {};
+  const options = { materializeImage: async (url: string) => url, localFileExists: async () => true };
+  const failed = readmeMod(readmePath);
+  await resolvePreviewImages([failed], cache, { ...options, fetchReadme: async () => undefined });
+  assert.equal(failed.image, undefined);
+  assert.deepEqual(cache, {});
+
+  const retried = readmeMod(readmePath);
+  await resolvePreviewImages([retried], cache, { ...options, fetchReadme: async () => "![fan](fan.png)" });
+  assert.equal(retried.image, `https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/legacy_printers/printer_mods/casey/fan/fan.png`);
+});
+
+test("a failed refetch keeps the earlier local preview, and a later success replaces it", async () => {
+  // A legacy listing carries no Last Changed date, so only its renamed README triggers a refetch.
+  const renamed = "legacy_printers/printer_mods/casey/fan/readme.md";
+  const earlier = { image: "/mod-images/earlier.jpg", readmePath };
+  const cache: ImageCache = { [readmeMod(renamed).repoPath!]: { ...earlier } };
+  const options = { materializeImage: async () => "/mod-images/later.jpg", localFileExists: async () => true };
+
+  const failed = readmeMod(renamed);
+  const first = await resolvePreviewImages([failed], cache, { ...options, fetchReadme: async () => undefined });
+  assert.equal(failed.image, "/mod-images/earlier.jpg");
+  assert.deepEqual([...first.usedLocalImages], ["/mod-images/earlier.jpg"]);
+  assert.deepEqual(cache[failed.repoPath!], earlier);
+
+  const retried = readmeMod(renamed);
+  const second = await resolvePreviewImages([retried], cache, { ...options, fetchReadme: async () => "![fan](fan.gif)" });
+  assert.equal(retried.image, "/mod-images/later.jpg");
+  assert.deepEqual([...second.usedLocalImages], ["/mod-images/later.jpg"]);
+});
+
+test("a preview that cannot be materialized keeps the earlier one and is retried", async () => {
+  const earlier = { image: "/mod-images/earlier.jpg", lastChanged: "2024-01-01", readmePath };
+  const cache: ImageCache = { [readmeMod(readmePath).repoPath!]: { ...earlier } };
+  const options = { fetchReadme: async () => "![fan](fan.gif)", localFileExists: async () => true };
+
+  const failed = readmeMod(readmePath, "2025-01-01");
+  const first = await resolvePreviewImages([failed], cache, { ...options, materializeImage: async () => undefined });
+  assert.equal(failed.image, "/mod-images/earlier.jpg");
+  assert.deepEqual([...first.usedLocalImages], ["/mod-images/earlier.jpg"]);
+  assert.deepEqual(cache[failed.repoPath!], earlier);
+
+  const retried = readmeMod(readmePath, "2025-01-01");
+  await resolvePreviewImages([retried], cache, { ...options, materializeImage: async () => "/mod-images/later.jpg" });
+  assert.equal(retried.image, "/mod-images/later.jpg");
+});
+
+test("a README read successfully with no picture is remembered", async () => {
+  const cache: ImageCache = {};
+  let reads = 0;
+  for (const markdown of ["", ""]) {
+    await resolvePreviewImages([readmeMod(readmePath)], cache, {
+      fetchReadme: async () => { reads += 1; return markdown; },
+      materializeImage: async (url) => url,
+    });
+  }
+  assert.equal(reads, 1);
 });

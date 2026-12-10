@@ -152,3 +152,23 @@ test("Any with no printer selected still lists the whole catalog", () => {
   const index = indexOf(mixedFleet);
   assert.equal(searchModGroups(index, "", "title", [], true, "any").listed.length, mixedFleet.length);
 });
+
+test("typing a revision finds the listings labelled with exactly that revision", () => {
+  const index = indexOf([["A family", "V2.4"], ["B two", "V2.4r2"], ["C one", "V2.4r1"], ["D zero", "V0.2"]]);
+  const found = (query: string) => searchMods(index, query, "title").map((mod) => mod.title);
+  for (const query of ["V2.4r2", "v2.4 r2", "v2_4r2", "v2-4r2", "v24r2", "2.4r2", "Voron 2.4 R2", "v2.4r2 mount"]) {
+    assert.deepEqual(found(query), ["B two"], query);
+  }
+  assert.deepEqual(found("V2.4r1"), ["C one"]);
+  // One version is never a spelling mistake for another.
+  assert.deepEqual(found("V2.4r3"), []);
+  assert.deepEqual(found("V2.4"), ["A family", "B two", "C one"]);
+});
+
+test("V2.4r2 finds every pinned catalog listing that names it", () => {
+  const mods = parseCatalog(readFileSync("data/search/current-catalog.md", "utf8"), "printer_mods", "current");
+  const labelled = mods.filter((mod) => mod.printerLabels?.includes("V2.4r2"));
+  assert.equal(labelled.length, 12);
+  const found = new Set(searchMods(buildModSearchIndex(mods), "V2.4r2"));
+  assert.deepEqual(labelled.filter((mod) => !found.has(mod)).map((mod) => mod.title), []);
+});

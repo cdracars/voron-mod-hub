@@ -9,6 +9,7 @@ import { encodeRepoPath } from "./catalog";
 
 const RAW_REPO_BASE_URL = "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main";
 const IMAGE_FETCH_CONCURRENCY = 8;
+const FETCH_TIMEOUT_MS = 30_000;
 const IMAGE_EXTENSIONS = [".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".svg"];
 const MOD_IMAGE_DIR = path.join(process.cwd(), "public", "mod-images");
 const IMAGE_CACHE_PATH = path.join(process.cwd(), "data", "imageCache.json");
@@ -22,7 +23,9 @@ export type ImageCacheEntry = {
 export type ImageCache = Record<string, ImageCacheEntry>;
 
 export interface ResolvePreviewOptions {
+  /** Returns undefined when the README could not be read. An empty string is a README with nothing in it. */
   fetchReadme?: (readmePath: string) => Promise<string | undefined>;
+  /** Returns undefined when the image could not be prepared this time. */
   materializeImage?: (url: string) => Promise<string | undefined>;
   localFileExists?: (imagePath: string) => Promise<boolean>;
 }
@@ -104,13 +107,6 @@ export function extractFirstImage(markdown: string, repoPath: string) {
   return undefined;
 }
 
-async function downloadBuffer(url: string) {
-  const response = await fetch(url);
-  if (!response.ok) return undefined;
-  const arrayBuffer = await response.arrayBuffer();
-  return Buffer.from(arrayBuffer);
-}
-
 async function defaultMaterializeImage(url: string): Promise<string | undefined> {
   const normalized = url.toLowerCase().split(/[?#]/)[0];
   if (!normalized.endsWith(".gif")) return url;
@@ -120,14 +116,14 @@ async function defaultMaterializeImage(url: string): Promise<string | undefined>
   const localPath = path.join(MOD_IMAGE_DIR, filename);
 
   if (!(await fileExists(localPath))) {
-    const buffer = await downloadBuffer(url);
-    if (!buffer) return url;
     try {
-      const frame = await sharp(buffer).jpeg({ quality: 85 }).toBuffer();
+      const response = await fetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+      if (!response.ok) return undefined;
+      const frame = await sharp(Buffer.from(await response.arrayBuffer())).jpeg({ quality: 85 }).toBuffer();
       await fs.writeFile(localPath, frame);
     } catch (error) {
       console.warn(`Failed to convert GIF preview ${url}`, error);
-      return url;
+      return undefined;
     }
   }
 
@@ -137,9 +133,9 @@ async function defaultMaterializeImage(url: string): Promise<string | undefined>
 async function defaultFetchReadme(readmePath: string): Promise<string | undefined> {
   const readmeUrl = `${RAW_REPO_BASE_URL}/${encodeRepoPath(readmePath)}`;
   try {
-    const response = await fetch(readmeUrl);
+    const response = await fetch(readmeUrl, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
     if (!response.ok) return undefined;
-    return response.text();
+    return await response.text();
   } catch (error) {
     console.warn(`Failed to fetch preview README for ${readmePath}`, error);
     return undefined;
@@ -164,6 +160,7 @@ export async function resolvePreviewImages(
   let downloads = 0;
   let gifConversions = 0;
   let revisited = 0;
+  let failures = 0;
 
   for (let i = 0; i < mods.length; i += IMAGE_FETCH_CONCURRENCY) {
     const batch = mods.slice(i, i + IMAGE_FETCH_CONCURRENCY);
@@ -204,8 +201,23 @@ export async function resolvePreviewImages(
           revisited += 1;
         }
 
+        const show = (image: string) => {
+          mod.image = image;
+          if (isLocalImage(image)) usedLocalImages.add(image);
+        };
+        // A failure says nothing about the mod, so the cache is left stale and the next refresh tries again.
+        const keepPreviousPreview = async (fallback?: string) => {
+          failures += 1;
+          const previous = cacheEntry?.image;
+          if (previous && (!isLocalImage(previous) || (await localFileExists(previous)))) show(previous);
+          else if (fallback) show(fallback);
+          else delete mod.image;
+        };
+
         const markdown = await fetchReadme(mod.readmePath);
-        const image = markdown ? extractFirstImage(markdown, mod.repoPath) : undefined;
+        if (markdown === undefined) return keepPreviousPreview();
+
+        const image = extractFirstImage(markdown, mod.repoPath);
         if (!image) {
           delete mod.image;
           cache[key] = { image: null, lastChanged: mod.lastChanged, readmePath: mod.readmePath };
@@ -214,21 +226,17 @@ export async function resolvePreviewImages(
 
         downloads += 1;
         const finalImage = await materializeImage(image);
-        cache[key] = { image: finalImage ?? null, lastChanged: mod.lastChanged, readmePath: mod.readmePath };
-        if (finalImage) {
-          mod.image = finalImage;
-          if (isLocalImage(finalImage)) {
-            usedLocalImages.add(finalImage);
-            gifConversions += 1;
-          }
-        } else {
-          delete mod.image;
-        }
+        // With no earlier preview, the source image itself is still worth showing this time.
+        if (!finalImage) return keepPreviousPreview(image);
+
+        cache[key] = { image: finalImage, lastChanged: mod.lastChanged, readmePath: mod.readmePath };
+        show(finalImage);
+        if (isLocalImage(finalImage)) gifConversions += 1;
       }),
     );
   }
 
-  return { usedLocalImages, stats: { cacheHits, downloads, gifConversions, revisited } };
+  return { usedLocalImages, stats: { cacheHits, downloads, gifConversions, revisited, failures } };
 }
 
 export async function cleanupUnusedLocalImages(usedImages: Set<string>) {
