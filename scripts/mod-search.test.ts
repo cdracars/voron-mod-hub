@@ -111,3 +111,31 @@ test("keeps printer versions indivisible across title, description, and compatib
   assert.ok(!searchMods(buildModSearchIndex(mods), "v2.1 fan", "relevance", [], false)
     .some(({ title }) => title === "C17-EXT Filter HEPA Carbon"));
 });
+
+test("ignores the source folders every listing shares, but still searches the rest of the path", () => {
+  const index = buildModSearchIndex([
+    { ...mod("Cable Clip"), repoPath: "printer_mods/maker/zchain_part" },
+    { ...mod("Door Hinge"), repoPath: "legacy_printers/printer_mods/maker/hinge" },
+    { ...mod("Printer Stand"), repoPath: "orphaned_mods/stand" },
+  ]);
+  assert.deepEqual(titles(searchMods(index, "printer")), ["Printer Stand"]);
+  for (const query of ["mods", "legacy", "orphaned", "legacy printer mods"]) {
+    assert.deepEqual(searchMods(index, query), [], query);
+  }
+  assert.deepEqual(titles(searchMods(index, "zchain")), ["Cable Clip"]);
+});
+
+test("printer aliases find the same listings, and whole words outrank longer words", () => {
+  const listed = (title: string, flags: Partial<Mod["compatibility"]>) =>
+    ({ ...mod(title), compatibility: { ...compatibility, v2_4: "?" as const, ...flags } });
+  const index = buildModSearchIndex([
+    listed("Fanduct", { switchwire: "\u2713" }), listed("Rear Fan", { switchwire: "\u2713" }),
+    listed("Skirt", { trident: "\u2713" }),
+  ]);
+  for (const query of ["switchwire fan", "VSW fan", "Voron Switchwire fan"]) {
+    assert.deepEqual(titles(searchMods(index, query)), ["Rear Fan", "Fanduct"], query);
+  }
+  for (const query of ["trident", "VT", "Voron Trident"]) {
+    assert.deepEqual(titles(searchMods(index, query)), ["Skirt"], query);
+  }
+});

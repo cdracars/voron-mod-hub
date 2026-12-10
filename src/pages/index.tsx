@@ -26,23 +26,30 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
   const [selectedPrinters, setSelectedPrinters] = useState<PrinterKey[]>([]);
   const [sortBy, setSortBy] = useState<SortOption>("relevance");
   const [queryLoaded, setQueryLoaded] = useState(false);
+  // The page takes input before the router is ready, and those edits outrank the shared URL.
+  const editedRef = useRef({ search: false, printers: false, sort: false });
+  const lastQueryStringRef = useRef("");
   useEffect(() => {
     if (!isReady) return;
     // Read the URL after hydration so the first client render matches the static HTML.
     const params = new URLSearchParams(window.location.search);
     const sort = params.get("sort");
     // One hydration pass synchronizes static HTML with external URL state.
+    const edited = editedRef.current;
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setSearch(params.get("q") ?? "");
-    setSortBy(sort === "title" || sort === "creator" || sort === "recent" ? sort : "relevance");
-    setSelectedPrinters((params.get("printers") ?? "").split(",")
-      .filter((value): value is PrinterKey => printerKeys.includes(value as PrinterKey)));
+    if (!edited.search) setSearch(params.get("q") ?? "");
+    if (!edited.sort) setSortBy(sort === "title" || sort === "creator" || sort === "recent" ? sort : "relevance");
+    if (!edited.printers) {
+      setSelectedPrinters((params.get("printers") ?? "").split(",")
+        .filter((value): value is PrinterKey => printerKeys.includes(value as PrinterKey)));
+    }
+    // Compare later changes with the real URL, so an early edit that empties it still updates it.
+    lastQueryStringRef.current = params.toString();
     setQueryLoaded(true);
   }, [isReady]);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
-  const lastQueryStringRef = useRef("");
   const searchIndex = useMemo(() => buildModSearchIndex(mods), [mods]);
   const searchResult = useMemo(
     () => {
@@ -64,6 +71,7 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
   }, [total]);
 
   const handleSearchChange = (value: string) => {
+    editedRef.current.search = true;
     setSearch(value);
     setVisibleCount(PAGE_SIZE);
   };
@@ -85,11 +93,13 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
   };
 
   const handleSortChange = (value: SortOption) => {
+    editedRef.current.sort = true;
     setSortBy(value);
     setVisibleCount(PAGE_SIZE);
   };
 
   const clearFilters = () => {
+    editedRef.current = { search: true, printers: true, sort: true };
     setSearch("");
     setSelectedPrinters([]);
     setSortBy("relevance");
@@ -117,10 +127,16 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
   }, [hasMore, loadMore, shownCount]);
 
   const handleTogglePrinter = (printer: PrinterKey) => {
+    editedRef.current.printers = true;
     setSelectedPrinters((prev) =>
       prev.includes(printer) ? prev.filter((item) => item !== printer) : [...prev, printer],
     );
     setVisibleCount(PAGE_SIZE);
+  };
+
+  const handleAcceptPrinter = (printer: PrinterKey, remainingSearch: string) => {
+    handleSearchChange(remainingSearch);
+    if (!selectedPrinters.includes(printer)) handleTogglePrinter(printer);
   };
 
   useEffect(() => {
@@ -204,6 +220,7 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
           onSearchChange={handleSearchChange}
           activePrinters={selectedPrinters}
           onTogglePrinter={handleTogglePrinter}
+          onAcceptPrinter={handleAcceptPrinter}
           onClearFilters={clearFilters}
           sortBy={sortBy}
           onSortChange={handleSortChange}

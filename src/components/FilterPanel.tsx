@@ -1,7 +1,7 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 
 import type { ModSort } from "@/lib/modSearch";
-import type { PrinterKey } from "@/lib/printers";
+import { suggestPrinters, type PrinterKey } from "@/lib/printers";
 
 export type SortOption = ModSort;
 
@@ -30,6 +30,7 @@ interface FilterPanelProps {
   onSearchChange: (value: string) => void;
   activePrinters: PrinterKey[];
   onTogglePrinter: (printer: PrinterKey) => void;
+  onAcceptPrinter: (printer: PrinterKey, remainingSearch: string) => void;
   onClearFilters: () => void;
   sortBy: SortOption;
   onSortChange: (value: SortOption) => void;
@@ -50,6 +51,7 @@ export function FilterPanel(props: FilterPanelProps) {
     onSearchChange,
     activePrinters,
     onTogglePrinter,
+    onAcceptPrinter,
     onClearFilters,
     sortBy,
     onSortChange,
@@ -59,8 +61,16 @@ export function FilterPanel(props: FilterPanelProps) {
 
   const [chooserOpen, setChooserOpen] = useState(false);
   const chooserRef = useRef<HTMLButtonElement | null>(null);
+  const searchRef = useRef<HTMLInputElement | null>(null);
   const options = [...PRINTER_OPTIONS, ...SHARED_LINK_OPTIONS.filter(([key]) => activePrinters.includes(key))];
+  const suggestions = suggestPrinters(search);
   const hasActiveFilters = search.trim().length > 0 || activePrinters.length > 0 || sortBy !== "relevance";
+
+  const acceptSuggestion = (printer: PrinterKey, remainingSearch: string) => {
+    onAcceptPrinter(printer, remainingSearch);
+    // The suggestion is about to disappear, and the remaining terms are what is left to edit.
+    searchRef.current?.focus();
+  };
 
   const removePrinter = (printer: PrinterKey) => {
     onTogglePrinter(printer);
@@ -79,6 +89,7 @@ export function FilterPanel(props: FilterPanelProps) {
       <label className="search-field">
         <span className="sr-only">Search mods</span>
         <input
+          ref={searchRef}
           type="search"
           placeholder="Search mods, creators, parts"
           aria-describedby="search-help"
@@ -89,6 +100,15 @@ export function FilterPanel(props: FilterPanelProps) {
       <p id="search-help" className="sr-only">
         Search names, creators, descriptions, and compatible printers. Words can be in any order.
       </p>
+      {suggestions.length > 0 ? (
+        <div className="suggestions">
+          {suggestions.map(({ key, remaining }) => (
+            <button key={key} type="button" className="chip" onClick={() => acceptSuggestion(key, remaining)}>
+              Filter to {options.find(([option]) => option === key)?.[1].replace("Voron ", "")}
+            </button>
+          ))}
+        </div>
+      ) : null}
 
       <div onKeyDown={closeOnEscape}>
         <div className="printer-bar">

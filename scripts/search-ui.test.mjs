@@ -29,7 +29,7 @@ async function withExportedSite(journey) {
     browser = await chromium.launch({ headless: true });
     const errors = [];
     // A new context per tab, so a shared link restores from its URL alone.
-    const openTab = async (query = "", { viewport, failImages = false } = {}) => {
+    const openTab = async (query = "", { viewport, failImages = false, holdRouter = false } = {}) => {
       const context = await browser.newContext(viewport ? { viewport } : {});
       // Remote preview images are not under test and can stall the load event.
       await context.route((url) => url.hostname !== "127.0.0.1", (route) => route.abort());
@@ -37,7 +37,14 @@ async function withExportedSite(journey) {
       const page = await context.newPage();
       page.setDefaultTimeout(10000);
       page.on("pageerror", (error) => errors.push(error.message));
-      await page.goto(`http://127.0.0.1:${server.address().port}${basePath}/${query}`);
+      // The router reads a shared URL only after its build manifest arrives, so holding that file
+      // leaves a mounted page that takes input while the router is still not ready.
+      if (holdRouter) {
+        const gate = new Promise((resolve) => { page.releaseRouter = resolve; });
+        await context.route("**/_buildManifest.js", async (route) => { await gate; await route.continue(); });
+      }
+      await page.goto(`http://127.0.0.1:${server.address().port}${basePath}/${query}`,
+        holdRouter ? { waitUntil: "commit" } : {});
       return page;
     };
     await journey(openTab);
@@ -298,5 +305,107 @@ test("keyboard focus stays visible from the header to the first result", async (
       reached.push(focused.name.trim());
     }
     assert.ok(reached.some((name) => name.startsWith("Open ")), reached.join(" | "));
+  });
+});
+
+// The printer chooser only opens once the page is interactive.
+async function waitUntilInteractive(page) {
+  await page.waitForFunction(() => {
+    const toggle = document.querySelector("[aria-controls=printer-chooser]");
+    if (toggle?.getAttribute("aria-expanded") === "false") toggle.click();
+    return toggle?.getAttribute("aria-expanded") === "true";
+  });
+}
+
+test("a query typed before the router is ready survives, and the shared sort and printers restore", async () => {
+  await withExportedSite(async (openTab) => {
+    const page = await openTab("?q=fan&sort=title&printers=trident", { holdRouter: true });
+    await waitUntilInteractive(page);
+    await page.getByRole("searchbox").fill("skirt");
+    page.releaseRouter();
+
+    await page.waitForURL((url) => url.searchParams.get("q") === "skirt" &&
+      url.searchParams.get("sort") === "title" && url.searchParams.get("printers") === "trident");
+    assert.equal(await page.getByRole("searchbox").inputValue(), "skirt");
+    assert.equal(await page.getByLabel("Sort by").inputValue(), "title");
+    await page.getByRole("button", { name: "Remove Voron Trident filter" }).waitFor();
+  });
+});
+
+test("a sort and printer chosen before the router is ready survive, and the shared query restores", async () => {
+  await withExportedSite(async (openTab) => {
+    const page = await openTab("?q=fan&sort=title&printers=trident", { holdRouter: true });
+    await waitUntilInteractive(page);
+    await page.getByLabel("Sort by").selectOption("creator");
+    await box(page, "Voron Switchwire").check();
+    page.releaseRouter();
+
+    await page.waitForURL((url) => url.searchParams.get("q") === "fan" &&
+      url.searchParams.get("sort") === "creator" && url.searchParams.get("printers") === "switchwire");
+    assert.equal(await page.getByRole("searchbox").inputValue(), "fan");
+    assert.equal(await page.getByLabel("Sort by").inputValue(), "creator");
+    assert.equal(await box(page, "Voron Switchwire").isChecked(), true);
+    assert.equal(await box(page, "Voron Trident").isChecked(), false);
+  });
+});
+
+test("a query typed and erased before the router is ready stays erased, in the box and the URL", async () => {
+  await withExportedSite(async (openTab) => {
+    const page = await openTab("?q=fan", { holdRouter: true });
+    await waitUntilInteractive(page);
+    await page.getByRole("searchbox").fill("skirt");
+    await page.getByRole("searchbox").fill("");
+    page.releaseRouter();
+
+    await page.waitForURL((url) => !url.searchParams.has("q"));
+    assert.equal(await page.getByRole("searchbox").inputValue(), "");
+  });
+});
+
+test("a printer name in the query becomes a filter only when its suggestion is accepted", async () => {
+  await withExportedSite(async (openTab) => {
+    const page = await openTab();
+    const search = page.getByRole("searchbox");
+    const suggestion = page.getByRole("button", { name: "Filter to V2.4r2" });
+    const chip = page.getByRole("button", { name: "Remove Voron V2.4r2 filter" });
+    const count = () => page.getByRole("status").filter({ hasText: / of \d+ mods/ }).textContent();
+
+    await search.fill("V2.4r2 fan");
+    await suggestion.waitFor();
+    await page.waitForURL((url) => url.searchParams.get("q") === "V2.4r2 fan");
+    assert.equal(new URL(page.url()).searchParams.has("printers"), false);
+    assert.equal(await chip.count(), 0);
+
+    await search.press("Tab");
+    assert.equal(await suggestion.evaluate((element) => element === document.activeElement), true);
+    await page.keyboard.press("Enter");
+    await page.waitForURL((url) => url.searchParams.get("q") === "fan" && url.searchParams.get("printers") === "rev_v2_4r2");
+    assert.equal(await search.inputValue(), "fan");
+    assert.equal(await search.evaluate((element) => element === document.activeElement), true);
+    await chip.waitFor();
+    assert.equal(await suggestion.count(), 0);
+
+    // No real V2.4r2 listing mentions a fan, so these are all family-level evidence.
+    await unspecified(page).waitFor();
+    for (const { title, labels } of await results(unspecified(page))) assert.ok(labels.includes("V2.4"), title);
+    const filtered = await count();
+
+    await chip.click();
+    await page.waitForURL((url) => url.searchParams.get("q") === "fan" && !url.searchParams.has("printers"));
+    assert.equal(await search.inputValue(), "fan");
+    assert.ok(parseInt(await count(), 10) > parseInt(filtered, 10));
+
+    // A real listing with an explicit V2.4r2 label stays in the main group with its source link.
+    await search.fill("V2.4r2 cable port skirt");
+    await suggestion.click();
+    await page.waitForFunction(() => document.querySelector("article h3")?.textContent === "Cable Port Flush Mount Skirt");
+    assert.equal(await search.inputValue(), "cable port skirt");
+    assert.equal(await unspecified(page).getByRole("heading", { name: "Cable Port Flush Mount Skirt" }).count(), 0);
+    const listing = page.getByRole("article").first();
+    assert.match(await listing.getByRole("link", { name: /Open README/ }).getAttribute("href"),
+      /VoronUsers\/blob\/main\/printer_mods\/ppak10\/Cable_Port_Flush_Mount_Skirt\//);
+
+    await search.fill("ppak10");
+    await page.getByRole("heading", { name: "Enclosed Z-Chain Guide" }).waitFor();
   });
 });

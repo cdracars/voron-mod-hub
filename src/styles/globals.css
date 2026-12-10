@@ -44,7 +44,7 @@ h1, h2, h3 { font-family: "Barlow Semi Condensed", "Arial Narrow", "Segoe UI", s
 .search-field input { width: 100%; padding: 8px 12px; font-size: 1rem; }
 .search-field input::placeholder { color: #5b6670; }
 
-.printer-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.suggestions, .printer-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; max-width: 100%; padding: 8px 14px; border: 1px solid var(--graphite); border-radius: 6px; background: var(--graphite); color: #fff; font-size: .875rem; font-weight: 600; cursor: pointer; }
 .button:hover { background: #3a403d; }
 .chooser-toggle { background: var(--plate); color: var(--ink); }

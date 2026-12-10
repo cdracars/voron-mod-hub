@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { buildModSearchIndex, searchModGroups, searchMods, type ModSort } from "../src/lib/modSearch";
-import type { PrinterKey } from "../src/lib/printers";
+import { suggestPrinters, type PrinterKey } from "../src/lib/printers";
 import type { ModsData } from "../src/lib/types";
 import { parseCatalog } from "./catalog";
 
@@ -88,4 +88,29 @@ test("Switchwire finds CYD Screen Case in the checked-in catalog, which records 
   const found = searchModGroups(buildModSearchIndex(mods), "", "title", ["switchwire"]).listed;
   assert.deepEqual(found.find((mod) => mod.title === "CYD Screen Case")?.printerLabels, ["VSW"]);
   assert.ok(mods.every((mod) => Array.isArray(mod.printerLabels)), "every listing records its source labels");
+});
+
+const suggested = (query: string) => suggestPrinters(query).map(({ key, remaining }) => [key, remaining]);
+
+test("a recognized printer name offers its filter and the rest of the query", () => {
+  const cases: [string, PrinterKey, string][] = [
+    ["V2.4r2 fan", "rev_v2_4r2", "fan"], ["fan voron 2.4 r2 duct", "rev_v2_4r2", "fan duct"],
+    ["v24 fan", "v2_4", "fan"], ["Voron 2.4 fan", "v2_4", "fan"], ["fan, 2.4", "v2_4", "fan"],
+    ["v2.1 fan", "v2_1", "fan"], ["v2_2 fan", "v2_2", "fan"], ["V1.8 fan", "v1_8", "fan"], ["voron 1.6 fan", "v1_6", "fan"],
+    ["V0.1 fan", "rev_v0_1", "fan"], ["voron 0.2 fan", "rev_v0_2", "fan"], ["voron v0 fan", "v0", "fan"],
+    ["VSW skirt", "switchwire", "skirt"], ["voron switchwire", "switchwire", ""],
+    ["VT skirt", "trident", "skirt"], ["Voron Trident skirt", "trident", "skirt"],
+  ];
+  for (const [query, key, remaining] of cases) assert.deepEqual(suggested(query), [[key, remaining]], query);
+});
+
+test("several printer names are offered one at a time, in query order", () => {
+  assert.deepEqual(suggested("trident V2.4r2 fan"), [["trident", "V2.4r2 fan"], ["rev_v2_4r2", "trident fan"]]);
+});
+
+test("part words, other revisions and ordinary numbers offer no filter", () => {
+  for (const query of [
+    "", "fan", "vtail", "tridents", "v2.4r1 fan", "v2.4 r1 fan", "v0.3 fan", "v2.4.1", "0.2 nozzle", "1.8 degree",
+    "v2 fan", "24v fan", "mini-vt",
+  ]) assert.deepEqual(suggested(query), [], query);
 });

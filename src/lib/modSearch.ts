@@ -15,6 +15,8 @@ const compoundSpellings = new Map<string, string>([
 ]);
 const nonWord = new RegExp("[^\\p{L}\\p{N}]+", "gu");
 const combiningMark = new RegExp("\\p{M}", "gu");
+// Every listing sits under one of these, so searching them would match the whole catalog.
+const sourceFolder = /^(?:legacy_printers[/])?printer_mods[/]|^orphaned_mods[/]/;
 
 function normalize(value: string) {
   return value.normalize("NFKD").replace(/([a-z])([A-Z][a-z])/g, "$1 $2").toLowerCase().replace(combiningMark, "")
@@ -23,7 +25,7 @@ function normalize(value: string) {
     .replace(/\b(?:voron\s*)?v([012])[. -]([012468])\b/g, "v$1$2")
     .replace(/\b(?:0[._][12]|1[._][68]|2[._][124])\b/g, (match) => `v${match.replace(/[._]/, "")}`)
     .replace(/\bvsw\b/g, "switchwire").replace(/\bvt\b/g, "trident")
-    .replace(/\bvoron\s+(?=v?\d|trident)/g, "")
+    .replace(/\bvoron\s+(?=v?\d|trident|switchwire)/g, "")
     .replace(nonWord, " ").trim().split(" ")
     .map((word) => compoundSpellings.get(word) ?? word).join(" ");
 }
@@ -73,7 +75,7 @@ export function buildModSearchIndex(mods: readonly Mod[]): IndexedMod[] {
     return {
       mod, title, creator, titleWords, order,
       allWords: [...new Set([...titleWords, ...words(creator), ...words(normalize(mod.description)),
-        ...words(normalize(mod.repoPath ?? "")),
+        ...words(normalize((mod.repoPath ?? "").replace(sourceFolder, ""))),
         ...(mod.title.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [])
           .map((word) => word.replace(/^voron([012])$/, "v$1")),
         ...Object.entries(mod.compatibility).filter(([, flag]) => flag === "\u2713")
@@ -103,7 +105,9 @@ function score(entry: IndexedMod, phrase: string, terms: readonly string[], fuzz
   if (terms.every((term) => matchesToken(entry.titleWords, term))) return 40;
   if (entry.creator === phrase) return 35;
   if (entry.creator.startsWith(`${phrase} `)) return 30;
-  return Math.min(29, terms.filter((term) => matchesToken(entry.titleWords, term)).length);
+  // A whole title word counts for more than the start of a longer one.
+  return Math.min(29, terms.filter((term) => matchesToken(entry.titleWords, term)).length +
+    terms.filter((term) => entry.titleWords.includes(term)).length);
 }
 
 export function searchMods(...args: Parameters<typeof searchModGroups>): Mod[] {
