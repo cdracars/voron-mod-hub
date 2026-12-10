@@ -17,6 +17,8 @@ const combiningMark = new RegExp("\\p{M}", "gu");
 
 function normalize(value: string) {
   return value.normalize("NFKD").toLowerCase().replace(combiningMark, "")
+    .replace(/\b(?:voron\s*)?v?([012])[._ ]([0148])\b/g, "v$1$2")
+    .replace(/\bvoron\s+(?=v?\d|trident)/g, "")
     .replace(nonWord, " ").trim().split(" ")
     .map((word) => compoundSpellings.get(word) ?? word).join(" ");
 }
@@ -30,7 +32,22 @@ function phraseStartsAtWord(text: string, phrase: string) {
 }
 
 function matchesToken(tokens: readonly string[], query: string) {
-  return tokens.some((token) => token === query || (query.length >= 2 && token.startsWith(query)));
+  const singular = query.length > 3 && query.endsWith("s") ? query.slice(0, -1) : query;
+  return tokens.some((token) => token === query || (singular.length >= 2 && !/^v\d+$/.test(query) && token.startsWith(singular)));
+}
+
+// One edit or adjacent transposition, restricted to longer words to protect short part names.
+function isTypo(word: string, query: string): boolean {
+  if (query.length < 5 || Math.abs(word.length - query.length) > 1) return false;
+  let offset = 0;
+  while (offset < word.length && word[offset] === query[offset]) offset++;
+  if (word.length === query.length) {
+    return word.slice(offset + 1) === query.slice(offset + 1) ||
+      (word[offset] === query[offset + 1] && word[offset + 1] === query[offset] &&
+        word.slice(offset + 2) === query.slice(offset + 2));
+  }
+  const [longer, shorter] = word.length > query.length ? [word, query] : [query, word];
+  return longer.slice(offset + 1) === shorter.slice(offset);
 }
 
 type IndexedMod = {
@@ -50,15 +67,23 @@ export function buildModSearchIndex(mods: readonly Mod[]): IndexedMod[] {
     const titleWords = words(title);
     return {
       mod, title, creator, titleWords, order,
-      allWords: [...new Set([...titleWords, ...words(creator), ...words(normalize(mod.description))])],
+      allWords: [...new Set([...titleWords, ...words(creator), ...words(normalize(mod.description)),
+        ...words(normalize(mod.repoPath ?? "")),
+        ...Object.entries(mod.compatibility).filter(([, flag]) => flag === "\u2713")
+          .flatMap(([printer]) => words(normalize(printer))),
+      ])],
       date: Date.parse(mod.lastChanged ?? "") || 0,
     };
   });
 }
 
-function score(entry: IndexedMod, phrase: string, terms: readonly string[]) {
+function score(entry: IndexedMod, phrase: string, terms: readonly string[], fuzzy: boolean) {
   if (!terms.length) return 0;
-  if (!terms.every((term) => matchesToken(entry.allWords, term))) return -1;
+  const exact = terms.every((term) => matchesToken(entry.allWords, term));
+  if (!exact) {
+    return fuzzy && terms.every((term) => matchesToken(entry.allWords, term) ||
+      entry.allWords.some((word) => isTypo(word, term))) ? 0 : -1;
+  }
 
   const exactTitleWords = terms.every((term) => entry.titleWords.includes(term));
   if (entry.title === phrase) return 70;
@@ -80,10 +105,13 @@ export function searchMods(
 ): Mod[] {
   const phrase = normalize(query);
   const terms = [...new Set(words(phrase))];
-  return index
+  const ranked = index
     .filter(({ mod }) => printers.every((printer) => mod.compatibility[printer] === "✓"))
-    .map((entry) => ({ entry, score: score(entry, phrase, terms) }))
-    .filter((result) => result.score >= 0)
+    .map((entry) => ({ entry, score: score(entry, phrase, terms, true) }))
+    .filter((result) => result.score >= 0);
+  // Keep strict matches when available. Typo recovery only broadens an empty search.
+  const strict = ranked.filter(({ entry }) => score(entry, phrase, terms, false) >= 0);
+  return (strict.length ? strict : ranked)
     .sort((a, b) => {
       if (sort === "title") return a.entry.mod.title.localeCompare(b.entry.mod.title) || a.entry.order - b.entry.order;
       if (sort === "creator") return a.entry.mod.creator.localeCompare(b.entry.mod.creator) || a.entry.order - b.entry.order;

@@ -61,7 +61,8 @@ export function FilterPanel(props: FilterPanelProps) {
           Search mods
           <input
             type="search"
-            placeholder="Name, creator, or description"
+            placeholder="Try spool holder, stealth burner, or V2.4 fan"
+            aria-describedby="search-help"
             value={search}
             onChange={(event) => onSearchChange(event.target.value)}
             className="mt-2 min-h-11 w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-2 text-base font-normal text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
@@ -83,6 +84,9 @@ export function FilterPanel(props: FilterPanelProps) {
         </label>
       </div>
 
+      <p id="search-help" className="mt-2 text-xs text-zinc-400">
+        Search names, creators, descriptions, and compatible printers. Words can be in any order.
+      </p>
       <div className="mt-4 border-t border-zinc-800 pt-4">
         <p className="text-sm font-semibold text-zinc-200">
           Printer compatibility

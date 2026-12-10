@@ -68,3 +68,19 @@ test("recovers verified Stealthburner and toolhead mods from the checked-in cata
   assert.deepEqual(titles(searchMods(index, "burner stealth")).sort(), titles(stealth).sort());
   assert.deepEqual(titles(searchMods(index, "stealthburner")), titles(stealth));
 });
+
+
+test("matches printer aliases and plurals across catalog fields", () => {
+  const index = buildModSearchIndex([mod("Fan Mount")]);
+  for (const query of ["v2.4 fan", "Voron 2.4 fans", "v2_4 mount", "v24 fan"]) {
+    assert.equal(searchMods(index, query).length, 1, query);
+  }
+  assert.equal(searchMods(index, "v0.1 fan").length, 0);
+});
+
+test("recovers a single typo only when strict matching has no results", () => {
+  const index = buildModSearchIndex([mod("Spool Holder"), mod("Spool Holster")]);
+  assert.deepEqual(titles(searchMods(index, "spool hodler")), ["Spool Holder"]);
+  assert.deepEqual(titles(searchMods(index, "spool holder")), ["Spool Holder"]);
+  assert.deepEqual(searchMods(index, "spool unrelated"), []);
+});
