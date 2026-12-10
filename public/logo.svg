@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="275" height="64" viewBox="0 0 275 64">
+  <rect width="64" height="64" rx="10" fill="#202321"/>
+  <path d="M20 8H56V26L48 34V16H24L16 24V48H40L56 32V44L44 56H8V20Z" fill="#f7f7f2"/>
+  <path d="M30 24H40V34L32 42H24V30Z" fill="#ef4335"/>
+  <text x="80" y="20" fill="#c6c8c6" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="2">VORON</text>
+  <text x="78" y="50" fill="#ef4335" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" letter-spacing="-0.8">MOD HUB</text>
+</svg>

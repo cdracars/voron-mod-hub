@@ -7,13 +7,18 @@ import { chromium } from "playwright";
 
 async function withExportedSite(journey) {
   const root = path.resolve("out");
+  const html = await fs.readFile(path.join(root, "index.html"), "utf8");
+  const buildData = JSON.parse(html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/)[1]);
+  const basePath = (buildData.assetPrefix ?? "").replace(/\/$/, "");
   const server = http.createServer(async (request, response) => {
     const pathname = decodeURIComponent(new URL(request.url, "http://localhost").pathname);
-    const file = path.resolve(root, `.${pathname === "/" ? "/index.html" : pathname}`);
+    if (basePath && !pathname.startsWith(`${basePath}/`)) { response.writeHead(404).end(); return; }
+    const relativePath = pathname.slice(basePath.length);
+    const file = path.resolve(root, `.${relativePath === "/" ? "/index.html" : relativePath}`);
     if (!file.startsWith(root + path.sep)) { response.writeHead(403).end(); return; }
     try {
       const body = await fs.readFile(file);
-      const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json" };
+      const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml" };
       response.setHeader("Content-Type", types[path.extname(file)] ?? "application/octet-stream");
       response.end(body);
     } catch { response.writeHead(404).end(); }
@@ -29,8 +34,9 @@ async function withExportedSite(journey) {
       // Remote preview images are not under test and can stall the load event.
       await context.route((url) => url.hostname !== "127.0.0.1", (route) => route.abort());
       const page = await context.newPage();
+      page.setDefaultTimeout(10000);
       page.on("pageerror", (error) => errors.push(error.message));
-      await page.goto(`http://127.0.0.1:${server.address().port}/${query}`);
+      await page.goto(`http://127.0.0.1:${server.address().port}${basePath}/${query}`);
       return page;
     };
     await journey(openTab);
@@ -44,6 +50,15 @@ async function withExportedSite(journey) {
 test("exported search supports typing, filters, shared URLs, typo feedback and reset", async () => {
   await withExportedSite(async (openTab) => {
     const page = await openTab();
+    const faviconPath = await page.locator('link[rel="icon"]').getAttribute("href");
+    const favicon = await page.request.get(new URL(faviconPath, page.url()).href);
+    assert.equal(favicon.status(), 200);
+    assert.match(favicon.headers()["content-type"], /image\/svg\+xml/);
+    await page.waitForFunction(() => {
+      const mark = document.querySelector("header img");
+      return mark?.complete && mark.naturalWidth > 0;
+    });
+
     await page.getByRole("searchbox").fill("horseshoe spool holder");
     await page.waitForFunction(() => document.querySelector("article h3")?.textContent === "HorseshoeSpoolHolder");
     await page.getByRole("searchbox").fill("spool hodler");

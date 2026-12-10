@@ -97,3 +97,17 @@ test("finds arbitrarily separated exact names and exposes strict typo control", 
   assert.equal(searchMods(index, "horse shoe spool holder")[0].title, "HorseshoeSpoolHolder");
   assert.deepEqual(searchMods(index, "spool hodler", "relevance", [], false), []);
 });
+
+
+test("keeps printer versions indivisible across title, description, and compatibility", () => {
+  const index = buildModSearchIndex([
+    mod("Fan bracket", "Casey", "V1.1 fan controller"),
+    { ...mod("Legacy fan", "Other"), compatibility: { ...compatibility, v2_4: "?", v2_1: "\u2713" as const } },
+  ]);
+  for (const query of ["v2.1 fan", "V2_1 fan", "v2-1 fan", "2.1 fan", "v21 fan"]) {
+    assert.deepEqual(titles(searchMods(index, query, "relevance", [], false)), ["Legacy fan"], query);
+  }
+  const { mods } = JSON.parse(readFileSync(new URL("../public/mods.json", import.meta.url), "utf8")) as ModsData;
+  assert.ok(!searchMods(buildModSearchIndex(mods), "v2.1 fan", "relevance", [], false)
+    .some(({ title }) => title === "C17-EXT Filter HEPA Carbon"));
+});

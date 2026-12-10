@@ -89,3 +89,14 @@ SHA-256 so results can be associated with their inputs.
 
 Pull requests run the smoke suite and exported-interface journey in GitHub
 Actions. New catalog failures fail the evaluation command.
+
+## Review regressions
+
+The exported-interface server derives its mount path from the export's own
+Next.js build data. It serves and visits that path, including the GitHub Pages
+prefix used in Actions. The journey has bounded timeouts so missing hydration
+fails the job promptly.
+
+Printer versions normalize to one token. A V2.4 listing and a separate V1.1
+mention cannot combine into a V2.1 match. A synthetic cross-field regression
+and the catalog's C17-EXT counterexample enforce that distinction.
