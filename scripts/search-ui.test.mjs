@@ -157,7 +157,9 @@ test("an older shared revision key keeps its explicit-only scope and shows sourc
     assert.equal(await box(page, "Voron V0.2").isChecked(), false);
     assert.equal(await unspecified(page).count(), 0);
     for (const { title, labels } of await results(page)) assert.ok(labels.includes("V0.2"), title);
-    await legacy.click();
+    await legacy.focus();
+    await page.keyboard.press("Space");
+    assert.equal(await page.getByRole("button", { name: "Choose printers", exact: true }).evaluate((button) => document.activeElement === button), true);
     await page.waitForURL((url) => !url.searchParams.has("printers"));
     assert.equal(await legacy.count(), 0);
 

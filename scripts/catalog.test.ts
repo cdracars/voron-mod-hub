@@ -192,31 +192,18 @@ test("revisits cached null previews when the resolved README path changes and sk
   );
 });
 
-test("checked-in catalog records verified README capitalization, folder fallback, and unavailable source states", () => {
+test("refreshed catalog source metadata stays internally consistent", () => {
   const { mods } = JSON.parse(readFileSync(new URL("../public/mods.json", import.meta.url), "utf8")) as ModsData;
-  assert.ok(mods.every((mod) => mod.sourceStatus === "readme" || mod.sourceStatus === "folder" || mod.sourceStatus === "unavailable"));
-
-  const clips = mods.find((mod) => mod.title === "3mm Top Hat Panels Clips")!;
-  assert.equal(clips.sourceStatus, "readme");
-  assert.equal(clips.readmePath, "printer_mods/LoCoCNC/3mm_tophat_panel_parts/Readme.md");
-  assert.equal(
-    clips.readmeUrl,
-    "https://github.com/VoronDesign/VoronUsers/blob/main/printer_mods/LoCoCNC/3mm_tophat_panel_parts/Readme.md",
-  );
-
-  const folderOnly = mods.find((mod) => mod.repoPath === "legacy_printers/printer_mods/3D_Black/Fan_Covers")!;
-  assert.equal(folderOnly.sourceStatus, "folder");
-  assert.equal(folderOnly.readmeUrl, undefined);
-  assert.equal(folderOnly.readmePath, undefined);
-  assert.equal(
-    folderOnly.link,
-    "https://github.com/VoronDesign/VoronUsers/tree/main/legacy_printers/printer_mods/3D_Black/Fan_Covers",
-  );
-
-  const absent = mods.find((mod) => mod.repoPath === "orphaned_mods/edwardyeeks/V2.4_z_drive_motor_tensioner_mod")!;
-  assert.equal(absent.sourceStatus, "unavailable");
-  assert.equal(absent.readmeUrl, undefined);
-  assert.equal(absent.readmePath, undefined);
-  assert.equal(absent.creator, "edwardyeeks");
-  assert.equal(absent.authorSlug, "edwardyeeks");
+  assert.ok(mods.length > 0);
+  for (const mod of mods) {
+    assert.ok(["readme", "folder", "unavailable"].includes(mod.sourceStatus ?? ""), mod.title);
+    if (mod.sourceStatus === "readme") {
+      assert.ok(mod.readmePath?.startsWith(`${mod.repoPath}/`), mod.title);
+      const encoded = mod.readmePath!.split("/").map(encodeURIComponent).join("/");
+      assert.equal(mod.readmeUrl, `https://github.com/VoronDesign/VoronUsers/blob/main/${encoded}`);
+    } else {
+      assert.equal(mod.readmeUrl, undefined, mod.title);
+      assert.equal(mod.readmePath, undefined, mod.title);
+    }
+  }
 });

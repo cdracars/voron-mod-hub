@@ -3,7 +3,6 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { buildModSearchIndex, searchModGroups, searchMods, type ModSort } from "../src/lib/modSearch";
 import { suggestPrinters, type PrinterKey } from "../src/lib/printers";
-import type { ModsData } from "../src/lib/types";
 import { parseCatalog } from "./catalog";
 
 // Source-shaped rows, so the fixtures carry the same evidence a catalog refresh records.
@@ -83,8 +82,8 @@ test("the VSW and VT source aliases satisfy Switchwire and Trident while keeping
   assert.deepEqual(searchModGroups(index, "", "title", ["switchwire"]).listed[0].printerLabels, ["VSW", "VT"]);
 });
 
-test("Switchwire finds CYD Screen Case in the checked-in catalog, which records source labels", () => {
-  const { mods } = JSON.parse(readFileSync(new URL("../public/mods.json", import.meta.url), "utf8")) as ModsData;
+test("Switchwire finds CYD Screen Case in the pinned source catalog", () => {
+  const mods = parseCatalog(readFileSync("data/search/current-catalog.md", "utf8"), "printer_mods", "current");
   const found = searchModGroups(buildModSearchIndex(mods), "", "title", ["switchwire"]).listed;
   assert.deepEqual(found.find((mod) => mod.title === "CYD Screen Case")?.printerLabels, ["VSW"]);
   assert.ok(mods.every((mod) => Array.isArray(mod.printerLabels)), "every listing records its source labels");

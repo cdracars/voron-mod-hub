@@ -189,7 +189,12 @@ export function FilterPanel(props: FilterPanelProps) {
                   type="checkbox"
                   aria-label={label}
                   checked={activePrinters.includes(printerKey)}
-                  onChange={() => onTogglePrinter(printerKey)}
+                  onChange={() => {
+                    onTogglePrinter(printerKey);
+                    if (SHARED_LINK_OPTIONS.some(([key]) => key === printerKey)) {
+                      printerChooserRef.current?.focus();
+                    }
+                  }}
                 />
                 {label.replace("Voron ", "")}
               </label>
