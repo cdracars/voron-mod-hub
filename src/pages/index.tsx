@@ -3,13 +3,13 @@ import Image from "next/image";
 import type { GetStaticProps } from "next";
 import path from "path";
 import { promises as fs } from "fs";
-import { useMemo, useState, useEffect, useRef, useCallback } from "react";
+import { useMemo, useState, useEffect, useRef } from "react";
 import { useRouter } from "next/router";
 
 import type { Mod, ModsData } from "@/lib/types";
 import { buildModSearchIndex, searchModGroups } from "@/lib/modSearch";
 import { printerKeys, type PrinterKey } from "@/lib/printers";
-import { FilterPanel, type SortOption } from "@/components/FilterPanel";
+import { FilterPanel, printerDisplayName, type SortOption } from "@/components/FilterPanel";
 import { ModGrid } from "@/components/ModGrid";
 
 interface HomeProps {
@@ -49,7 +49,10 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
   }, [isReady]);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [showScrollTop, setShowScrollTop] = useState(false);
-  const sentinelRef = useRef<HTMLDivElement | null>(null);
+  const resultsRef = useRef<HTMLElement | null>(null);
+  const pendingFocusIndexRef = useRef<number | null>(null);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const printerChooserRef = useRef<HTMLButtonElement | null>(null);
   const searchIndex = useMemo(() => buildModSearchIndex(mods), [mods]);
   const searchResult = useMemo(
     () => {
@@ -66,12 +69,21 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
   const visibleUnspecified = revisionUnspecified.slice(0, Math.max(0, visibleCount - listed.length));
   const shownCount = visibleListed.length + visibleUnspecified.length;
   const hasMore = visibleCount < total;
-  const loadMore = useCallback(() => {
+  const loadMore = () => {
+    pendingFocusIndexRef.current = shownCount;
     setVisibleCount((count) => Math.min(count + PAGE_SIZE, total));
-  }, [total]);
+  };
+
+  useEffect(() => {
+    const targetIndex = pendingFocusIndexRef.current;
+    if (targetIndex === null || shownCount <= targetIndex) return;
+    pendingFocusIndexRef.current = null;
+    resultsRef.current?.querySelectorAll<HTMLElement>("article h3")[targetIndex]?.focus();
+  }, [shownCount]);
 
   const handleSearchChange = (value: string) => {
     editedRef.current.search = true;
+    pendingFocusIndexRef.current = null;
     setSearch(value);
     setVisibleCount(PAGE_SIZE);
   };
@@ -94,40 +106,40 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
 
   const handleSortChange = (value: SortOption) => {
     editedRef.current.sort = true;
+    pendingFocusIndexRef.current = null;
     setSortBy(value);
     setVisibleCount(PAGE_SIZE);
   };
 
   const clearFilters = () => {
     editedRef.current = { search: true, printers: true, sort: true };
+    pendingFocusIndexRef.current = null;
     setSearch("");
     setSelectedPrinters([]);
     setSortBy("relevance");
     setVisibleCount(PAGE_SIZE);
+    searchInputRef.current?.focus();
   };
 
-  useEffect(() => {
-    if (!hasMore) return;
-    if (typeof window === "undefined" || typeof IntersectionObserver === "undefined") return;
-    const sentinel = sentinelRef.current;
-    if (!sentinel) return;
+  const handleClearSearch = () => {
+    editedRef.current.search = true;
+    pendingFocusIndexRef.current = null;
+    setSearch("");
+    setVisibleCount(PAGE_SIZE);
+    searchInputRef.current?.focus();
+  };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[0];
-        if (entry.isIntersecting) {
-          loadMore();
-        }
-      },
-      { rootMargin: "320px" },
-    );
-
-    observer.observe(sentinel);
-    return () => observer.disconnect();
-  }, [hasMore, loadMore, shownCount]);
+  const handleRemovePrinters = () => {
+    editedRef.current.printers = true;
+    pendingFocusIndexRef.current = null;
+    setSelectedPrinters([]);
+    setVisibleCount(PAGE_SIZE);
+    printerChooserRef.current?.focus();
+  };
 
   const handleTogglePrinter = (printer: PrinterKey) => {
     editedRef.current.printers = true;
+    pendingFocusIndexRef.current = null;
     setSelectedPrinters((prev) =>
       prev.includes(printer) ? prev.filter((item) => item !== printer) : [...prev, printer],
     );
@@ -195,6 +207,9 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
         <meta name="twitter:image" content="https://cdracars.github.io/voron-mod-hub/social-preview.png" />
         <meta name="twitter:image:alt" content="Voron Mod Hub: search the community VoronUsers catalog and filter by printer family." />
       </Head>
+      <a href="#results" className="skip-link" onClick={() => resultsRef.current?.focus()}>
+        Skip to results
+      </a>
       <header className="site-header">
         <div className="site-header-inner">
           <Image src="favicon.svg" alt="" width={40} height={40} priority />
@@ -226,29 +241,37 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
           onSortChange={handleSortChange}
           totalMods={mods.length}
           filteredMods={total}
+          searchInputRef={searchInputRef}
+          printerChooserRef={printerChooserRef}
         />
 
-        {searchResult.approximate ? (
-          <p role="status" className="close-matches">Showing close spelling matches for “{search}”.</p>
-        ) : null}
-        <h2 className="sr-only">Results</h2>
-        <ModGrid mods={visibleListed} revisionUnspecified={visibleUnspecified} onClearFilters={clearFilters} />
+        <section id="results" ref={resultsRef} tabIndex={-1} aria-labelledby="results-heading" className="results-section">
+          <h2 id="results-heading" className="sr-only">Results</h2>
+          {searchResult.approximate ? (
+            <p role="status" className="close-matches">Showing close spelling matches for “{search}”.</p>
+          ) : null}
+          <ModGrid
+            mods={visibleListed}
+            revisionUnspecified={visibleUnspecified}
+            search={search}
+            activePrinterNames={selectedPrinters.map(printerDisplayName)}
+            onClearSearch={handleClearSearch}
+            onRemovePrinters={handleRemovePrinters}
+          />
 
-        <div className="paging">
-          <p>
-            Showing {shownCount} of {total} matching mods
-          </p>
-          {hasMore ? (
-            <>
-              <button type="button" onClick={loadMore} className="button">
-                Load more
-              </button>
-              <div ref={sentinelRef} className="h-1 w-full" aria-hidden />
-            </>
-          ) : (
-            <div className="h-1 w-full" aria-hidden />
-          )}
-        </div>
+          {total > 0 ? (
+            <div className="paging">
+              <p role="status" aria-live="polite" aria-atomic="true">
+                Showing {shownCount} of {total} matching mods
+              </p>
+              {hasMore ? (
+                <button type="button" onClick={loadMore} className="button">
+                  Load more
+                </button>
+              ) : null}
+            </div>
+          ) : null}
+        </section>
         <section aria-labelledby="catalog-notes-heading" className="catalog-notes">
           <h2 id="catalog-notes-heading">About the catalog and compatibility</h2>
           <p>

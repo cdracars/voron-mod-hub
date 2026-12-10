@@ -29,6 +29,9 @@ h1, h2, h3 { font-family: "Barlow Semi Condensed", "Arial Narrow", "Segoe UI", s
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 [hidden] { display: none !important; }
 
+.skip-link { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link:focus { position: fixed; left: 12px; top: 8px; z-index: 50; width: auto; height: auto; overflow: visible; clip-path: none; padding: 10px 14px; border: 1px solid #fff; border-radius: 6px; background: var(--graphite); color: #fff; font-size: .875rem; font-weight: 600; }
+
 .site-header { background: var(--graphite); color: #f7f7f2; }
 .site-header-inner { display: flex; align-items: center; gap: 12px; max-width: 66rem; margin: 0 auto; padding: 8px 16px; }
 .site-header-inner > div { flex: 1; min-width: 0; }
@@ -65,6 +68,7 @@ h1, h2, h3 { font-family: "Barlow Semi Condensed", "Arial Narrow", "Segoe UI", s
 .results-bar select { padding: 6px 8px; }
 
 .close-matches { margin-bottom: 8px; color: var(--warning); font-size: .875rem; font-weight: 600; }
+.results-section { border-radius: 8px; }
 
 /* Rows share one plate, parted by grooves like slotted extrusion. */
 .mod-list { overflow: hidden; border: 1px solid var(--groove); border-radius: 8px; background: var(--plate); }
@@ -93,7 +97,9 @@ h1, h2, h3 { font-family: "Barlow Semi Condensed", "Arial Narrow", "Segoe UI", s
 .unspecified h2 { color: var(--warning); font-size: 1.25rem; }
 .unspecified p { font-size: .875rem; }
 .unspecified > div:first-child p { color: var(--ink-soft); }
-.empty-state { display: grid; justify-items: center; gap: 12px; padding: 32px 16px; border: 1px dashed #727e88; border-radius: 8px; text-align: center; }
+.empty-state { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 12px; padding: 32px 16px; border: 1px dashed #727e88; border-radius: 8px; text-align: center; }
+.empty-state p { max-width: 60ch; }
+.empty-state-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 
 .paging { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 16px; color: var(--ink-soft); font-size: .875rem; }
 .catalog-notes { max-width: 70ch; margin: 16px auto 0; padding-top: 24px; border-top: 1px solid var(--groove); color: var(--ink-soft); font-size: .875rem; line-height: 1.6; }

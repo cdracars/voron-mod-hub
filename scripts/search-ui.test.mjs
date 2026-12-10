@@ -89,10 +89,11 @@ test("exported search supports typing, filters, shared URLs, typo feedback and r
     }
     assert.equal(page.url(), shared);
     await page.getByRole("searchbox").fill("zzzzunfindablepart");
-    await page.getByRole("button", { name: "Clear filters and show all mods" }).waitFor();
-    await page.getByRole("button", { name: "Clear filters and show all mods" }).click();
+    await page.getByRole("button", { name: "Clear search", exact: true }).waitFor();
+    await page.getByRole("button", { name: "Clear search", exact: true }).click();
     await page.locator("article").first().waitFor();
     assert.equal(await page.getByRole("searchbox").inputValue(), "");
+    await page.getByRole("button", { name: "Remove Voron Switchwire filter" }).waitFor();
   });
 });
 
@@ -407,5 +408,162 @@ test("a printer name in the query becomes a filter only when its suggestion is a
 
     await search.fill("ppak10");
     await page.getByRole("heading", { name: "Enclosed Z-Chain Guide" }).waitFor();
+  });
+});
+
+// Active element details for keyboard focus checks.
+const activeFocus = (page) => page.evaluate(() => {
+  const element = document.activeElement;
+  if (!element || element === document.body) return { lost: true };
+  const style = getComputedStyle(element);
+  const rect = element.getBoundingClientRect();
+  return {
+    lost: false,
+    tag: element.tagName,
+    text: (element.getAttribute("aria-label") ?? element.labels?.[0]?.textContent ?? element.textContent ?? "").trim(),
+    visible: rect.width > 0 && rect.height > 0 && rect.top >= 0 && rect.bottom <= window.innerHeight,
+    outlined: style.outlineStyle !== "none" && parseFloat(style.outlineWidth) >= 2,
+  };
+});
+
+test("zero results show context and recover independently by clearing search or removing printers", async () => {
+  await withExportedSite(async (openTab) => {
+    const page = await openTab("?q=top+hat&printers=switchwire&sort=title");
+    const status = page.getByRole("status").filter({ hasText: / of \d+ mods/ });
+    const clearSearch = page.getByRole("button", { name: "Clear search", exact: true });
+    const removePrinters = page.getByRole("button", { name: "Remove printer filters", exact: true });
+
+    await clearSearch.waitFor();
+    await removePrinters.waitFor();
+    assert.equal(await status.getAttribute("aria-live"), "polite");
+    assert.equal(await status.getAttribute("aria-atomic"), "true");
+    assert.match(await status.textContent(), /^0 of \d+ mods$/);
+    const context = await page.locator(".empty-state").textContent();
+    assert.match(context, /top hat/i);
+    assert.match(context, /Switchwire/);
+
+    // Clear search by keyboard: keeps Switchwire and title sort, announces updated count, focuses searchbox.
+    await clearSearch.focus();
+    await page.keyboard.press("Enter");
+    await page.waitForURL((url) => !url.searchParams.has("q") && url.searchParams.get("printers") === "switchwire" && url.searchParams.get("sort") === "title");
+    assert.equal(await page.getByRole("searchbox").inputValue(), "");
+    assert.equal(await page.getByLabel("Sort by").inputValue(), "title");
+    await page.getByRole("button", { name: "Remove Voron Switchwire filter" }).waitFor();
+    assert.match(await status.textContent(), /^[1-9]\d* of \d+ mods$/);
+    const afterClear = await results(page);
+    assert.ok(afterClear.length > 1);
+    assert.deepEqual(afterClear.map(({ title }) => title), byTitle(afterClear));
+    const searchFocus = await activeFocus(page);
+    assert.equal(searchFocus.lost, false);
+    assert.equal(searchFocus.tag, "INPUT");
+    assert.equal(searchFocus.visible, true);
+    assert.equal(searchFocus.outlined, true);
+
+    // Remove printer filters by keyboard: keeps query and creator sort, announces updated count, focuses Choose printers.
+    const page2 = await openTab("?q=top+hat&printers=switchwire&sort=creator");
+    const status2 = page2.getByRole("status").filter({ hasText: / of \d+ mods/ });
+    const removeBtn = page2.getByRole("button", { name: "Remove printer filters", exact: true });
+    await removeBtn.waitFor();
+    await removeBtn.focus();
+    await page2.keyboard.press("Enter");
+    await page2.waitForURL((url) => url.searchParams.get("q") === "top hat" && !url.searchParams.has("printers") && url.searchParams.get("sort") === "creator");
+    assert.equal(await page2.getByRole("searchbox").inputValue(), "top hat");
+    assert.equal(await page2.getByLabel("Sort by").inputValue(), "creator");
+    assert.equal(await page2.getByRole("button", { name: /Remove .* filter/ }).count(), 0);
+    assert.match(await status2.textContent(), /^[1-9]\d* of \d+ mods$/);
+    const creators = await page2.locator("article .mod-byline > :first-child").allTextContents();
+    assert.ok(creators.length > 1);
+    assert.deepEqual(creators, creators.toSorted((a, b) => a.localeCompare(b)));
+    const chooserFocus = await activeFocus(page2);
+    assert.equal(chooserFocus.lost, false);
+    assert.equal(chooserFocus.text, "Choose printers");
+    assert.equal(chooserFocus.visible, true);
+    assert.equal(chooserFocus.outlined, true);
+
+    // Query-only zero results offer only Clear search.
+    const queryOnly = await openTab("?q=zzzzunfindablepart");
+    await queryOnly.getByRole("button", { name: "Clear search", exact: true }).waitFor();
+    assert.equal(await queryOnly.getByRole("button", { name: "Remove printer filters", exact: true }).count(), 0);
+    assert.match(await queryOnly.locator(".empty-state").textContent(), /zzzzunfindablepart/);
+
+    // Printer-only zero results offer only Remove printer filters.
+    const printersOnly = await openTab("?printers=v1_6,trident");
+    await printersOnly.getByRole("button", { name: "Remove printer filters", exact: true }).waitFor();
+    assert.equal(await printersOnly.getByRole("button", { name: "Clear search", exact: true }).count(), 0);
+    const printerContext = await printersOnly.locator(".empty-state").textContent();
+    assert.match(printerContext, /V1\.6/);
+    assert.match(printerContext, /Trident/);
+  });
+});
+
+test("results section is keyboard-reachable and Load more keeps predictable focus through the final batch", async () => {
+  await withExportedSite(async (openTab) => {
+    const page = await openTab("?printers=switchwire&sort=title");
+    const region = page.getByRole("region", { name: "Results" });
+    await region.waitFor();
+
+    // Reach results directly from the top of the page via the skip link.
+    await page.keyboard.press("Tab");
+    const skipFocus = await activeFocus(page);
+    assert.equal(skipFocus.text, "Skip to results");
+    assert.equal(skipFocus.visible, true);
+    assert.equal(skipFocus.outlined, true);
+    await page.keyboard.press("Enter");
+    assert.equal(await region.evaluate((element) => element === document.activeElement), true);
+    await page.keyboard.press("Tab");
+    assert.equal(await page.evaluate(() => Boolean(document.activeElement?.closest("article"))), true);
+
+    const pagingStatus = region.getByRole("status").filter({ hasText: /Showing \d+ of \d+ matching mods/ });
+    const loadMore = region.getByRole("button", { name: "Load more", exact: true });
+    assert.equal(await pagingStatus.getAttribute("aria-live"), "polite");
+    assert.equal(await pagingStatus.getAttribute("aria-atomic"), "true");
+    assert.equal(await pagingStatus.textContent(), "Showing 24 of 68 matching mods");
+    assert.equal(await region.getByRole("article").count(), 24);
+
+    // Scrolling to the bottom does not auto-load more results; Load more is explicit.
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    assert.equal(await region.getByRole("article").count(), 24);
+    assert.equal(await pagingStatus.textContent(), "Showing 24 of 68 matching mods");
+
+    // Batch 2 (24 -> 48): focus moves to the first newly loaded mod heading.
+    await loadMore.focus();
+    await page.keyboard.press("Enter");
+    await page.waitForFunction(() => document.querySelectorAll("article").length === 48);
+    assert.equal(await pagingStatus.textContent(), "Showing 48 of 68 matching mods");
+    await loadMore.waitFor();
+    const expectedBatch2Title = await region.locator("article h3").nth(24).textContent();
+    const batch2Focus = await activeFocus(page);
+    assert.equal(batch2Focus.lost, false);
+    assert.equal(batch2Focus.tag, "H3");
+    assert.equal(batch2Focus.text, expectedBatch2Title);
+    assert.equal(batch2Focus.visible, true);
+    assert.equal(batch2Focus.outlined, true);
+
+    // Final batch (48 -> 68): Load more disappears and focus moves to the first mod of the final batch.
+    await loadMore.focus();
+    await page.keyboard.press("Enter");
+    await page.waitForFunction(() => document.querySelectorAll("article").length === 68);
+    assert.equal(await loadMore.count(), 0);
+    assert.equal(await pagingStatus.textContent(), "Showing 68 of 68 matching mods");
+    const expectedFinalTitle = await region.locator("article h3").nth(48).textContent();
+    const finalFocus = await activeFocus(page);
+    assert.equal(finalFocus.lost, false);
+    assert.equal(finalFocus.tag, "H3");
+    assert.equal(finalFocus.text, expectedFinalTitle);
+    assert.equal(finalFocus.visible, true);
+    assert.equal(finalFocus.outlined, true);
+    await page.keyboard.press("Tab");
+    const nextInFinalCard = await page.evaluate(() => {
+      const card = document.activeElement?.closest("article");
+      return card?.querySelector("h3")?.textContent ?? null;
+    });
+    assert.equal(nextInFinalCard, expectedFinalTitle);
+
+    // Zero results omit redundant paging text and Load more.
+    await page.getByRole("searchbox").fill("zzzzunfindablepart");
+    await page.getByRole("button", { name: "Clear search", exact: true }).waitFor();
+    assert.equal(await pagingStatus.count(), 0);
+    assert.equal(await loadMore.count(), 0);
   });
 });

@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useState, type KeyboardEvent, type RefObject } from "react";
 
 import type { ModSort } from "@/lib/modSearch";
 import { suggestPrinters, type PrinterKey } from "@/lib/printers";
@@ -25,6 +25,12 @@ const SHARED_LINK_OPTIONS: [PrinterKey, string][] = [
   ["v0_2", "Voron V0.2, explicit listings only"],
 ];
 
+const PRINTER_LABELS = new Map<PrinterKey, string>([...PRINTER_OPTIONS, ...SHARED_LINK_OPTIONS]);
+
+export function printerDisplayName(key: PrinterKey): string {
+  return (PRINTER_LABELS.get(key) ?? key).replace("Voron ", "");
+}
+
 interface FilterPanelProps {
   search: string;
   onSearchChange: (value: string) => void;
@@ -36,6 +42,8 @@ interface FilterPanelProps {
   onSortChange: (value: SortOption) => void;
   totalMods: number;
   filteredMods: number;
+  searchInputRef: RefObject<HTMLInputElement | null>;
+  printerChooserRef: RefObject<HTMLButtonElement | null>;
 }
 
 const sortOptions: { value: SortOption; label: string }[] = [
@@ -57,11 +65,11 @@ export function FilterPanel(props: FilterPanelProps) {
     onSortChange,
     totalMods,
     filteredMods,
+    searchInputRef,
+    printerChooserRef,
   } = props;
 
   const [chooserOpen, setChooserOpen] = useState(false);
-  const chooserRef = useRef<HTMLButtonElement | null>(null);
-  const searchRef = useRef<HTMLInputElement | null>(null);
   const options = [...PRINTER_OPTIONS, ...SHARED_LINK_OPTIONS.filter(([key]) => activePrinters.includes(key))];
   const suggestions = suggestPrinters(search);
   const hasActiveFilters = search.trim().length > 0 || activePrinters.length > 0 || sortBy !== "relevance";
@@ -69,19 +77,19 @@ export function FilterPanel(props: FilterPanelProps) {
   const acceptSuggestion = (printer: PrinterKey, remainingSearch: string) => {
     onAcceptPrinter(printer, remainingSearch);
     // The suggestion is about to disappear, and the remaining terms are what is left to edit.
-    searchRef.current?.focus();
+    searchInputRef.current?.focus();
   };
 
   const removePrinter = (printer: PrinterKey) => {
     onTogglePrinter(printer);
     // The chip is about to disappear, so hand focus to the control that can add it back.
-    chooserRef.current?.focus();
+    printerChooserRef.current?.focus();
   };
 
   const closeOnEscape = (event: KeyboardEvent) => {
     if (event.key !== "Escape" || !chooserOpen) return;
     setChooserOpen(false);
-    chooserRef.current?.focus();
+    printerChooserRef.current?.focus();
   };
 
   return (
@@ -89,7 +97,7 @@ export function FilterPanel(props: FilterPanelProps) {
       <label className="search-field">
         <span className="sr-only">Search mods</span>
         <input
-          ref={searchRef}
+          ref={searchInputRef}
           type="search"
           placeholder="Search mods, creators, parts"
           aria-describedby="search-help"
@@ -104,7 +112,7 @@ export function FilterPanel(props: FilterPanelProps) {
         <div className="suggestions">
           {suggestions.map(({ key, remaining }) => (
             <button key={key} type="button" className="chip" onClick={() => acceptSuggestion(key, remaining)}>
-              Filter to {options.find(([option]) => option === key)?.[1].replace("Voron ", "")}
+              Filter to {printerDisplayName(key)}
             </button>
           ))}
         </div>
@@ -113,7 +121,7 @@ export function FilterPanel(props: FilterPanelProps) {
       <div onKeyDown={closeOnEscape}>
         <div className="printer-bar">
           <button
-            ref={chooserRef}
+            ref={printerChooserRef}
             type="button"
             className="button chooser-toggle"
             aria-expanded={chooserOpen}
@@ -161,7 +169,7 @@ export function FilterPanel(props: FilterPanelProps) {
       </div>
 
       <div className="results-bar">
-        <p role="status" aria-live="polite">
+        <p role="status" aria-live="polite" aria-atomic="true">
           {filteredMods} of {totalMods} mods
         </p>
         <label>

@@ -4,7 +4,28 @@ import { ModCard } from "./ModCard";
 interface ModGridProps {
   mods: Mod[];
   revisionUnspecified: Mod[];
-  onClearFilters: () => void;
+  search: string;
+  activePrinterNames: string[];
+  onClearSearch: () => void;
+  onRemovePrinters: () => void;
+}
+
+function formatList(items: string[]): string {
+  if (items.length <= 2) return items.join(" and ");
+  return `${items.slice(0, -1).join(", ")}, and ${items[items.length - 1]}`;
+}
+
+function emptyStateMessage(query: string, printers: string[]): string {
+  if (query && printers.length > 0) {
+    return `No mods match “${query}” listed for ${formatList(printers)}.`;
+  }
+  if (query) {
+    return `No mods match “${query}”.`;
+  }
+  if (printers.length > 0) {
+    return `No mods are listed for ${formatList(printers)}.`;
+  }
+  return "No mods match the current filters.";
 }
 
 function Results({ mods }: { mods: Mod[] }) {
@@ -17,18 +38,36 @@ function Results({ mods }: { mods: Mod[] }) {
   );
 }
 
-export function ModGrid({ mods, revisionUnspecified, onClearFilters }: ModGridProps) {
+export function ModGrid({
+  mods,
+  revisionUnspecified,
+  search,
+  activePrinterNames,
+  onClearSearch,
+  onRemovePrinters,
+}: ModGridProps) {
   if (mods.length === 0 && revisionUnspecified.length === 0) {
+    const trimmedSearch = search.trim();
+    const hasSearch = trimmedSearch.length > 0;
+    const hasPrinters = activePrinterNames.length > 0;
+
     return (
       <div className="empty-state">
-        <p>No mods match the current filters.</p>
-        <button
-          type="button"
-          onClick={onClearFilters}
-          className="button"
-        >
-          Clear filters and show all mods
-        </button>
+        <p>{emptyStateMessage(trimmedSearch, activePrinterNames)}</p>
+        {hasSearch || hasPrinters ? (
+          <div className="empty-state-actions">
+            {hasSearch ? (
+              <button type="button" onClick={onClearSearch} className="button">
+                Clear search
+              </button>
+            ) : null}
+            {hasPrinters ? (
+              <button type="button" onClick={onRemovePrinters} className="button">
+                Remove printer filters
+              </button>
+            ) : null}
+          </div>
+        ) : null}
       </div>
     );
   }

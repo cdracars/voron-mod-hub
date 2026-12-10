@@ -43,7 +43,7 @@ export function ModCard({ mod }: ModCardProps) {
   return (
     <article className="mod-row">
       <div className="mod-copy">
-        <h3>{mod.title}</h3>
+        <h3 tabIndex={-1}>{mod.title}</h3>
         <p className="mod-byline">
           {mod.authorSlug ? (
             <a href={`https://github.com/${mod.authorSlug}`} target="_blank" rel="noopener noreferrer">
