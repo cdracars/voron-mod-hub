@@ -59,11 +59,6 @@
     "lastChanged": "2024-03-14T16:46:20+00:00",
     "readmePath": "printer_mods/khay/V2_3x_Keystone_Plugpanel/README.md"
   },
-  "LoCoCNC/3mm_tophat_panel_parts": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/LoCoCNC/3mm_tophat_panel_parts/Readme.md"
-  },
   "sgr33n/300mm-x-extrusion-endcap": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/sgr33n/300mm-x-extrusion-endcap/Images/300mm-X-Extrusion-Endcap-X-Carriage.jpg",
     "lastChanged": "2024-05-26T21:49:13+00:00",
@@ -99,11 +94,6 @@
     "lastChanged": "2024-01-08T16:38:25+00:00",
     "readmePath": "printer_mods/jeoje/4.3_Inch_Touchscreen_Mount/README.md"
   },
-  "Nomsplease/60mm_Shaft_Jig": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/Nomsplease/60mm_Shaft_Jig/README.md"
-  },
   "filotto78/6mm_slot_cover": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/filotto78/6mm_slot_cover/images/symmetric.jpg",
     "lastChanged": "2024-01-08T16:38:25+00:00",
@@ -123,16 +113,6 @@
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/printer_mods/Badnoob/AB-BN/overview.png",
     "lastChanged": "2024-01-08T16:38:25+00:00",
     "readmePath": "printer_mods/Badnoob/AB-BN/Readme.md"
-  },
-  "al3ph/analog_timer_mount": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/al3ph/analog_timer_mount/README.md"
-  },
-  "Badnoob/ABBN_for_Stock": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/Badnoob/ABBN_for_Stock/Readme.md"
   },
   "richardjm/adxl-chain": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/richardjm/adxl-chain/Images/TheDamage.jpg",
@@ -299,11 +279,6 @@
     "lastChanged": "2024-01-08T16:38:25+00:00",
     "readmePath": "printer_mods/davidauvergne/Center_cable_management_duct/README.txt"
   },
-  "Iakabos/C920_mount": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/Iakabos/C920_mount/README.md"
-  },
   "ryandam/Cable_management_duct": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/ryandam/Cable_management_duct/Images/VORON_V0.1_cable_management_duct.png",
     "lastChanged": "2024-01-08T16:38:25+00:00",
@@ -324,11 +299,6 @@
     "lastChanged": "2024-01-08T16:38:25+00:00",
     "readmePath": "printer_mods/padok/chain_anchor-ADXL345_mount/README.md"
   },
-  "hijax_pl/corner_panel_clip": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/hijax_pl/corner_panel_clip/README.md"
-  },
   "LoganFraser/ComboInlet": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/LoganFraser/ComboInlet/BothInlet.png",
     "lastChanged": "2024-01-08T16:38:25+00:00",
@@ -338,11 +308,6 @@
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/Dr-Info/corner_cable_cover_with_drop_down_holes/Images/top_corner_cable_cover_with_drop_holes_front.JPG",
     "lastChanged": "2024-02-01T10:07:10+00:00",
     "readmePath": "printer_mods/Dr-Info/corner_cable_cover_with_drop_down_holes/README.md"
-  },
-  "hijax_pl/ender_compatible_controller_mount": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/hijax_pl/ender_compatible_controller_mount/README.md"
   },
   "scanlory/clip_on_door_frame": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/scanlory/clip_on_door_frame/Images/full_front_view.jpg",
@@ -414,16 +379,6 @@
     "lastChanged": "2024-01-08T16:38:25+00:00",
     "readmePath": "printer_mods/evandepol/Crydom-GN-Guard/README.md"
   },
-  "xbst_/Max31865_DIN_Mount": {
-    "image": null,
-    "lastChanged": "2024-03-14T14:43:28+00:00",
-    "readmePath": "printer_mods/xbst_/Max31865_DIN_Mount/README.md"
-  },
-  "xbst_/Omron_DIN_Mount": {
-    "image": null,
-    "lastChanged": "2024-03-14T14:43:28+00:00",
-    "readmePath": "printer_mods/xbst_/Omron_DIN_Mount/README.md"
-  },
   "arkeet/dti-mount": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/arkeet/dti-mount/images/photo.jpg",
     "lastChanged": "2024-01-08T16:38:25+00:00",
@@ -438,16 +393,6 @@
     "image": "/mod-images/1a4d07346c92ca9d0591feee275370cd.jpg",
     "lastChanged": "2024-03-31T00:45:03+00:00",
     "readmePath": "printer_mods/Reemuson/SW_CYD_Screen_Case/README.md"
-  },
-  "tameike/DIN_Rail_SKR_1.3_90deg": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/tameike/DIN_Rail_SKR_1.3_90deg/Readme.md"
-  },
-  "tameike/DIN_Rail_2020_holder": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/tameike/DIN_Rail_2020_holder/Readme.md"
   },
   "Tircown/Display_mount_5inch": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/Tircown/Display_mount_5inch/Images/Capture.JPG",
@@ -464,25 +409,10 @@
     "lastChanged": "2024-01-08T16:38:25+00:00",
     "readmePath": "printer_mods/hijax_pl/din_rail_mount/README.md"
   },
-  "xbst_/Relay_DIN_Mount": {
-    "image": null,
-    "lastChanged": "2024-03-14T14:43:28+00:00",
-    "readmePath": "printer_mods/xbst_/Relay_DIN_Mount/README.md"
-  },
   "mosher/m3_door_hinges": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/mosher/m3_door_hinges/Door_Hinges_mod_with_M3_35mm.png",
     "lastChanged": "2024-01-08T16:38:25+00:00",
     "readmePath": "printer_mods/mosher/m3_door_hinges/README.md"
-  },
-  "Tircown/DIN_mount_RS-15-5": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/Tircown/DIN_mount_RS-15-5/README.md"
-  },
-  "DorjeDorf/Duet_3_3HC_Din_Bracket": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/DorjeDorf/Duet_3_3HC_Din_Bracket/readme.md"
   },
   "antoinecellerier/ds18b20-sensor-mount": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/antoinecellerier/ds18b20-sensor-mount/Images/CAD_3.jpg",
@@ -659,16 +589,6 @@
     "lastChanged": "2024-01-08T16:38:25+00:00",
     "readmePath": "printer_mods/claytono/fysetc-s6-v2-mount/README.md"
   },
-  "d3nny/mains_plug_panel_for_RND_165-00057": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/d3nny/mains_plug_panel_for_RND_165-00057/README.md"
-  },
-  "xbst_/Flat_Skirts": {
-    "image": null,
-    "lastChanged": "2024-03-14T14:43:28+00:00",
-    "readmePath": "printer_mods/xbst_/Flat_Skirts/README.md"
-  },
   "al3ph/filament_runout": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/al3ph/filament_runout/images/front.jpeg",
     "lastChanged": "2024-01-08T16:38:25+00:00",
@@ -714,11 +634,6 @@
     "lastChanged": "2024-01-08T16:38:25+00:00",
     "readmePath": "printer_mods/DrGhetto/GhettoPanels/README.md"
   },
-  "btp/Galileo_Switchwire_Chain_Mount": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/btp/Galileo_Switchwire_Chain_Mount/README.md"
-  },
   "BladeScraper-Designs/Horizontal-Spool-Holder": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/printer_mods/BladeScraper-Designs/Horizontal-Spool-Holder/img/Holder.png",
     "lastChanged": "2024-01-08T16:38:25+00:00",
@@ -728,11 +643,6 @@
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/printer_mods/LoganFraser/HorseshoeSpoolHolder/TI.jpg",
     "lastChanged": "2024-01-08T16:38:25+00:00",
     "readmePath": "printer_mods/LoganFraser/HorseshoeSpoolHolder/readme.md"
-  },
-  "xbst_/HOYMK_SSR_Mount": {
-    "image": null,
-    "lastChanged": "2024-03-14T14:43:28+00:00",
-    "readmePath": "printer_mods/xbst_/HOYMK_SSR_Mount/README.md"
   },
   "StvPtrsn/Keystone_Jack_Filtered_Mains_Panel": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/StvPtrsn/Keystone_Jack_Filtered_Mains_Panel/Images/rear.jpg",
@@ -754,11 +664,6 @@
     "lastChanged": "2024-01-08T16:38:25+00:00",
     "readmePath": "printer_mods/watt-this/in-situ_linear_rail_greasing/README.md"
   },
-  "tameike/Jetpack_V0": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/tameike/Jetpack_V0/Readme.md"
-  },
   "Hobson318/Klipper_Expander_Mount": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/Hobson318/Klipper_Expander_Mount/Images/Mount_Top.jpg",
     "lastChanged": "2024-01-08T16:38:25+00:00",
@@ -779,16 +684,6 @@
     "lastChanged": "2024-01-08T16:38:25+00:00",
     "readmePath": "printer_mods/reQu1em00/Kirigami_LED_Bed_Front/README.md"
   },
-  "Kosh42EFG/kirigami_bed_front": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/Kosh42EFG/kirigami_bed_front/README.md"
-  },
-  "raymondh/LargeSpoolHolders": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/raymondh/LargeSpoolHolders/README.md"
-  },
   "JosAr/Klicky-Probe": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/JosAr/Klicky-Probe/Photos/Klicky_Probe.png",
     "lastChanged": "2024-01-08T16:38:25+00:00",
@@ -804,11 +699,6 @@
     "lastChanged": "2024-01-21T20:17:15+00:00",
     "readmePath": "printer_mods/DerekBackus/LED_Holder/README.md"
   },
-  "al3ph/led_mount": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/al3ph/led_mount/README.md"
-  },
   "richardjm/led-mounts": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/richardjm/led-mounts/Images/White.jpg",
     "lastChanged": "2024-01-08T16:38:25+00:00",
@@ -819,11 +709,6 @@
     "lastChanged": "2024-01-08T16:38:25+00:00",
     "readmePath": "printer_mods/Koios/LED_Mounts/README.md"
   },
-  "eddie/LED_Bar_Clip": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/eddie/LED_Bar_Clip/Readme.md"
-  },
   "geoffreyyoung/lgx": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/geoffreyyoung/lgx/images/mgn12-rear.jpg",
     "lastChanged": "2024-01-08T16:38:25+00:00",
@@ -833,11 +718,6 @@
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/Nomsplease/V0_led_mounts/Images/lighting.jpg",
     "lastChanged": "2024-01-08T16:38:25+00:00",
     "readmePath": "printer_mods/Nomsplease/V0_led_mounts/README.md"
-  },
-  "Dr-Info/Lever_Connector_Mount_Side_Fan_Support": {
-    "image": null,
-    "lastChanged": "2024-02-01T10:07:10+00:00",
-    "readmePath": "printer_mods/Dr-Info/Lever_Connector_Mount_Side_Fan_Support/README.md"
   },
   "sammynorway/LGX-stealthburner-connector-cover": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/sammynorway/LGX-stealthburner-connector-cover/Images/Preview-front.png",
@@ -884,11 +764,6 @@
     "lastChanged": "2024-01-08T16:38:25+00:00",
     "readmePath": "printer_mods/Printopal/Magnetic_top_panel/readme.md"
   },
-  "Blamm/lrs-100": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/Blamm/lrs-100/README.md"
-  },
   "samwiseg0/lrs_screw_terminal_cover": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/samwiseg0/lrs_screw_terminal_cover/Images/lrs_50_screw_terminal_cover.png",
     "lastChanged": "2024-01-08T16:38:25+00:00",
@@ -919,11 +794,6 @@
     "lastChanged": "2024-01-08T16:38:25+00:00",
     "readmePath": "printer_mods/Le0n/Magnetic_Panels_with_Magnet_Inserts/README.md"
   },
-  "LoCoCNC/MGN7H_Shims": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/LoCoCNC/MGN7H_Shims/readme.md"
-  },
   "Long/Mantis_Dual_5015": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/printer_mods/Long/Mantis_Dual_5015/images/readme_mantis.jpg",
     "lastChanged": "2024-01-08T16:38:25+00:00",
@@ -943,11 +813,6 @@
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/samwiseg0/microfit_2x3_skirt_connector_adxl/Images/[a]_microfit_2x3_skirt_connector_adxl_skirt.png",
     "lastChanged": "2024-01-08T16:38:25+00:00",
     "readmePath": "printer_mods/samwiseg0/microfit_2x3_skirt_connector_adxl/README.md"
-  },
-  "gerritwellen/manta-m8p-bracket": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/gerritwellen/manta-m8p-bracket/README.md"
   },
   "MapleLeafMakers/Matchstick_Diffusers": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/MapleLeafMakers/Matchstick_Diffusers/Images/CAD1.png",
@@ -999,11 +864,6 @@
     "lastChanged": "2024-01-08T16:38:25+00:00",
     "readmePath": "printer_mods/mjoaris/Mini12864_LCD_Mount_for_V2.4/README.md"
   },
-  "Maverick/MiniSB_Rapido": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/Maverick/MiniSB_Rapido/ReadMe.md"
-  },
   "MapleLeafMakers/Modesty_Mesh": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/MapleLeafMakers/Modesty_Mesh/Images/render.png",
     "lastChanged": "2024-01-08T16:38:25+00:00",
@@ -1044,11 +904,6 @@
     "lastChanged": "2024-01-08T16:38:25+00:00",
     "readmePath": "printer_mods/Backenfutter/Mount_for_Electreeks_Camera/README.md"
   },
-  "LoCoCNC/Mosquito_PTFE_Cutting_Jig": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/LoCoCNC/Mosquito_PTFE_Cutting_Jig/readme.md"
-  },
   "JNP/Neopixel-Y_Rails": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/printer_mods/JNP/Neopixel-Y_Rails/Images/1.jpg",
     "lastChanged": "2024-01-08T16:38:25+00:00",
@@ -1079,11 +934,6 @@
     "lastChanged": "2024-01-08T16:38:25+00:00",
     "readmePath": "printer_mods/Empusas/BTT_Filament_Motion_Sensor_Mount/README.md"
   },
-  "ShinyPants/Orange_Pi_3_LTS_DIN": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/ShinyPants/Orange_Pi_3_LTS_DIN/Readme.md"
-  },
   "Slidr/PanzerChain2.4": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/printer_mods/Slidr/PanzerChain2.4/OverviewLarge.JPG",
     "lastChanged": "2024-01-08T16:38:25+00:00",
@@ -1104,25 +954,10 @@
     "lastChanged": "2024-01-08T16:38:25+00:00",
     "readmePath": "printer_mods/spacelab2021/Orbiter-Clockwork/README.md"
   },
-  "henrikssn/parametric_spool_holder": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/henrikssn/parametric_spool_holder/README.md"
-  },
   "sloscotty/TopHat_Cam_Extension": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/sloscotty/TopHat_Cam_Extension/Images/TopHat_Cam_Extension_Installed.jpg",
     "lastChanged": "2024-01-08T16:38:25+00:00",
     "readmePath": "printer_mods/sloscotty/TopHat_Cam_Extension/README.md"
-  },
-  "Slidr/PanzerBalls2.4": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/Slidr/PanzerBalls2.4/readme.md"
-  },
-  "slitte/PCB_Probe": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/slitte/PCB_Probe/readme.md"
   },
   "christophmueller/Phaetus_Dragonfly_BMO_Afterburner": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/christophmueller/Phaetus_Dragonfly_BMO_Afterburner/front.jpg",
@@ -1134,11 +969,6 @@
     "lastChanged": "2024-09-24T13:42:21+00:00",
     "readmePath": "printer_mods/Itzo1978/PEI_Stop/README.md"
   },
-  "StvPtrsn/Parts_Jigs_and_Mods": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/StvPtrsn/Parts_Jigs_and_Mods/README.md"
-  },
   "xbst_/LED_Holder": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/xbst_/LED_Holder/example.JPG",
     "lastChanged": "2024-01-08T16:38:25+00:00",
@@ -1149,11 +979,6 @@
     "lastChanged": "2024-01-08T16:38:25+00:00",
     "readmePath": "printer_mods/LoganFraser/PiPlate/README.md"
   },
-  "Nomsplease/V0_pi_zero_camera_mount": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/Nomsplease/V0_pi_zero_camera_mount/README.md"
-  },
   "richardjm/picam-corner": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/richardjm/picam-corner/Images/TheView.jpg",
     "lastChanged": "2024-01-08T16:38:25+00:00",
@@ -1163,11 +988,6 @@
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/printer_mods/Mac10goesBRRRT/BTT_PiTFT/images/PiTFT_Render.png",
     "lastChanged": "2024-01-08T16:38:25+00:00",
     "readmePath": "printer_mods/Mac10goesBRRRT/BTT_PiTFT/readme.md"
-  },
-  "Nomsplease/V0_pocket_watch_rear_relocation": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/Nomsplease/V0_pocket_watch_rear_relocation/README.md"
   },
   "jatson/plug_panel_schurter": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/jatson/plug_panel_schurter/images/Schurter-CD14.1101.151.jpg",
@@ -1314,16 +1134,6 @@
     "lastChanged": "2024-01-08T16:38:25+00:00",
     "readmePath": "printer_mods/Andre/Revo_Nozzle_Skirt_Trident/README.md"
   },
-  "Nomsplease/V0_panel_mounts": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/Nomsplease/V0_panel_mounts/README.md"
-  },
-  "Oakman/RPI_Metal_DIN_Mount": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/Oakman/RPI_Metal_DIN_Mount/Readme.md"
-  },
   "ommy/roller_brackets": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/ommy/roller_brackets/vrollers.jpg",
     "lastChanged": "2024-01-08T16:38:25+00:00",
@@ -1343,11 +1153,6 @@
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/aTinyShellScript/RS_PSU_DIN_Brackets/Images/brackets.jpg",
     "lastChanged": "2024-01-08T16:38:25+00:00",
     "readmePath": "printer_mods/aTinyShellScript/RS_PSU_DIN_Brackets/README.md"
-  },
-  "xbst_/V0_Screw_Front_Hinge_Mod": {
-    "image": null,
-    "lastChanged": "2024-03-14T14:43:28+00:00",
-    "readmePath": "printer_mods/xbst_/V0_Screw_Front_Hinge_Mod/README.md"
   },
   "RikersBeard/RS-50-5_Bracket": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/RikersBeard/RS-50-5_Bracket/Images/RS-50-5_PSU_Bracket.jpg",
@@ -1408,11 +1213,6 @@
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/printer_mods/LoCoCNC/ssr_strap/ssr_strap.JPG",
     "lastChanged": "2024-01-08T16:38:25+00:00",
     "readmePath": "printer_mods/LoCoCNC/ssr_strap/readme.md"
-  },
-  "slitte/ssd_bracket": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/slitte/ssd_bracket/readme.md"
   },
   "aeresov/SKR_DIN_mount": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/printer_mods/aeresov/SKR_DIN_mount/images/photo_bare_1.png",
@@ -1554,11 +1354,6 @@
     "lastChanged": "2024-01-08T16:38:25+00:00",
     "readmePath": "printer_mods/DaGrooch13/Tophat_Exhaust_Filter/README.md"
   },
-  "tameike/V0_TR_Mounting_Frame": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/tameike/V0_TR_Mounting_Frame/Readme.md"
-  },
   "LoganFraser/TridentInvertedElectronics": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/printer_mods/LoganFraser/TridentInvertedElectronics/InvertedElectronics.png",
     "lastChanged": "2024-01-08T16:38:25+00:00",
@@ -1639,11 +1434,6 @@
     "lastChanged": "2024-01-08T16:38:25+00:00",
     "readmePath": "printer_mods/MapleLeafMakers/Umbilical_Collar/README.md"
   },
-  "Iakabos/V0_beltchain": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/Iakabos/V0_beltchain/README.md"
-  },
   "xbst_/V0_Skirt_Buttons": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/xbst_/V0_Skirt_Buttons/Pi.png",
     "lastChanged": "2024-01-08T16:38:25+00:00",
@@ -1678,16 +1468,6 @@
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/arkeet/v0-dc-inlet/Images/render.png",
     "lastChanged": "2024-01-08T16:38:25+00:00",
     "readmePath": "printer_mods/arkeet/v0-dc-inlet/README.md"
-  },
-  "Nashuar/V0_Dragon_ToolheadStockScrews": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/Nashuar/V0_Dragon_ToolheadStockScrews/README.md"
-  },
-  "Mellow/V0_Fly-Gemini": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/Mellow/V0_Fly-Gemini/readme.md"
   },
   "ponkotsu1/V0_Launchpad_Skirt": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/ponkotsu1/V0_Launchpad_Skirt/Images/top.jpg",
@@ -1729,20 +1509,10 @@
     "lastChanged": "2024-01-08T16:38:25+00:00",
     "readmePath": "printer_mods/Zen3D/V0_MidPanel_HexPattern/README.md"
   },
-  "yeri/V0_Magnetic_Panels": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/yeri/V0_Magnetic_Panels/README.md"
-  },
   "zruncho/V0_No_Drop_Nuts": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/zruncho/V0_No_Drop_Nuts/images/z_inside_corner.jpg",
     "lastChanged": "2024-01-08T16:38:25+00:00",
     "readmePath": "printer_mods/zruncho/V0_No_Drop_Nuts/README.md"
-  },
-  "Dan88/V0skirt": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/Dan88/V0skirt/README.md"
   },
   "madros/V0_skirt_OLED": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/printer_mods/madros/V0_skirt_OLED/img/V0_skirt_OLED.svg",
@@ -1788,11 +1558,6 @@
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/KiloQubit/V0_reverse_bowden_mount/mount.jpg",
     "lastChanged": "2024-01-08T16:38:25+00:00",
     "readmePath": "printer_mods/KiloQubit/V0_reverse_bowden_mount/README.md"
-  },
-  "kirby/v0_sherpa_mini_direct_drive": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/kirby/v0_sherpa_mini_direct_drive/README.md"
   },
   "claytono/v0-zip-tie-skirts": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/claytono/v0-zip-tie-skirts/V0_Zip_Tie_Skirts.png",
@@ -1939,11 +1704,6 @@
     "lastChanged": "2024-01-08T16:38:25+00:00",
     "readmePath": "printer_mods/LoCoCNC/wire_grommets/readme.md"
   },
-  "xbst_/V2.4_Fanless_Middle_Skirt": {
-    "image": null,
-    "lastChanged": "2024-03-14T14:43:28+00:00",
-    "readmePath": "printer_mods/xbst_/V2.4_Fanless_Middle_Skirt/README.md"
-  },
   "JJFX/CRTouch_Snap_Mount": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/JJFX/CRTouch_Snap_Mount/Images/CRTouch-ex1_sm.jpg",
     "lastChanged": "2024-01-08T16:38:25+00:00",
@@ -2019,20 +1779,10 @@
     "lastChanged": "2024-01-08T16:38:25+00:00",
     "readmePath": "printer_mods/DaGlo/Voron_V0_MW_PS_Bracket/README.md"
   },
-  "madfabrications/Vertical_PSU_Mount": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/madfabrications/Vertical_PSU_Mount/README.md"
-  },
   "claytono/2.4-extrusion-jig": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/claytono/2.4-extrusion-jig/image.png",
     "lastChanged": "2024-01-08T16:38:25+00:00",
     "readmePath": "printer_mods/claytono/2.4-extrusion-jig/README.md"
-  },
-  "jasonc/Z_Idler_Shoulder_Bolt": {
-    "image": null,
-    "lastChanged": "2024-01-08T16:38:25+00:00",
-    "readmePath": "printer_mods/jasonc/Z_Idler_Shoulder_Bolt/README.md"
   },
   "evandepol/Voron2.4-Cable-clamps": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/evandepol/Voron2.4-Cable-clamps/Images/annotated.jpg",
@@ -2164,11 +1914,6 @@
     "lastChanged": "2024-01-08T16:38:25+00:00",
     "readmePath": "printer_mods/BlueBear/Ziptie_Mount/README.md"
   },
-  "xbst_/ZipClip_v0": {
-    "image": null,
-    "lastChanged": "2024-03-14T14:43:28+00:00",
-    "readmePath": "printer_mods/xbst_/ZipClip_v0/README.md"
-  },
   "muradir/Zodiac_BMO_Stealthburner_Toolhead": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/master/printer_mods/muradir/Zodiac_BMO_Stealthburner_Toolhead/images/Toolhead.jpg",
     "lastChanged": "2024-01-08T16:38:25+00:00",
@@ -2178,18 +1923,6 @@
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/printer_mods/Sjack1209/Fridge_Door_Light_Switch/Images/CAD.png",
     "lastChanged": "2025-12-30T22:22:09+00:00",
     "readmePath": "printer_mods/Sjack1209/Fridge_Door_Light_Switch/README.md"
-  },
-  "legacy_printers/printer_mods/ArmyAg08/Panels": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/ArmyAg08/Panels/README.md"
-  },
-  "legacy_printers/printer_mods/Armstr0ng/Led_extrusions_mount": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/Armstr0ng/Led_extrusions_mount/README.md"
-  },
-  "legacy_printers/printer_mods/bryansj/RPi_Frame_with_Heatsink_90deg": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/bryansj/RPi_Frame_with_Heatsink_90deg/readme.md"
   },
   "legacy_printers/printer_mods/ArmyAg08/Logitech_C270_Mounts": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/legacy_printers/printer_mods/ArmyAg08/Logitech_C270_Mounts/Logitech_C270_Mount.jpg",
@@ -2203,10 +1936,6 @@
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/legacy_printers/printer_mods/bryansj/Befenybay_Chain_Anchors/mount1.jpg",
     "readmePath": "legacy_printers/printer_mods/bryansj/Befenybay_Chain_Anchors/readme.md"
   },
-  "legacy_printers/printer_mods/bryansj/Keystone_Jack_Universal_Skirt_Insert": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/bryansj/Keystone_Jack_Universal_Skirt_Insert/readme.md"
-  },
   "legacy_printers/printer_mods/blamm/jigs": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/legacy_printers/printer_mods/blamm/jigs/blind_hole_jig.png",
     "readmePath": "legacy_printers/printer_mods/blamm/jigs/README.md"
@@ -2214,10 +1943,6 @@
   "legacy_printers/printer_mods/chilicoke/Low_profile_exhaust_duct_adapter": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/legacy_printers/printer_mods/chilicoke/Low_profile_exhaust_duct_adapter/installed.jpg?raw=true",
     "readmePath": "legacy_printers/printer_mods/chilicoke/Low_profile_exhaust_duct_adapter/README.md"
-  },
-  "legacy_printers/printer_mods/Cerulean/Respooler": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/Cerulean/Respooler/readme.md"
   },
   "legacy_printers/printer_mods/blamm/relay_bracket": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/legacy_printers/printer_mods/blamm/relay_bracket/bracket.jpg",
@@ -2231,10 +1956,6 @@
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/legacy_printers/printer_mods/blamm/hepa_filter/1.jpg",
     "readmePath": "legacy_printers/printer_mods/blamm/hepa_filter/README.md"
   },
-  "legacy_printers/printer_mods/christophmuellerorg/mains_plug_panel_for_RND_165-00057": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/christophmuellerorg/mains_plug_panel_for_RND_165-00057/README.md"
-  },
   "legacy_printers/printer_mods/cadriel/triangle_lab_filament_sensor_mount": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/legacy_printers/printer_mods/cadriel/triangle_lab_filament_sensor_mount/triangle_lab_filament_sensor_mount_small.jpeg",
     "readmePath": "legacy_printers/printer_mods/cadriel/triangle_lab_filament_sensor_mount/README.md"
@@ -2243,41 +1964,13 @@
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/legacy_printers/printer_mods/christophmuellerorg/duet_maestro_frame_mount_skirt/duet_maestro_holder.PNG",
     "readmePath": "legacy_printers/printer_mods/christophmuellerorg/duet_maestro_frame_mount_skirt/README.md"
   },
-  "legacy_printers/printer_mods/Danowar/F6_Board_Mount": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/Danowar/F6_Board_Mount/readme.md"
-  },
-  "legacy_printers/printer_mods/Danowar/Load_Cell_Spool_Holder": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/Danowar/Load_Cell_Spool_Holder/readme.md"
-  },
-  "legacy_printers/printer_mods/Danowar/Dual_Mobuis_Mount": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/Danowar/Dual_Mobuis_Mount/readme.md"
-  },
   "legacy_printers/printer_mods/Danowar/AltZChain": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/legacy_printers/printer_mods/Danowar/AltZChain/AltZChain1.jpg",
     "readmePath": "legacy_printers/printer_mods/Danowar/AltZChain/readme.md"
   },
-  "legacy_printers/printer_mods/Danowar/TL_2-to-1_Mosquito_Toolhead_Adapter": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/Danowar/TL_2-to-1_Mosquito_Toolhead_Adapter/readme.md"
-  },
-  "legacy_printers/printer_mods/Danowar/Tablet_Mount": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/Danowar/Tablet_Mount/readme.md"
-  },
-  "legacy_printers/printer_mods/Danowar/Humidity_Sensor_Bracket": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/Danowar/Humidity_Sensor_Bracket/readme.md"
-  },
   "legacy_printers/printer_mods/Danowar/V2.2_Wrench": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/legacy_printers/printer_mods/Danowar/V2.2_Wrench/2.2_Wrench.PNG",
     "readmePath": "legacy_printers/printer_mods/Danowar/V2.2_Wrench/readme.md"
-  },
-  "legacy_printers/printer_mods/exquyre/einsy+ramps": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/exquyre/einsy+ramps/Readme.md"
   },
   "legacy_printers/printer_mods/Dunar/Panel_Rest": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/legacy_printers/printer_mods/Dunar/Panel_Rest/panel_rest.jpg",
@@ -2295,37 +1988,9 @@
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/legacy_printers/printer_mods/exquyre/LED_bar_mount/led_mount_F360_screenshot.jpg",
     "readmePath": "legacy_printers/printer_mods/exquyre/LED_bar_mount/Readme.md"
   },
-  "legacy_printers/printer_mods/Gamsche/skirt_keystone": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/Gamsche/skirt_keystone/readme"
-  },
-  "legacy_printers/printer_mods/GustavtheMighty/4.3-Paneldue_Case": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/GustavtheMighty/4.3-Paneldue_Case/ReadMe"
-  },
-  "legacy_printers/printer_mods/hiemmer/Tool_Holders": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/hiemmer/Tool_Holders/README.md"
-  },
   "legacy_printers/printer_mods/Iakabos/Mini12864_display_mount": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/legacy_printers/printer_mods/Iakabos/Mini12864_display_mount/Display_mount.png",
     "readmePath": "legacy_printers/printer_mods/Iakabos/Mini12864_display_mount/README.md"
-  },
-  "legacy_printers/printer_mods/Jasperkm/Fire_alarm_mount": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/Jasperkm/Fire_alarm_mount/readme.md"
-  },
-  "legacy_printers/printer_mods/Jasperkm/5mm_panel_mounting": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/Jasperkm/5mm_panel_mounting/readme.md"
-  },
-  "legacy_printers/printer_mods/Jasperkm/Brush_holder": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/Jasperkm/Brush_holder/readme.md"
-  },
-  "legacy_printers/printer_mods/Jasperkm/Exhaust_fan_guard": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/Jasperkm/Exhaust_fan_guard/readme.md"
   },
   "legacy_printers/printer_mods/JaredC01/Keystone_Power_Panel": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/legacy_printers/printer_mods/JaredC01/Keystone_Power_Panel/panels.png",
@@ -2342,42 +2007,6 @@
   "legacy_printers/printer_mods/JaredC01/Mini_12864_Voron_Knob": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/legacy_printers/printer_mods/JaredC01/Mini_12864_Voron_Knob/knobdark.jpg",
     "readmePath": "legacy_printers/printer_mods/JaredC01/Mini_12864_Voron_Knob/readme.md"
-  },
-  "legacy_printers/printer_mods/Jasperkm/Panel_key_wrench": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/Jasperkm/Panel_key_wrench/readme.md"
-  },
-  "legacy_printers/printer_mods/Jasperkm/LED_strip_holder": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/Jasperkm/LED_strip_holder/readme.md"
-  },
-  "legacy_printers/printer_mods/Jasperkm/Skirt_mods": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/Jasperkm/Skirt_mods/readme.md"
-  },
-  "legacy_printers/printer_mods/JeJeff/VORON2.1/2020_5mm_Slot_Cover": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/JeJeff/VORON2.1/2020_5mm_Slot_Cover/README.md"
-  },
-  "legacy_printers/printer_mods/Jasperkm/Simple_tool_holder": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/Jasperkm/Simple_tool_holder/readme.md"
-  },
-  "legacy_printers/printer_mods/JustinVoelker/Mains_Plug_Panel_with_RJ45": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/JustinVoelker/Mains_Plug_Panel_with_RJ45/README.md"
-  },
-  "legacy_printers/printer_mods/JeJeff/VORON2.1/Cable_Tie_Mount": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/JeJeff/VORON2.1/Cable_Tie_Mount/README.md"
-  },
-  "legacy_printers/printer_mods/JeJeff/VORON2.1/Mains_Plug_Panel_with_RJ45_Panel_Mount": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/JeJeff/VORON2.1/Mains_Plug_Panel_with_RJ45_Panel_Mount/README.md"
-  },
-  "legacy_printers/printer_mods/masgar/BTT_SKR_Mini_v1.1_mounting_frame": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/masgar/BTT_SKR_Mini_v1.1_mounting_frame/README.md"
   },
   "legacy_printers/printer_mods/manfre/cable_chains": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/legacy_printers/printer_mods/manfre/cable_chains/10x15-cable-chain.jpg?raw=true",
@@ -2403,18 +2032,6 @@
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/legacy_printers/printer_mods/masgar/2-in-1_hotend_housing/images/measures.png?raw=true",
     "readmePath": "legacy_printers/printer_mods/masgar/2-in-1_hotend_housing/README.md"
   },
-  "legacy_printers/printer_mods/K1JWG/PanelDue7iLogo": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/K1JWG/PanelDue7iLogo/README.md"
-  },
-  "legacy_printers/printer_mods/Nashuar/7.0-WaveShare_Screen": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/Nashuar/7.0-WaveShare_Screen/Readme.md"
-  },
-  "legacy_printers/printer_mods/Nashuar/LEDBERG_LED_Mount": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/Nashuar/LEDBERG_LED_Mount/Readme.md"
-  },
   "legacy_printers/printer_mods/OrkusMG/DragonToolhead": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/legacy_printers/printer_mods/OrkusMG/DragonToolhead/Front.jpg",
     "readmePath": "legacy_printers/printer_mods/OrkusMG/DragonToolhead/ReadMe.md"
@@ -2427,85 +2044,13 @@
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/legacy_printers/printer_mods/OrkusMG/VoronFrontSwivelLED/1.jpeg",
     "readmePath": "legacy_printers/printer_mods/OrkusMG/VoronFrontSwivelLED/ReadMe.md"
   },
-  "legacy_printers/printer_mods/PhilLeMint/Indicator_Mount": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/PhilLeMint/Indicator_Mount/ReadMe"
-  },
-  "legacy_printers/printer_mods/PhilLeMint/c920_Mount": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/PhilLeMint/c920_Mount/ReadMe"
-  },
-  "legacy_printers/printer_mods/PhilLeMint/Dual_LED_Light_Mount": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/PhilLeMint/Dual_LED_Light_Mount/ReadMe"
-  },
-  "legacy_printers/printer_mods/PhilLeMint/Panel_Mounting": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/PhilLeMint/Panel_Mounting/ReadMe"
-  },
-  "legacy_printers/printer_mods/PhilLeMint/Velocity_Stack": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/PhilLeMint/Velocity_Stack/ReadMe"
-  },
-  "legacy_printers/printer_mods/randommen96/LCD_bracket_extended": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/randommen96/LCD_bracket_extended/README.md"
-  },
-  "legacy_printers/printer_mods/przybybr/V2_1OmronMount": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/przybybr/V2_1OmronMount/README.md"
-  },
   "legacy_printers/printer_mods/schlank/turbocharger": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/legacy_printers/printer_mods/schlank/turbocharger/img/turbocharger.png",
     "readmePath": "legacy_printers/printer_mods/schlank/turbocharger/README.md"
   },
-  "legacy_printers/printer_mods/randommen96/Raspi_cam_mount": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/randommen96/Raspi_cam_mount/README.md"
-  },
   "legacy_printers/printer_mods/schlank/minima": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/legacy_printers/printer_mods/schlank/minima/img/installed.jpg",
     "readmePath": "legacy_printers/printer_mods/schlank/minima/README.md"
-  },
-  "legacy_printers/printer_mods/randommen96/PSU_bracket": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/randommen96/PSU_bracket/README.md"
-  },
-  "legacy_printers/printer_mods/Railgunner/10mmBMGx2": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/Railgunner/10mmBMGx2/readme.txt"
-  },
-  "legacy_printers/printer_mods/randommen96/Led_strip_mount_DIODER": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/randommen96/Led_strip_mount_DIODER/README.md"
-  },
-  "legacy_printers/printer_mods/Sparreau/z_rail_stop": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/Sparreau/z_rail_stop/README.md"
-  },
-  "legacy_printers/printer_mods/Sparreau/5v_psupply_mount": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/Sparreau/5v_psupply_mount/README.md"
-  },
-  "legacy_printers/printer_mods/Sparreau/dial_indicator_fan_mount": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/Sparreau/dial_indicator_fan_mount/README.md"
-  },
-  "legacy_printers/printer_mods/Sparreau/mains_plug_panel": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/Sparreau/mains_plug_panel/README.md"
-  },
-  "legacy_printers/printer_mods/Sparreau/bed_extrusion_spacer": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/Sparreau/bed_extrusion_spacer/README.md"
-  },
-  "legacy_printers/printer_mods/Seamen/RAMPS-Extender_holder": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/Seamen/RAMPS-Extender_holder/README.md"
-  },
-  "legacy_printers/printer_mods/Sparreau/FSR_circuit_mount": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/Sparreau/FSR_circuit_mount/README.md"
   },
   "legacy_printers/printer_mods/Slidr/PanzerChain": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/legacy_printers/printer_mods/Slidr/PanzerChain/themes/Example_3.jpg",
@@ -2515,10 +2060,6 @@
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/legacy_printers/printer_mods/sporadic/10x15_Chain_Z_Mounts/10x15_Chain_Lower_Z_Mount.png",
     "readmePath": "legacy_printers/printer_mods/sporadic/10x15_Chain_Z_Mounts/README.md"
   },
-  "legacy_printers/printer_mods/Sparreau/z_idler_frame_extra_tab": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/Sparreau/z_idler_frame_extra_tab/README.md"
-  },
   "legacy_printers/printer_mods/sporadic/Wago_221_Mounts": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/legacy_printers/printer_mods/sporadic/Wago_221_Mounts/Wago_221-415x1_Mount.png",
     "readmePath": "legacy_printers/printer_mods/sporadic/Wago_221_Mounts/README.md"
@@ -2526,10 +2067,6 @@
   "legacy_printers/printer_mods/sporadic/Dual_SKR_1.3_Mount": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/legacy_printers/printer_mods/sporadic/Dual_SKR_1.3_Mount/Dual_SKR_1.3_Mount.png",
     "readmePath": "legacy_printers/printer_mods/sporadic/Dual_SKR_1.3_Mount/README.md"
-  },
-  "legacy_printers/printer_mods/Stephan/M12_probeholder": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/Stephan/M12_probeholder/Readme.md"
   },
   "legacy_printers/printer_mods/sporadic/30A_Relay_Mount": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/legacy_printers/printer_mods/sporadic/30A_Relay_Mount/30A_Relay_Mount.png",
@@ -2539,49 +2076,9 @@
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/legacy_printers/printer_mods/sporadic/Dual_RS-25_Mount/Dual_RS-25_Mount.png",
     "readmePath": "legacy_printers/printer_mods/sporadic/Dual_RS-25_Mount/README.md"
   },
-  "legacy_printers/printer_mods/Stephan/bltouch_mount": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/Stephan/bltouch_mount/Readme"
-  },
-  "legacy_printers/printer_mods/synfinatic/E-Stop-Switch": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/synfinatic/E-Stop-Switch/README.md"
-  },
-  "legacy_printers/printer_mods/synfinatic/PS-Extra-Bracket": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/synfinatic/PS-Extra-Bracket/README.md"
-  },
-  "legacy_printers/printer_mods/steve450/Corner_Brackets": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/steve450/Corner_Brackets/README.md"
-  },
-  "legacy_printers/printer_mods/synfinatic/Filament-DryBox": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/synfinatic/Filament-DryBox/README.md"
-  },
-  "legacy_printers/printer_mods/synfinatic/RJ45-Mount": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/synfinatic/RJ45-Mount/README.md"
-  },
   "legacy_printers/printer_mods/Trippinonaduck/SwitchHolder": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/legacy_printers/printer_mods/Trippinonaduck/SwitchHolder/Switchpreview.jpg?raw=true",
     "readmePath": "legacy_printers/printer_mods/Trippinonaduck/SwitchHolder/Readme.md"
-  },
-  "legacy_printers/printer_mods/synfinatic/LED-Mount": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/synfinatic/LED-Mount/README.md"
-  },
-  "legacy_printers/printer_mods/synfinatic/Duet-Fan-Mount": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/synfinatic/Duet-Fan-Mount/README.md"
-  },
-  "legacy_printers/printer_mods/Trippinonaduck/LRS_75_5": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/Trippinonaduck/LRS_75_5/Readme.md"
-  },
-  "legacy_printers/printer_mods/warriorofwire/openbuilds_drag_chain_2.1": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/warriorofwire/openbuilds_drag_chain_2.1/README.md"
   },
   "legacy_printers/printer_mods/warriorofwire/bmg_direct_drive": {
     "image": "https://user-images.githubusercontent.com/3454741/67543958-79ce1b80-f6a8-11e9-998e-90cd94887999.png",
@@ -2590,10 +2087,6 @@
   "legacy_printers/printer_mods/warriorofwire/openbuilds_drag_chain_2.2": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/legacy_printers/printer_mods/warriorofwire/openbuilds_drag_chain_2.2/images/2.2_render.png",
     "readmePath": "legacy_printers/printer_mods/warriorofwire/openbuilds_drag_chain_2.2/README.md"
-  },
-  "legacy_printers/printer_mods/XIle/Afterburner_Umbilical": {
-    "image": null,
-    "readmePath": "legacy_printers/printer_mods/XIle/Afterburner_Umbilical/ReadMe.txt"
   },
   "orphaned_mods/edwardyeeks/Decontaminator_Purge_Bucket_&_Nozzle_Scrubber": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/orphaned_mods/edwardyeeks/Decontaminator_Purge_Bucket_%26_Nozzle_Scrubber/Images/Installation_Guide_rev4.png",
@@ -2606,10 +2099,6 @@
   "orphaned_mods/LED_mount": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/orphaned_mods/LED_mount/led_mount_v01_1.png",
     "readmePath": "orphaned_mods/LED_mount/README.md"
-  },
-  "orphaned_mods/Badnoob/Rail_Alignment": {
-    "image": null,
-    "readmePath": "orphaned_mods/Badnoob/Rail_Alignment/readme.md"
   },
   "orphaned_mods/Chaoticlab/Tool_free_tensioner": {
     "image": "https://raw.githubusercontent.com/VoronDesign/VoronUsers/main/orphaned_mods/Chaoticlab/Tool_free_tensioner/Images/Tool_free_tensioner_1.png",
