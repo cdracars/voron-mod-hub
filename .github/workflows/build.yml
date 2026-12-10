@@ -20,6 +20,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.catalog.outputs.publish }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -34,26 +36,48 @@ jobs:
         run: npm ci
 
       - name: Refresh mods data
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: npm run parse
-
-      - name: Commit data changes
-        run: |
-          if [ -n "$(git status --short public/mods.json)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add public/mods.json
-            git commit -m "chore: update mods data"
-          fi
 
       - name: Lint & build smoke test
         run: npm run smoke
 
+      - name: Commit data changes
+        id: catalog
+        run: |
+          base_sha=$(git rev-parse HEAD)
+          git fetch origin "$GITHUB_REF_NAME"
+          if [ "$(git rev-parse FETCH_HEAD)" != "$base_sha" ]; then
+            echo "A newer source commit will publish the catalog."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git add -- public/mods.json data/imageCache.json public/mod-images
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore: update mods data"
+            if ! git push; then
+              git fetch origin "$GITHUB_REF_NAME"
+              if [ "$(git rev-parse FETCH_HEAD)" != "$base_sha" ]; then
+                echo "A newer source commit overtook this refresh."
+                echo "publish=false" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+              exit 1
+            fi
+          fi
+          echo "publish=true" >> "$GITHUB_OUTPUT"
+
       - name: Upload artifact
+        if: steps.catalog.outputs.publish == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: out
 
   deploy:
+    if: needs.build.outputs.publish == 'true'
     runs-on: ubuntu-latest
     needs: build
     environment:

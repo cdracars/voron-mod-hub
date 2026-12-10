@@ -3,13 +3,16 @@ import Image from "next/image";
 import type { GetStaticProps } from "next";
 import path from "path";
 import { promises as fs } from "fs";
-import { useMemo, useState, useEffect, useRef, useCallback } from "react";
+import { useMemo, useState, useEffect, useRef } from "react";
 import { useRouter } from "next/router";
 
 import type { Mod, ModsData } from "@/lib/types";
-import { buildModSearchIndex, searchMods } from "@/lib/modSearch";
-import { FilterPanel, type PrinterKey, type SortOption } from "@/components/FilterPanel";
+import { formatMoment } from "@/lib/dates";
+import { buildModSearchIndex, searchModGroups } from "@/lib/modSearch";
+import { printerKeys, type PrinterKey, type PrinterMode } from "@/lib/printers";
+import { FilterPanel, printerDisplayName, type SortOption } from "@/components/FilterPanel";
 import { ModGrid } from "@/components/ModGrid";
+import { CopyLink } from "@/components/CopyLink";
 
 interface HomeProps {
   mods: Mod[];
@@ -17,52 +20,104 @@ interface HomeProps {
 }
 
 const PAGE_SIZE = 24;
-const PRINTER_KEYS: PrinterKey[] = ["v0", "v0_1", "v1_8", "v2_4", "trident", "v0_2", "switchwire", "v1_6", "v2_1", "v2_2"];
 
 export default function Home({ mods, lastUpdated }: HomeProps) {
   const router = useRouter();
   const { isReady, pathname, replace } = router;
   const [search, setSearch] = useState("");
   const [selectedPrinters, setSelectedPrinters] = useState<PrinterKey[]>([]);
+  // Only meaningful for two or more printers, so it returns to All whenever fewer remain.
+  const [matchMode, setMatchMode] = useState<PrinterMode>("all");
   const [sortBy, setSortBy] = useState<SortOption>("relevance");
   const [queryLoaded, setQueryLoaded] = useState(false);
+  // The page takes input before the router is ready, and those edits outrank the shared URL.
+  const editedRef = useRef({ search: false, printers: false, sort: false });
+  const lastQueryStringRef = useRef("");
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const sortRef = useRef<HTMLSelectElement | null>(null);
+  // The static page also takes input before React attaches, with no change event to hear it by,
+  // so adopt what the controls already hold. This must run before the shared URL is read.
+  useEffect(() => {
+    const typed = searchInputRef.current?.value;
+    if (typed) {
+      editedRef.current.search = true;
+      // One mount pass synchronizes state with what the visitor entered into static HTML.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setSearch(typed);
+    }
+    const chosen = sortRef.current?.value as SortOption | undefined;
+    if (chosen && chosen !== "relevance") {
+      editedRef.current.sort = true;
+      setSortBy(chosen);
+    }
+  }, []);
   useEffect(() => {
     if (!isReady) return;
     // Read the URL after hydration so the first client render matches the static HTML.
     const params = new URLSearchParams(window.location.search);
     const sort = params.get("sort");
     // One hydration pass synchronizes static HTML with external URL state.
+    const edited = editedRef.current;
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setSearch(params.get("q") ?? "");
-    setSortBy(sort === "title" || sort === "creator" || sort === "recent" ? sort : "relevance");
-    setSelectedPrinters((params.get("printers") ?? "").split(",")
-      .filter((value): value is PrinterKey => PRINTER_KEYS.includes(value as PrinterKey)));
+    if (!edited.search) setSearch(params.get("q") ?? "");
+    if (!edited.sort) setSortBy(sort === "title" || sort === "creator" || sort === "recent" ? sort : "relevance");
+    // The mode belongs to the printers: once a visitor has chosen their own, the link's mode no longer applies.
+    if (!edited.printers) {
+      const shared = [...new Set((params.get("printers") ?? "").split(","))]
+        .filter((value): value is PrinterKey => printerKeys.includes(value as PrinterKey));
+      setSelectedPrinters(shared);
+      setMatchMode(shared.length > 1 && params.get("match") === "any" ? "any" : "all");
+    }
+    // Compare later changes with the real URL, so an early edit that empties it still updates it.
+    lastQueryStringRef.current = params.toString();
     setQueryLoaded(true);
   }, [isReady]);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [showScrollTop, setShowScrollTop] = useState(false);
-  const sentinelRef = useRef<HTMLDivElement | null>(null);
-  const lastQueryStringRef = useRef("");
+  const resultsRef = useRef<HTMLElement | null>(null);
+  const pendingFocusIndexRef = useRef<number | null>(null);
+  const printerChooserRef = useRef<HTMLButtonElement | null>(null);
   const searchIndex = useMemo(() => buildModSearchIndex(mods), [mods]);
   const searchResult = useMemo(
     () => {
-      const strict = searchMods(searchIndex, search, sortBy, selectedPrinters, false);
-      const mods = strict.length ? strict : searchMods(searchIndex, search, sortBy, selectedPrinters);
-      return { mods, approximate: !strict.length && mods.length > 0 };
+      const count = (groups: ReturnType<typeof searchModGroups>) => groups.listed.length + groups.revisionUnspecified.length;
+      const strict = searchModGroups(searchIndex, search, sortBy, selectedPrinters, false, matchMode);
+      const groups = count(strict) ? strict
+        : searchModGroups(searchIndex, search, sortBy, selectedPrinters, true, matchMode);
+      return { ...groups, total: count(groups), approximate: !count(strict) && count(groups) > 0 };
     },
-    [searchIndex, search, sortBy, selectedPrinters],
+    [searchIndex, search, sortBy, selectedPrinters, matchMode],
   );
-  const filteredMods = searchResult.mods;
-  const visibleMods = useMemo(
-    () => filteredMods.slice(0, visibleCount),
-    [filteredMods, visibleCount],
-  );
-  const hasMore = visibleCount < filteredMods.length;
-  const loadMore = useCallback(() => {
-    setVisibleCount((count) => Math.min(count + PAGE_SIZE, filteredMods.length));
-  }, [filteredMods.length]);
+  const { listed, revisionUnspecified, total } = searchResult;
+  // The one description of the current view, for both the address bar and Copy link. Defaults are left out.
+  const viewQuery = useMemo(() => {
+    const params = new URLSearchParams();
+    if (search.trim()) params.set("q", search.trim());
+    if (selectedPrinters.length) params.set("printers", selectedPrinters.join(","));
+    if (matchMode === "any") params.set("match", matchMode);
+    if (sortBy !== "relevance") params.set("sort", sortBy);
+    return params.toString();
+  }, [search, selectedPrinters, matchMode, sortBy]);
+  // Paging fills the listed group first, then the unspecified group.
+  const visibleListed = listed.slice(0, visibleCount);
+  const visibleUnspecified = revisionUnspecified.slice(0, Math.max(0, visibleCount - listed.length));
+  const shownCount = visibleListed.length + visibleUnspecified.length;
+  const hasMore = visibleCount < total;
+  const loadMore = () => {
+    pendingFocusIndexRef.current = shownCount;
+    setVisibleCount((count) => Math.min(count + PAGE_SIZE, total));
+  };
+
+  useEffect(() => {
+    const targetIndex = pendingFocusIndexRef.current;
+    if (targetIndex === null || shownCount <= targetIndex) return;
+    pendingFocusIndexRef.current = null;
+    resultsRef.current?.querySelectorAll<HTMLElement>("article h3")[targetIndex]?.focus();
+  }, [shownCount]);
 
   const handleSearchChange = (value: string) => {
+    editedRef.current.search = true;
+    pendingFocusIndexRef.current = null;
     setSearch(value);
     setVisibleCount(PAGE_SIZE);
   };
@@ -79,59 +134,73 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
 
   const scrollToTop = () => {
     if (typeof window === "undefined") return;
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
   };
 
   const handleSortChange = (value: SortOption) => {
+    editedRef.current.sort = true;
+    pendingFocusIndexRef.current = null;
     setSortBy(value);
     setVisibleCount(PAGE_SIZE);
   };
 
   const clearFilters = () => {
+    editedRef.current = { search: true, printers: true, sort: true };
+    pendingFocusIndexRef.current = null;
     setSearch("");
     setSelectedPrinters([]);
+    setMatchMode("all");
     setSortBy("relevance");
+    setVisibleCount(PAGE_SIZE);
+    searchInputRef.current?.focus();
+  };
+
+  const handleClearSearch = () => {
+    editedRef.current.search = true;
+    pendingFocusIndexRef.current = null;
+    setSearch("");
+    setVisibleCount(PAGE_SIZE);
+    searchInputRef.current?.focus();
+  };
+
+  const handleRemovePrinters = () => {
+    editedRef.current.printers = true;
+    pendingFocusIndexRef.current = null;
+    setSelectedPrinters([]);
+    setMatchMode("all");
+    setVisibleCount(PAGE_SIZE);
+    printerChooserRef.current?.focus();
+  };
+
+  const handleTogglePrinter = (printer: PrinterKey) => {
+    editedRef.current.printers = true;
+    pendingFocusIndexRef.current = null;
+    const next = selectedPrinters.includes(printer)
+      ? selectedPrinters.filter((item) => item !== printer)
+      : [...selectedPrinters, printer];
+    setSelectedPrinters(next);
+    if (next.length < 2) setMatchMode("all");
     setVisibleCount(PAGE_SIZE);
   };
 
-  useEffect(() => {
-    if (!hasMore) return;
-    if (typeof window === "undefined" || typeof IntersectionObserver === "undefined") return;
-    const sentinel = sentinelRef.current;
-    if (!sentinel) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[0];
-        if (entry.isIntersecting) {
-          loadMore();
-        }
-      },
-      { rootMargin: "320px" },
-    );
-
-    observer.observe(sentinel);
-    return () => observer.disconnect();
-  }, [hasMore, loadMore, visibleMods.length]);
-
-  const handleTogglePrinter = (printer: PrinterKey) => {
-    setSelectedPrinters((prev) =>
-      prev.includes(printer) ? prev.filter((item) => item !== printer) : [...prev, printer],
-    );
+  const handleMatchModeChange = (mode: PrinterMode) => {
+    pendingFocusIndexRef.current = null;
+    setMatchMode(mode);
     setVisibleCount(PAGE_SIZE);
+  };
+
+  const handleAcceptPrinter = (printer: PrinterKey, remainingSearch: string) => {
+    handleSearchChange(remainingSearch);
+    if (!selectedPrinters.includes(printer)) handleTogglePrinter(printer);
   };
 
   useEffect(() => {
     if (!isReady || !queryLoaded) return;
-    const params = new URLSearchParams();
-    if (search.trim()) params.set("q", search.trim());
-    if (selectedPrinters.length) params.set("printers", selectedPrinters.join(","));
-    if (sortBy !== "relevance") params.set("sort", sortBy);
-    const queryString = params.toString();
-    if (queryString === lastQueryStringRef.current) return;
-    lastQueryStringRef.current = queryString;
+    if (viewQuery === lastQueryStringRef.current) return;
+    lastQueryStringRef.current = viewQuery;
 
-    const queryObject = Object.fromEntries(params.entries());
+    const queryObject = Object.fromEntries(new URLSearchParams(viewQuery));
     replace(
       {
         pathname,
@@ -140,7 +209,9 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
       undefined,
       { shallow: true, scroll: false },
     );
-  }, [isReady, queryLoaded, pathname, replace, search, selectedPrinters, sortBy]);
+  }, [isReady, queryLoaded, pathname, replace, viewQuery]);
+
+  const formattedUpdate = lastUpdated ? formatMoment(lastUpdated) : undefined;
 
   return (
     <>
@@ -173,111 +244,95 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
         <meta name="twitter:image" content="https://cdracars.github.io/voron-mod-hub/social-preview.png" />
         <meta name="twitter:image:alt" content="Voron Mod Hub: search the community VoronUsers catalog and filter by printer family." />
       </Head>
-      <a
-        className="github-corner"
-        href="https://github.com/cdracars/voron-mod-hub"
-        target="_blank"
-        rel="noreferrer"
-        aria-label="View Voron Mod Hub source on GitHub"
-      >
-        <svg viewBox="0 0 250 250" aria-hidden="true">
-          <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z" />
-          <path className="octo-arm" d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" />
-          <path className="octo-body" d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.6 C171.4,40.6 176.1,42.5 178.8,56.2 C183.8,58.6 187.2,61.8 189.8,65.4 C203.1,64.1 206.7,69.9 206.7,69.9 C203.7,78.2 197.8,81.0 196.1,81.4 C196.4,87.8 194.4,93.4 189.8,98.1 C173.7,114.2 159.5,107.5 149.9,99.4 C150.1,101.8 149.3,104.9 146.9,108.1 L133.0,121.9 C131.9,123.0 133.3,126.8 133.4,126.8 Z" />
-        </svg>
+      <a href="#results" className="skip-link" onClick={() => resultsRef.current?.focus()}>
+        Skip to results
       </a>
-      <main className="min-h-screen bg-zinc-950 px-4 py-6 text-zinc-100 sm:px-8 sm:py-8">
-        <div className="mx-auto flex w-full max-w-screen-2xl flex-col gap-6">
-          <header className="catalog-header">
-            <Image src="favicon.svg" alt="" width={48} height={48} priority className="size-12 shrink-0" />
-            <div>
-              <p className="catalog-eyebrow">VORON MOD HUB</p>
-              <h1>Find a mod that fits your Voron.</h1>
-              <p className="catalog-intro">An unofficial, community-built index of the VoronUsers catalog.</p>
-            </div>
-          </header>
+      <header className="site-header">
+        <div className="site-header-inner">
+          <Image src="favicon.svg" alt="" width={40} height={40} priority />
+          <div>
+            <h1>Voron Mod Hub</h1>
+            <p>Unofficial index of the VoronUsers catalog</p>
+          </div>
+          <a
+            href="https://github.com/cdracars/voron-mod-hub"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="View Voron Mod Hub source on GitHub"
+          >
+            <svg viewBox="0 0 16 16" width="24" height="24" fill="currentColor" aria-hidden="true">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
+            </svg>
+          </a>
+        </div>
+      </header>
+      <main className="page">
+        <FilterPanel
+          search={search}
+          onSearchChange={handleSearchChange}
+          activePrinters={selectedPrinters}
+          onTogglePrinter={handleTogglePrinter}
+          onAcceptPrinter={handleAcceptPrinter}
+          matchMode={matchMode}
+          onMatchModeChange={handleMatchModeChange}
+          onClearFilters={clearFilters}
+          sortBy={sortBy}
+          onSortChange={handleSortChange}
+          totalMods={mods.length}
+          filteredMods={total}
+          searchInputRef={searchInputRef}
+          sortRef={sortRef}
+          printerChooserRef={printerChooserRef}
+          // Until a shared URL has been restored, the view is only part of what the visitor asked for.
+          copyLink={<CopyLink key={viewQuery} query={viewQuery} disabled={!queryLoaded} />}
+        />
 
-          <FilterPanel
+        <section id="results" ref={resultsRef} tabIndex={-1} aria-labelledby="results-heading" className="results-section">
+          <h2 id="results-heading" className="sr-only">Results</h2>
+          {searchResult.approximate ? (
+            <p role="status" className="close-matches">Showing close spelling matches for “{search}”.</p>
+          ) : null}
+          <ModGrid
+            mods={visibleListed}
+            revisionUnspecified={visibleUnspecified}
             search={search}
-            onSearchChange={handleSearchChange}
-            activePrinters={selectedPrinters}
-            onTogglePrinter={handleTogglePrinter}
-            onClearFilters={clearFilters}
-            sortBy={sortBy}
-            onSortChange={handleSortChange}
-            totalMods={mods.length}
-            filteredMods={filteredMods.length}
-            lastUpdated={lastUpdated}
+            activePrinterNames={selectedPrinters.map(printerDisplayName)}
+            matchMode={matchMode}
+            onClearSearch={handleClearSearch}
+            onRemovePrinters={handleRemovePrinters}
           />
 
-          {searchResult.approximate ? (
-            <p role="status" className="text-sm text-amber-300">Showing close spelling matches for ?{search}?.</p>
-          ) : null}
-          <ModGrid mods={visibleMods} onClearFilters={clearFilters} />
-
-          <div className="flex flex-col items-center gap-4">
-            <p className="text-sm text-zinc-400">
-              Showing {visibleMods.length} of {filteredMods.length} matching mods
-            </p>
-            {hasMore ? (
-              <>
-                <button
-                  type="button"
-                  onClick={loadMore}
-                  className="rounded-full bg-emerald-500 px-6 py-2 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300"
-                >
+          {total > 0 ? (
+            <div className="paging">
+              <p role="status" aria-live="polite" aria-atomic="true">
+                Showing {shownCount} of {total} matching mods
+              </p>
+              {hasMore ? (
+                <button type="button" onClick={loadMore} className="button">
                   Load more
                 </button>
-                <div ref={sentinelRef} className="h-1 w-full" aria-hidden />
-              </>
-            ) : (
-              <div className="h-1 w-full" aria-hidden />
-            )}
-          </div>
-          <section
-            aria-labelledby="catalog-notes-heading"
-            className="mx-auto w-full max-w-3xl border-t border-zinc-800 py-8 text-sm leading-6 text-zinc-400"
-          >
-            <h2
-              id="catalog-notes-heading"
-              className="mb-2 text-lg font-semibold text-zinc-100"
-            >
-              About the catalog and compatibility
-            </h2>
-            <p>
-              Mod listings come from the community-maintained VoronUsers catalog and are refreshed automatically. Use the
-              printer filters to narrow the list, then open a mod’s original page for its requirements, revisions, and
-              installation notes.
-            </p>
-            <p className="mt-3">
-              Compatibility labels are a browsing aid, not a fit guarantee for your exact printer build. Check the creator’s
-              notes and current source listing before printing or installing a mod. Voron Mod Hub is an independent project,
-              not an official Voron Design product.
-            </p>
-          </section>
-        </div>
+              ) : null}
+            </div>
+          ) : null}
+        </section>
+        <section aria-labelledby="catalog-notes-heading" className="catalog-notes">
+          <h2 id="catalog-notes-heading">About the catalog and compatibility</h2>
+          <p>
+            Mod listings come from the community-maintained VoronUsers catalog and are refreshed automatically. Use the
+            printer filters to narrow the list, then open a mod’s original page for its requirements, revisions, and
+            installation notes.
+          </p>
+          <p>
+            “Listed for” repeats the printer names in the source catalog. It is a browsing aid, not a fit guarantee for your exact printer build. Check the creator’s
+            notes and current source listing before printing or installing a mod. Voron Mod Hub is an independent project,
+            not an official Voron Design product.
+          </p>
+          {formattedUpdate ? <p>Catalog refreshed {formattedUpdate}</p> : null}
+        </section>
       </main>
       {showScrollTop ? (
-        <button
-          type="button"
-          onClick={scrollToTop}
-          aria-label="Scroll back to top"
-          className="fixed bottom-6 right-6 flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-emerald-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-        >
-          <svg
-            aria-hidden
-            viewBox="0 0 24 24"
-            className="h-5 w-5"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={2.2}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M5 12l7-7 7 7" />
-            <path d="M12 5v14" />
-          </svg>
-          Top
+        <button type="button" onClick={scrollToTop} aria-label="Scroll back to top" className="button scroll-top">
+          <span aria-hidden="true">↑</span> Top
         </button>
       ) : null}
     </>

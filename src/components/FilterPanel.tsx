@@ -1,34 +1,59 @@
-import type { Compatibility } from "@/lib/types";
-import type { ModSort } from "@/lib/modSearch";
+import { useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
 
-export type PrinterKey = keyof Compatibility;
+import type { ModSort } from "@/lib/modSearch";
+import { suggestPrinters, type PrinterKey, type PrinterMode } from "@/lib/printers";
+
 export type SortOption = ModSort;
 
-const PRINTER_LABELS: Record<PrinterKey, string> = {
-  v0: "Voron V0 family",
-  v0_2: "Voron V0.2",
-  switchwire: "Voron Switchwire",
-  v1_6: "Voron V1.6 (legacy)",
-  v2_1: "Voron V2.1 (legacy)",
-  v2_2: "Voron V2.2 (legacy)",
-  v1_8: "Voron V1.8",
-  v2_4: "Voron V2.4",
-  trident: "Voron Trident",
-  v0_1: "Voron V0.1",
-};
+const PRINTER_OPTIONS: [PrinterKey, string][] = [
+  ["v0", "Voron V0 family"],
+  ["rev_v0_1", "Voron V0.1"],
+  ["rev_v0_2", "Voron V0.2"],
+  ["switchwire", "Voron Switchwire"],
+  ["v1_6", "Voron V1.6 (legacy)"],
+  ["v2_1", "Voron V2.1 (legacy)"],
+  ["v2_2", "Voron V2.2 (legacy)"],
+  ["v1_8", "Voron V1.8"],
+  ["v2_4", "Voron V2.4"],
+  ["rev_v2_4r2", "Voron V2.4r2"],
+  ["trident", "Voron Trident"],
+];
+
+// Only older shared links carry these keys, so they appear while selected and keep their narrower scope.
+const SHARED_LINK_OPTIONS: [PrinterKey, string][] = [
+  ["v0_1", "Voron V0.1, explicit listings only"],
+  ["v0_2", "Voron V0.2, explicit listings only"],
+];
+
+const PRINTER_LABELS = new Map<PrinterKey, string>([...PRINTER_OPTIONS, ...SHARED_LINK_OPTIONS]);
+
+export function printerDisplayName(key: PrinterKey): string {
+  return (PRINTER_LABELS.get(key) ?? key).replace("Voron ", "");
+}
 
 interface FilterPanelProps {
   search: string;
   onSearchChange: (value: string) => void;
   activePrinters: PrinterKey[];
   onTogglePrinter: (printer: PrinterKey) => void;
+  onAcceptPrinter: (printer: PrinterKey, remainingSearch: string) => void;
+  matchMode: PrinterMode;
+  onMatchModeChange: (mode: PrinterMode) => void;
   onClearFilters: () => void;
   sortBy: SortOption;
   onSortChange: (value: SortOption) => void;
   totalMods: number;
   filteredMods: number;
-  lastUpdated?: string;
+  searchInputRef: RefObject<HTMLInputElement | null>;
+  sortRef: RefObject<HTMLSelectElement | null>;
+  printerChooserRef: RefObject<HTMLButtonElement | null>;
+  copyLink: ReactNode;
 }
+
+const matchOptions: { value: PrinterMode; label: string; help: string }[] = [
+  { value: "all", label: "All", help: "All selected printers: each result is listed for every printer you choose." },
+  { value: "any", label: "Any", help: "Any selected printer: each result is listed for at least one printer you choose." },
+];
 
 const sortOptions: { value: SortOption; label: string }[] = [
   { value: "relevance", label: "Best Match" },
@@ -43,43 +68,148 @@ export function FilterPanel(props: FilterPanelProps) {
     onSearchChange,
     activePrinters,
     onTogglePrinter,
+    onAcceptPrinter,
+    matchMode,
+    onMatchModeChange,
     onClearFilters,
     sortBy,
     onSortChange,
     totalMods,
     filteredMods,
-    lastUpdated,
+    searchInputRef,
+    sortRef,
+    printerChooserRef,
+    copyLink,
   } = props;
 
-  const formattedUpdate = lastUpdated
-    ? new Date(lastUpdated).toLocaleString(undefined, {
-        dateStyle: "medium",
-        timeStyle: "short",
-      })
-    : undefined;
+  const [chooserOpen, setChooserOpen] = useState(false);
+  const options = [...PRINTER_OPTIONS, ...SHARED_LINK_OPTIONS.filter(([key]) => activePrinters.includes(key))];
+  const suggestions = suggestPrinters(search);
   const hasActiveFilters = search.trim().length > 0 || activePrinters.length > 0 || sortBy !== "relevance";
 
+  const acceptSuggestion = (printer: PrinterKey, remainingSearch: string) => {
+    onAcceptPrinter(printer, remainingSearch);
+    // The suggestion is about to disappear, and the remaining terms are what is left to edit.
+    searchInputRef.current?.focus();
+  };
+
+  const removePrinter = (printer: PrinterKey) => {
+    onTogglePrinter(printer);
+    // The chip is about to disappear, so hand focus to the control that can add it back.
+    printerChooserRef.current?.focus();
+  };
+
+  const closeOnEscape = (event: KeyboardEvent) => {
+    if (event.key !== "Escape" || !chooserOpen) return;
+    setChooserOpen(false);
+    printerChooserRef.current?.focus();
+  };
+
   return (
-    <section className="filter-panel w-full rounded-2xl border border-zinc-800 bg-zinc-900 p-4 sm:p-5">
-      <div className="flex flex-col gap-4 md:flex-row md:items-center">
-        <label className="flex w-full flex-col text-sm font-semibold text-zinc-200">
-          Search mods
-          <input
-            type="search"
-            placeholder="Try spool holder, stealth burner, or V2.4 fan"
-            aria-describedby="search-help"
-            value={search}
-            onChange={(event) => onSearchChange(event.target.value)}
-            className="mt-2 min-h-11 w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-2 text-base font-normal text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
-          />
-        </label>
-        <label className="flex w-full md:max-w-xs flex-col text-sm font-semibold text-zinc-200">
-          Sort by
-          <select
-            value={sortBy}
-            onChange={(event) => onSortChange(event.target.value as SortOption)}
-            className="mt-2 min-h-11 w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-2 text-base font-normal text-zinc-100 focus:border-emerald-500 focus:outline-none"
+    <section className="filter-panel" aria-label="Search and filters">
+      <label className="search-field">
+        <span className="sr-only">Search mods</span>
+        <input
+          ref={searchInputRef}
+          type="search"
+          placeholder="Search mods, creators, parts"
+          aria-describedby="search-help"
+          value={search}
+          onChange={(event) => onSearchChange(event.target.value)}
+        />
+      </label>
+      <p id="search-help" className="sr-only">
+        Search names, creators, descriptions, and compatible printers. Words can be in any order.
+      </p>
+      {suggestions.length > 0 ? (
+        <div className="suggestions">
+          {suggestions.map(({ key, remaining }) => (
+            <button key={key} type="button" className="chip" onClick={() => acceptSuggestion(key, remaining)}>
+              Filter to {printerDisplayName(key)}
+            </button>
+          ))}
+        </div>
+      ) : null}
+
+      <div onKeyDown={closeOnEscape}>
+        <div className="printer-bar">
+          <button
+            ref={printerChooserRef}
+            type="button"
+            className="button chooser-toggle"
+            aria-expanded={chooserOpen}
+            aria-controls="printer-chooser"
+            onClick={() => setChooserOpen((open) => !open)}
           >
+            Choose printers
+          </button>
+          {options.filter(([key]) => activePrinters.includes(key)).map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              className="chip"
+              aria-label={`Remove ${label} filter`}
+              onClick={() => removePrinter(key)}
+            >
+              <span>{label.replace("Voron ", "")}</span>
+              <span aria-hidden="true">×</span>
+            </button>
+          ))}
+          {activePrinters.length > 1 ? (
+            <div role="radiogroup" aria-label="Match selected printers" className="match-mode">
+              <span aria-hidden="true">Match</span>
+              {matchOptions.map(({ value, label }) => (
+                <label key={value}>
+                  <input
+                    type="radio"
+                    name="match"
+                    value={value}
+                    checked={matchMode === value}
+                    onChange={() => onMatchModeChange(value)}
+                  />
+                  {label}
+                </label>
+              ))}
+            </div>
+          ) : null}
+          {hasActiveFilters ? (
+            <button type="button" className="text-button" onClick={onClearFilters}>
+              Clear filters
+            </button>
+          ) : null}
+        </div>
+
+        <fieldset id="printer-chooser" className="printer-chooser" hidden={!chooserOpen}>
+          <legend className="sr-only">Printer compatibility</legend>
+          <p>{matchOptions.find(({ value }) => value === matchMode)?.help} A family includes its revisions.</p>
+          <div className="printer-options">
+            {options.map(([printerKey, label]) => (
+              <label key={printerKey}>
+                <input
+                  type="checkbox"
+                  aria-label={label}
+                  checked={activePrinters.includes(printerKey)}
+                  onChange={() => {
+                    onTogglePrinter(printerKey);
+                    if (SHARED_LINK_OPTIONS.some(([key]) => key === printerKey)) {
+                      printerChooserRef.current?.focus();
+                    }
+                  }}
+                />
+                {label.replace("Voron ", "")}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </div>
+
+      <div className="results-bar">
+        <p role="status" aria-live="polite" aria-atomic="true">
+          {filteredMods} of {totalMods} mods
+        </p>
+        <label>
+          Sort by
+          <select ref={sortRef} value={sortBy} onChange={(event) => onSortChange(event.target.value as SortOption)}>
             {sortOptions.map((option) => (
               <option key={option.value} value={option.value}>
                 {option.label}
@@ -87,72 +217,8 @@ export function FilterPanel(props: FilterPanelProps) {
             ))}
           </select>
         </label>
+        {copyLink}
       </div>
-
-      <p id="search-help" className="mt-2 text-xs text-zinc-400">
-        Search names, creators, descriptions, and compatible printers. Words can be in any order.
-      </p>
-      <div className="mt-4 border-t border-zinc-800 pt-4">
-        <p className="text-sm font-semibold text-zinc-200">
-          Printer compatibility
-        </p>
-        <p className="mt-1 max-w-3xl text-sm text-zinc-400">
-          Matches every selected printer. Compatibility is based on the source catalog.
-        </p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {Object.entries(PRINTER_LABELS).map(([key, label]) => {
-            const printerKey = key as PrinterKey;
-            const isActive = activePrinters.includes(printerKey);
-
-            return (
-              <label
-                key={printerKey}
-                className={`flex cursor-pointer items-center gap-2 min-h-11 rounded-lg border px-3 py-2 text-sm font-medium transition ${
-                  isActive
-                    ? "border-emerald-400 bg-emerald-950/70 text-emerald-100"
-                    : "border-zinc-700 text-zinc-200 hover:border-emerald-400 hover:text-emerald-200"
-                }`}
-              >
-                <input
-                  type="checkbox"
-                  aria-label={label}
-                  className="h-4 w-4 rounded border-zinc-600 bg-zinc-950 text-emerald-500 focus:ring-emerald-500"
-                  checked={isActive}
-                  onChange={() => onTogglePrinter(printerKey)}
-                />
-                {label.replace("Voron ", "")}
-              </label>
-            );
-          })}
-        </div>
-        <details className="compatibility-legend text-xs text-zinc-400"><summary>How compatibility is marked</summary><div className="flex flex-col gap-2 pb-3">
-          <span><strong className="font-semibold text-emerald-300">✓ Compatible</strong> — confirmed in the source catalog</span>
-          <span><strong className="font-semibold text-amber-300">? Unconfirmed</strong> — no compatibility claim listed</span>
-          <span><strong className="font-semibold text-zinc-300">✗ Not listed</strong> — not marked compatible</span>
-        </div></details>
-      </div>
-      <div className="filter-summary flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-col gap-1">
-          <p role="status" aria-live="polite" className="text-sm font-semibold text-zinc-100">
-          Showing {filteredMods} of {totalMods} mods
-          </p>
-          {formattedUpdate ? (
-            <p className="text-xs text-zinc-400">
-              Catalog refreshed {formattedUpdate}
-            </p>
-          ) : null}
-        </div>
-        {hasActiveFilters ? (
-          <button
-            type="button"
-            onClick={onClearFilters}
-            className="min-h-11 rounded-lg border border-zinc-600 px-3 py-1.5 text-sm font-semibold text-zinc-200 transition hover:border-emerald-400 hover:text-emerald-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
-          >
-            Clear filters
-          </button>
-        ) : null}
-      </div>
-
     </section>
   );
 }
