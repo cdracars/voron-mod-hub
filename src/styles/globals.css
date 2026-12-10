@@ -37,7 +37,6 @@ body {
 .catalog-header h1 { font-size:clamp(23px,3vw,36px); font-weight:600; line-height:1.2; letter-spacing:-.035em; }
 .catalog-intro { color:#a1a1aa; font-size:14px; margin-top:8px; }
 .filter-summary { border-top:1px solid #27272a; padding-top:14px; margin-top:4px; }
-.compatibility-legend summary { cursor:pointer; width:fit-content; min-height:44px; display:list-item; align-content:center; }
 .filter-panel input:focus-visible, .filter-panel select:focus-visible { outline:2px solid #6ee7b7; outline-offset:3px; }
 @media(max-width:639px) { .catalog-header { align-items:flex-start; gap:12px; padding-bottom:20px; } .catalog-header img { width:36px; height:36px; margin-top:3px; } .catalog-intro { line-height:1.5; } }
 @media(prefers-reduced-motion:reduce) { *, *::before, *::after { transition:none !important; scroll-behavior:auto !important; } }

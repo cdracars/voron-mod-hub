@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:search": "node --import tsx --test scripts/mod-search.test.ts scripts/catalog.test.ts",
+    "test:search": "node --import tsx --test scripts/mod-search.test.ts scripts/catalog.test.ts scripts/printer-search.test.ts",
     "test:ui": "node --test scripts/search-ui.test.mjs",
     "test:accuracy": "node --import tsx scripts/search-accuracy.ts && node --import tsx scripts/search-benchmark.ts",
     "refresh:catalog": "tsx scripts/refresh-catalog.ts",

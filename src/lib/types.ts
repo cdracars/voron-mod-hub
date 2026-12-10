@@ -20,6 +20,8 @@ export interface Mod {
   description: string;
   link: string;
   compatibility: Compatibility;
+  /** Printer names exactly as the upstream catalog wrote them for this listing. */
+  printerLabels?: string[];
   lastChanged?: string;
   image?: string;
   authorSlug?: string;

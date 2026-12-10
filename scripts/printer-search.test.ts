@@ -1,0 +1,91 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { buildModSearchIndex, searchModGroups, searchMods, type ModSort } from "../src/lib/modSearch";
+import type { PrinterKey } from "../src/lib/printers";
+import type { ModsData } from "../src/lib/types";
+import { parseCatalog } from "./catalog";
+
+// Source-shaped rows, so the fixtures carry the same evidence a catalog refresh records.
+function indexOf(rows: [title: string, labels: string, creator?: string, lastChanged?: string][]) {
+  return buildModSearchIndex(parseCatalog([
+    "| Creator | Mod title | Description | Printer compatibility | Last Changed |",
+    ...rows.map(([title, labels, creator = "casey", lastChanged = "2024-01-01"]) =>
+      `| ${creator} | [${title}](${creator}/${title.replace(/ /g, "_")}) | A fixture mount | ${labels} | ${lastChanged} |`),
+  ].join("\n"), "printer_mods", "current"));
+}
+
+function groups(index: ReturnType<typeof indexOf>, printers: PrinterKey[], sort: ModSort = "title", query = "") {
+  const { listed, revisionUnspecified } = searchModGroups(index, query, sort, printers);
+  return { listed: listed.map((mod) => mod.title), unspecified: revisionUnspecified.map((mod) => mod.title) };
+}
+
+test("a revision selection lists explicit matches first, then family-only listings as unspecified", () => {
+  const index = indexOf([["A family", "V2.4"], ["B exact", "V2.4r2, VT"], ["C other", "VT"]]);
+  assert.deepEqual(groups(index, ["rev_v2_4r2"]), { listed: ["B exact"], unspecified: ["A family"] });
+  assert.deepEqual(searchMods(index, "", "title", ["rev_v2_4r2"]).map((mod) => mod.title), ["B exact", "A family"]);
+});
+
+test("V0 revision selections add family-only V0 listings but not another named revision", () => {
+  const index = indexOf([["A family", "V0"], ["B one", "V0.1"], ["C two", "V0.2"], ["D family and one", "V0, V0.1"]]);
+  assert.deepEqual(groups(index, ["rev_v0_1"]), { listed: ["B one", "D family and one"], unspecified: ["A family"] });
+  assert.deepEqual(groups(index, ["rev_v0_2"]), { listed: ["C two"], unspecified: ["A family"] });
+});
+
+test("each sort applies inside the listed and unspecified groups separately", () => {
+  const index = indexOf([
+    ["Alpha fan", "V2.4", "dana", "2026-01-01"],
+    ["Bravo fan", "V2.4r2", "zed", "2023-01-01"],
+    ["Fan", "V2.4", "bo", "2024-01-01"],
+    ["Zulu fan", "V2.4r2", "amy", "2025-01-01"],
+  ]);
+  const sorted = (sort: ModSort, query = "") => groups(index, ["rev_v2_4r2"], sort, query);
+  assert.deepEqual(sorted("title"), { listed: ["Bravo fan", "Zulu fan"], unspecified: ["Alpha fan", "Fan"] });
+  assert.deepEqual(sorted("creator"), { listed: ["Zulu fan", "Bravo fan"], unspecified: ["Fan", "Alpha fan"] });
+  assert.deepEqual(sorted("recent"), { listed: ["Zulu fan", "Bravo fan"], unspecified: ["Alpha fan", "Fan"] });
+  // The exact title is the best match overall and still stays under Revision unspecified.
+  assert.deepEqual(sorted("relevance", "fan"), { listed: ["Zulu fan", "Bravo fan"], unspecified: ["Fan", "Alpha fan"] });
+});
+
+test("multiple selections require all, and any family-only reliance makes a result unspecified", () => {
+  const index = indexOf([
+    ["A both", "V2.4r2, VT"], ["B family", "V2.4, VT"], ["C revision only", "V2.4r2"],
+    ["D trident only", "VT"], ["E mixed", "V0.2, V2.4"],
+  ]);
+  assert.deepEqual(groups(index, ["rev_v2_4r2", "trident"]), { listed: ["A both"], unspecified: ["B family"] });
+  assert.deepEqual(groups(index, ["trident", "rev_v2_4r2"]), { listed: ["A both"], unspecified: ["B family"] });
+  assert.deepEqual(groups(index, ["rev_v0_2", "rev_v2_4r2"]), { listed: [], unspecified: ["E mixed"] });
+});
+
+test("family selections include revisions while broad V2 stays broad", () => {
+  const index = indexOf([
+    ["A zero", "V0"], ["B zero one", "V0.1"], ["C zero two", "V0.2"], ["D revision", "V2.4r2"], ["E broad", "V2"],
+  ]);
+  assert.deepEqual(groups(index, ["v0"]), { listed: ["A zero", "B zero one", "C zero two"], unspecified: [] });
+  assert.deepEqual(groups(index, ["v2_4"]), { listed: ["D revision"], unspecified: [] });
+  for (const printer of ["v2_1", "v2_2", "rev_v2_4r2"] as const) {
+    assert.ok(!groups(index, [printer]).listed.includes("E broad"), printer);
+    assert.ok(!groups(index, [printer]).unspecified.includes("E broad"), printer);
+  }
+});
+
+test("keys from older shared links keep matching only what they matched before", () => {
+  const index = indexOf([["A family", "V0"], ["B one", "V0.1"], ["C two", "V0.2"], ["D family", "V2.4"], ["E revision", "V2.4r2"]]);
+  assert.deepEqual(groups(index, ["v0_1"]), { listed: ["B one"], unspecified: [] });
+  assert.deepEqual(groups(index, ["v0_2"]), { listed: ["C two"], unspecified: [] });
+  assert.deepEqual(groups(index, ["v2_4"]), { listed: ["D family", "E revision"], unspecified: [] });
+});
+
+test("the VSW and VT source aliases satisfy Switchwire and Trident while keeping their labels", () => {
+  const index = indexOf([["A aliases", "VSW, VT"], ["B long", "Trident"]]);
+  assert.deepEqual(groups(index, ["switchwire"]).listed, ["A aliases"]);
+  assert.deepEqual(groups(index, ["trident"]).listed, ["A aliases", "B long"]);
+  assert.deepEqual(searchModGroups(index, "", "title", ["switchwire"]).listed[0].printerLabels, ["VSW", "VT"]);
+});
+
+test("Switchwire finds CYD Screen Case in the checked-in catalog, which records source labels", () => {
+  const { mods } = JSON.parse(readFileSync(new URL("../public/mods.json", import.meta.url), "utf8")) as ModsData;
+  const found = searchModGroups(buildModSearchIndex(mods), "", "title", ["switchwire"]).listed;
+  assert.deepEqual(found.find((mod) => mod.title === "CYD Screen Case")?.printerLabels, ["VSW"]);
+  assert.ok(mods.every((mod) => Array.isArray(mod.printerLabels)), "every listing records its source labels");
+});

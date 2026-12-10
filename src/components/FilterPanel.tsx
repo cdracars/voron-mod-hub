@@ -1,21 +1,27 @@
-import type { Compatibility } from "@/lib/types";
 import type { ModSort } from "@/lib/modSearch";
+import type { PrinterKey } from "@/lib/printers";
 
-export type PrinterKey = keyof Compatibility;
 export type SortOption = ModSort;
 
-const PRINTER_LABELS: Record<PrinterKey, string> = {
-  v0: "Voron V0 family",
-  v0_2: "Voron V0.2",
-  switchwire: "Voron Switchwire",
-  v1_6: "Voron V1.6 (legacy)",
-  v2_1: "Voron V2.1 (legacy)",
-  v2_2: "Voron V2.2 (legacy)",
-  v1_8: "Voron V1.8",
-  v2_4: "Voron V2.4",
-  trident: "Voron Trident",
-  v0_1: "Voron V0.1",
-};
+const PRINTER_OPTIONS: [PrinterKey, string][] = [
+  ["v0", "Voron V0 family"],
+  ["rev_v0_1", "Voron V0.1"],
+  ["rev_v0_2", "Voron V0.2"],
+  ["switchwire", "Voron Switchwire"],
+  ["v1_6", "Voron V1.6 (legacy)"],
+  ["v2_1", "Voron V2.1 (legacy)"],
+  ["v2_2", "Voron V2.2 (legacy)"],
+  ["v1_8", "Voron V1.8"],
+  ["v2_4", "Voron V2.4"],
+  ["rev_v2_4r2", "Voron V2.4r2"],
+  ["trident", "Voron Trident"],
+];
+
+// Only older shared links carry these keys, so they appear while selected and keep their narrower scope.
+const SHARED_LINK_OPTIONS: [PrinterKey, string][] = [
+  ["v0_1", "Voron V0.1, explicit listings only"],
+  ["v0_2", "Voron V0.2, explicit listings only"],
+];
 
 interface FilterPanelProps {
   search: string;
@@ -97,11 +103,10 @@ export function FilterPanel(props: FilterPanelProps) {
           Printer compatibility
         </p>
         <p className="mt-1 max-w-3xl text-sm text-zinc-400">
-          Matches every selected printer. Compatibility is based on the source catalog.
+          All selected printers: each result is listed for every printer you choose. A family includes its revisions.
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
-          {Object.entries(PRINTER_LABELS).map(([key, label]) => {
-            const printerKey = key as PrinterKey;
+          {[...PRINTER_OPTIONS, ...SHARED_LINK_OPTIONS.filter(([key]) => activePrinters.includes(key))].map(([printerKey, label]) => {
             const isActive = activePrinters.includes(printerKey);
 
             return (
@@ -125,11 +130,6 @@ export function FilterPanel(props: FilterPanelProps) {
             );
           })}
         </div>
-        <details className="compatibility-legend text-xs text-zinc-400"><summary>How compatibility is marked</summary><div className="flex flex-col gap-2 pb-3">
-          <span><strong className="font-semibold text-emerald-300">✓ Compatible</strong> — confirmed in the source catalog</span>
-          <span><strong className="font-semibold text-amber-300">? Unconfirmed</strong> — no compatibility claim listed</span>
-          <span><strong className="font-semibold text-zinc-300">✗ Not listed</strong> — not marked compatible</span>
-        </div></details>
       </div>
       <div className="filter-summary flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-col gap-1">

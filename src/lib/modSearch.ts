@@ -1,4 +1,5 @@
-import type { Compatibility, Mod } from "./types";
+import { matchPrinter, type PrinterKey } from "./printers";
+import type { Mod } from "./types";
 
 export type ModSort = "relevance" | "title" | "creator" | "recent";
 
@@ -104,23 +105,28 @@ function score(entry: IndexedMod, phrase: string, terms: readonly string[], fuzz
   return Math.min(29, terms.filter((term) => matchesToken(entry.titleWords, term)).length);
 }
 
-export function searchMods(
+export function searchMods(...args: Parameters<typeof searchModGroups>): Mod[] {
+  const { listed, revisionUnspecified } = searchModGroups(...args);
+  return [...listed, ...revisionUnspecified];
+}
+
+export function searchModGroups(
   index: readonly IndexedMod[],
   query: string,
   sort: ModSort = "relevance",
-  printers: readonly (keyof Compatibility)[] = [],
+  printers: readonly PrinterKey[] = [],
   allowTypos = true,
-): Mod[] {
+): { listed: Mod[]; revisionUnspecified: Mod[] } {
   const phrase = normalize(query);
   const terms = [...new Set(words(phrase))];
   const ranked = index
-    .filter(({ mod }) => printers.every((printer) => mod.compatibility[printer] === "✓"))
+    .filter(({ mod }) => printers.every((printer) => matchPrinter(mod, printer)))
     .map((entry) => ({ entry, score: score(entry, phrase, terms, allowTypos) +
       (entry.mod.title.trim().toLowerCase() === query.trim().toLowerCase() ? 100 : 0) }))
     .filter((result) => result.score >= 0);
   // Keep strict matches when available. Typo recovery only broadens an empty search.
   const strict = ranked.filter(({ entry }) => score(entry, phrase, terms, false) >= 0);
-  return (strict.length ? strict : ranked)
+  const sorted = (strict.length ? strict : ranked)
     .sort((a, b) => {
       if (sort === "title") return a.entry.mod.title.localeCompare(b.entry.mod.title) || a.entry.order - b.entry.order;
       if (sort === "creator") return a.entry.mod.creator.localeCompare(b.entry.mod.creator) || a.entry.order - b.entry.order;
@@ -128,4 +134,7 @@ export function searchMods(
       return b.entry.date - a.entry.date || a.entry.order - b.entry.order;
     })
     .map(({ entry }) => entry.mod);
+  // Any selection resting on a family-only listing leaves the whole result unspecified.
+  const unspecified = (mod: Mod) => printers.some((printer) => matchPrinter(mod, printer) === "revisionUnspecified");
+  return { listed: sorted.filter((mod) => !unspecified(mod)), revisionUnspecified: sorted.filter(unspecified) };
 }

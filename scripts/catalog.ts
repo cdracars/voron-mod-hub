@@ -35,8 +35,10 @@ export function parseCatalog(markdown: string, folder: string, section: Mod["cat
     const sourcePath = `${folder}/${relative}`;
     const repoPath = pathCorrections[sourcePath] ?? sourcePath;
     const compatibility = blank();
+    const printerLabels: string[] = [];
     if (headers.includes("Printer compatibility")) {
-      for (const name of cells[3].split(/[,/]/).map((part) => part.trim().replace(/r\d+$/, ""))) {
+      printerLabels.push(...cells[3].split(/[,/]/).map((part) => part.trim()).filter(Boolean));
+      for (const name of printerLabels.map((label) => label.replace(/r\d+$/, ""))) {
         const key = printerColumns[name];
         if (key) compatibility[key] = "\u2713";
         if (/^V0(?:\.|$)/.test(name)) compatibility.v0 = "\u2713";
@@ -44,10 +46,12 @@ export function parseCatalog(markdown: string, folder: string, section: Mod["cat
     } else {
       for (let i = 3; i < headers.length; i++) {
         const key = printerColumns[headers[i]];
-        if (key) compatibility[key] = flag(cells[i] ?? "");
+        if (!key) continue;
+        compatibility[key] = flag(cells[i] ?? "");
+        if (compatibility[key] === "✓") printerLabels.push(headers[i]);
       }
     }
-    mods.push({ creator, title: match[1], description: cells[2], compatibility,
+    mods.push({ creator, title: match[1], description: cells[2], compatibility, printerLabels,
       catalogSection: section, repoPath, authorSlug: relative.split("/")[0],
       link: `https://github.com/VoronDesign/VoronUsers/tree/main/${repoPath.split("/").map(encodeURIComponent).join("/")}`,
       readmeUrl: `https://github.com/VoronDesign/VoronUsers/blob/main/${repoPath.split("/").map(encodeURIComponent).join("/")}/README.md`,

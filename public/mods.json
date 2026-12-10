@@ -11,6 +11,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/1-0-R/handle",
       "authorSlug": "1-0-R",
@@ -30,6 +33,11 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/120decibell/exhaust_housing_side_entry",
       "authorSlug": "120decibell",
@@ -49,6 +57,10 @@
         "v2_4": "?",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/120decibell/huvud_chain_mount",
       "authorSlug": "120decibell",
@@ -70,6 +82,11 @@
         "v0_2": "✓",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V0.2",
+        "VSW",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/3dpandme/Fannypack_zero",
       "authorSlug": "3dpandme",
@@ -91,6 +108,11 @@
         "v0_2": "✓",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V0.2",
+        "VSW",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/3dpandme/Thermistor_holder_zero",
       "authorSlug": "3dpandme",
@@ -111,6 +133,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/3vilson/V0.1_Skirt_Holes",
       "authorSlug": "3vilson",
@@ -131,6 +156,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/3vilson/V0.1_Skirt_Inlet",
       "authorSlug": "3vilson",
@@ -150,6 +178,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/42bios/corner_panel_clip_cable",
       "authorSlug": "42bios",
@@ -169,6 +200,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/42bios/exhaust_filter_housing_side",
       "authorSlug": "42bios",
@@ -188,6 +222,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/42bios/relay_mount",
       "authorSlug": "42bios",
@@ -208,6 +245,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/ademuri/Lights_Camera_Voron",
       "authorSlug": "ademuri",
@@ -227,6 +267,10 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V2.4r2",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/aeresov/ballpoint-pen-spring-DIN-clips",
       "authorSlug": "aeresov",
@@ -246,6 +290,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/aeresov/cable_tie_DIN_mount",
       "authorSlug": "aeresov",
@@ -264,6 +311,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/aeresov/MeanWell_UHP_DIN_mount",
       "authorSlug": "aeresov",
@@ -282,6 +332,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/aeresov/Raspberry_Pi_DIN_mount",
       "authorSlug": "aeresov",
@@ -300,6 +353,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/aeresov/SKR_DIN_mount",
       "authorSlug": "aeresov",
@@ -318,6 +374,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/aeresov/TL_filament_sensor_bracket",
       "authorSlug": "aeresov",
@@ -336,6 +395,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Akio/cable_routing_z_belt_cover",
       "authorSlug": "Akio",
@@ -356,6 +418,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/al3ph/analog_timer_mount",
       "authorSlug": "al3ph",
@@ -376,6 +441,12 @@
         "v0_2": "✓",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V0.2",
+        "V1.8",
+        "V2.4",
+        "VSW"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/al3ph/filament_runout",
       "authorSlug": "al3ph",
@@ -396,6 +467,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/al3ph/led_mount",
       "authorSlug": "al3ph",
@@ -415,6 +489,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/al3ph/pl05_mount",
       "authorSlug": "al3ph",
@@ -434,6 +511,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/alanho/BTT_PITFT50_v2_Mount",
       "authorSlug": "alanho",
@@ -453,6 +533,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/albert/IKEA_Dioder_Led_Mount",
       "authorSlug": "albert",
@@ -472,6 +555,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/AlexanderT-Moss/270-Clamping-Hinges",
       "authorSlug": "AlexanderT-Moss",
@@ -492,6 +578,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Andre/Mini_Afterburner_ADXL345_Mount",
       "authorSlug": "Andre",
@@ -512,6 +601,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Andre/Mini_Afterburner_Strain_Relief",
       "authorSlug": "Andre",
@@ -531,6 +623,9 @@
         "v2_4": "?",
         "trident": "✓"
       },
+      "printerLabels": [
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Andre/Revo_Nozzle_Skirt_Trident",
       "authorSlug": "Andre",
@@ -551,6 +646,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Andre/V0_Neopixel_Front_Bed_Mount",
       "authorSlug": "Andre",
@@ -571,6 +669,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/antoinecellerier/ds18b20-sensor-mount",
       "authorSlug": "antoinecellerier",
@@ -591,6 +692,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/ardichoke/v0-long-thumb-nut",
       "authorSlug": "ardichoke",
@@ -610,6 +714,10 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/arkeet/dti-mount",
       "authorSlug": "arkeet",
@@ -630,6 +738,11 @@
         "trident": "?",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4",
+        "VSW"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/arkeet/magnet-fan-cover",
       "authorSlug": "arkeet",
@@ -649,6 +762,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/arkeet/mgn12",
       "authorSlug": "arkeet",
@@ -669,6 +785,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/arkeet/v0-dc-inlet",
       "authorSlug": "arkeet",
@@ -688,6 +807,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/aTinyShellScript/RS_PSU_DIN_Brackets",
       "authorSlug": "aTinyShellScript",
@@ -707,6 +829,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4r2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/AVieira/Universal_Phone_Mount",
       "authorSlug": "AVieira",
@@ -726,6 +851,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/baccula/revo_skirt_nozzle_holder",
       "authorSlug": "baccula",
@@ -745,6 +873,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Backenfutter/Mount_for_Electreeks_Camera",
       "authorSlug": "Backenfutter",
@@ -765,6 +896,12 @@
         "trident": "✓",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4",
+        "VSW",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Badnoob/AB-BN",
       "authorSlug": "Badnoob",
@@ -784,6 +921,12 @@
         "trident": "✓",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4",
+        "VSW",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Badnoob/ABBN_for_Stock",
       "authorSlug": "Badnoob",
@@ -802,6 +945,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Badnoob/Precision_AB_Drive",
       "authorSlug": "Badnoob",
@@ -821,6 +967,11 @@
         "trident": "?",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4",
+        "VSW"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Baltojikale/LoudOwl_aka_Stabby",
       "authorSlug": "Baltojikale",
@@ -840,6 +991,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/beaugalbraith/Nova_Printhead",
       "authorSlug": "beaugalbraith",
@@ -860,6 +1014,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/BladeScraper-Designs/CornerPanel_SpoolHolder",
       "authorSlug": "BladeScraper-Designs",
@@ -878,6 +1035,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/BladeScraper-Designs/Horizontal-Spool-Holder",
       "authorSlug": "BladeScraper-Designs",
@@ -896,6 +1056,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/BladeScraper-Designs/Microswitch_Pod_With_Conector",
       "authorSlug": "BladeScraper-Designs",
@@ -914,6 +1077,11 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Blamm/lrs-100",
       "authorSlug": "Blamm",
@@ -933,6 +1101,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/BlueBear/Bowden_Fence",
       "authorSlug": "BlueBear",
@@ -953,6 +1124,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/BlueBear/Deck_Panel_Backpack",
       "authorSlug": "BlueBear",
@@ -973,6 +1147,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/BlueBear/Wago_221_mount",
       "authorSlug": "BlueBear",
@@ -993,6 +1170,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/BlueBear/Ziptie_Mount",
       "authorSlug": "BlueBear",
@@ -1012,6 +1192,11 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/bobbleheed/Filament_Runout",
       "authorSlug": "bobbleheed",
@@ -1031,6 +1216,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/bobbleheed/Magnetic_Panels",
       "authorSlug": "bobbleheed",
@@ -1050,6 +1238,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Boingomw/Wago_mount",
       "authorSlug": "Boingomw",
@@ -1070,6 +1261,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Bondtech/Mini-After-LGX-Lite",
       "authorSlug": "Bondtech",
@@ -1090,6 +1284,9 @@
         "trident": "?",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "VSW"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/btp/Galileo_Switchwire_Chain_Mount",
       "authorSlug": "btp",
@@ -1108,6 +1305,10 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/buzzdalf/connector_cover",
       "authorSlug": "buzzdalf",
@@ -1128,6 +1329,9 @@
         "trident": "?",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "VSW"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/buzzdalf/ender_switchwire_taller_z",
       "authorSlug": "buzzdalf",
@@ -1148,6 +1352,9 @@
         "trident": "?",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "VSW"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/buzzdalf/ytension",
       "authorSlug": "buzzdalf",
@@ -1167,6 +1374,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/ByteChild/2_Channel_Relay_DIN_Rail_Bracket",
       "authorSlug": "ByteChild",
@@ -1185,6 +1395,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/ByteChild/ESP32_DIN_Rail_Bracket",
       "authorSlug": "ByteChild",
@@ -1203,6 +1416,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/bythorsthunder/MGN9_Backers",
       "authorSlug": "bythorsthunder",
@@ -1223,6 +1439,11 @@
         "trident": "✓",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V2.4",
+        "VSW",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/bythorsthunder/Stealthburner_Rapido_Uhf",
       "authorSlug": "bythorsthunder",
@@ -1242,6 +1463,10 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/CannedBass/PITFT50_45_degree_mount",
       "authorSlug": "CannedBass",
@@ -1261,6 +1486,9 @@
         "v2_4": "?",
         "trident": "✓"
       },
+      "printerLabels": [
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/CannedBass/Trident_Bed_Fans",
       "authorSlug": "CannedBass",
@@ -1281,6 +1509,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Ch4rlesB/V0_Handles_Slim",
       "authorSlug": "Ch4rlesB",
@@ -1300,6 +1531,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/ChenTheDesignMaker/Z_Belt_Clip",
       "authorSlug": "ChenTheDesignMaker",
@@ -1320,6 +1554,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/chirpy/NozzleWiper",
       "authorSlug": "chirpy",
@@ -1341,6 +1578,13 @@
         "v0_2": "✓",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V0.2",
+        "V1.8",
+        "V2.4",
+        "VSW",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/chirpy/RunoutUnklicky",
       "authorSlug": "chirpy",
@@ -1361,6 +1605,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/chirpy/TipTophat",
       "authorSlug": "chirpy",
@@ -1381,6 +1628,12 @@
         "trident": "✓",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4",
+        "VSW",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/chri.kai.in/20x20mm_Profile_Covers",
       "authorSlug": "chri.kai.in",
@@ -1400,6 +1653,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/chri.kai.in/Angry_CAM_USB",
       "authorSlug": "chri.kai.in",
@@ -1418,6 +1674,11 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/chri.kai.in/Exhaust_Adapter_100mm",
       "authorSlug": "chri.kai.in",
@@ -1436,6 +1697,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/chrisrgonzales/270_degree_hinge",
       "authorSlug": "chrisrgonzales",
@@ -1456,6 +1720,11 @@
         "trident": "?",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4",
+        "VSW"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/christophmueller/Phaetus_Dragonfly_BMO_Afterburner",
       "authorSlug": "christophmueller",
@@ -1475,6 +1744,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/claytono/2.4-extrusion-jig",
       "authorSlug": "claytono",
@@ -1494,6 +1766,10 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/claytono/fysetc-s6-v2-mount",
       "authorSlug": "claytono",
@@ -1514,6 +1790,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/claytono/v0-zip-tie-skirts",
       "authorSlug": "claytono",
@@ -1533,6 +1812,10 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/clee/Monster8_heatsert_mount",
       "authorSlug": "clee",
@@ -1553,6 +1836,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/cmrny/v01_motor_panel_no_rub",
       "authorSlug": "cmrny",
@@ -1572,6 +1858,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/conqueror433/Voron_Parts_Logo",
       "authorSlug": "conqueror433",
@@ -1592,6 +1881,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/conqueror433/Voron_V0.1_Parts_Logo",
       "authorSlug": "conqueror433",
@@ -1612,6 +1904,9 @@
         "trident": "?",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "VSW"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/consibonsi/Y-Mod_SW_9mm",
       "authorSlug": "consibonsi",
@@ -1632,6 +1927,9 @@
         "trident": "?",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "VSW"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/csch0/SW_FanMount_No_Tape",
       "authorSlug": "csch0",
@@ -1651,6 +1949,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/d3nny/mains_plug_panel_for_RND_165-00057",
       "authorSlug": "d3nny",
@@ -1670,6 +1971,12 @@
         "trident": "✓",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2",
+        "V1.8",
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/D4rkCelerity/Raspberry_Pi_Zero_Bracket",
       "authorSlug": "D4rkCelerity",
@@ -1690,6 +1997,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/DaGlo/Voron_V0_Duet_2_WiFi_Mounting_Brackets",
       "authorSlug": "DaGlo",
@@ -1710,6 +2020,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/DaGlo/Voron_V0_MW_PS_Bracket",
       "authorSlug": "DaGlo",
@@ -1730,6 +2043,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/DaGlo/Voron_V0_SSR_Mount",
       "authorSlug": "DaGlo",
@@ -1750,6 +2066,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/DaGrooch13/Tophat_Exhaust_Filter",
       "authorSlug": "DaGrooch13",
@@ -1770,6 +2089,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Dan88/V0skirt",
       "authorSlug": "Dan88",
@@ -1788,6 +2110,10 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V2.4r2",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/dankeeling/CreativeLiveCameraMount",
       "authorSlug": "dankeeling",
@@ -1808,6 +2134,12 @@
         "trident": "✓",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4",
+        "VSW",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/DaStivi/the_Cephalopods_limb",
       "authorSlug": "DaStivi",
@@ -1827,6 +2159,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Daten/Voron_2.4_Revo_Nozzle_Holder",
       "authorSlug": "Daten",
@@ -1846,6 +2181,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/davidauvergne/Center_cable_management_duct",
       "authorSlug": "davidauvergne",
@@ -1864,6 +2202,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/DC67/plug_panel_schaffner",
       "authorSlug": "DC67",
@@ -1884,6 +2225,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/deepfriedheroin/v0_bed_wagos",
       "authorSlug": "deepfriedheroin",
@@ -1903,6 +2247,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/deepfriedheroin/v0_power_wagos",
       "authorSlug": "deepfriedheroin",
@@ -1921,6 +2268,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/deepfriedheroin/v2_bed_wagos",
       "authorSlug": "deepfriedheroin",
@@ -1939,6 +2289,11 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/dePrintinator/HEPA_Filter_Exhaust",
       "authorSlug": "dePrintinator",
@@ -1958,6 +2313,10 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/DerekBackus/LED_Holder",
       "authorSlug": "DerekBackus",
@@ -1977,6 +2336,9 @@
         "v2_4": "?",
         "trident": "✓"
       },
+      "printerLabels": [
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/DerekBackus/Right_Skirt_Switch",
       "authorSlug": "DerekBackus",
@@ -1997,6 +2359,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Derpimus/Block_handle_v0.1",
       "authorSlug": "Derpimus",
@@ -2016,6 +2381,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/DorjeDorf/Duet_3_3HC_Din_Bracket",
       "authorSlug": "DorjeDorf",
@@ -2034,6 +2402,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/DorjeDorf/Duet_3_6HC_Din_Bracket",
       "authorSlug": "DorjeDorf",
@@ -2053,6 +2424,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/doubletrouble/V0_Skirt_Mod",
       "authorSlug": "doubletrouble",
@@ -2072,6 +2446,10 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Dr-Info/BTT_5160T_Plus_Mounts",
       "authorSlug": "Dr-Info",
@@ -2091,6 +2469,10 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Dr-Info/corner_cable_cover_with_drop_down_holes",
       "authorSlug": "Dr-Info",
@@ -2110,6 +2492,10 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Dr-Info/Lever_Connector_Mount_Side_Fan_Support",
       "authorSlug": "Dr-Info",
@@ -2128,6 +2514,10 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Dr-Info/LRS_DIN_Mount_Offset",
       "authorSlug": "Dr-Info",
@@ -2147,6 +2537,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4r2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Dr-Info/V2.4_z_drive_motor_tensioner_mod",
       "authorSlug": "Dr-Info",
@@ -2166,6 +2559,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Dr-Info/V2.4r2_Z-Drive_Motor_Tensioner_Mod_Rear_Skirts",
       "authorSlug": "Dr-Info",
@@ -2186,6 +2582,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/DrGhetto/GhettoPanels",
       "authorSlug": "DrGhetto",
@@ -2206,6 +2605,12 @@
         "trident": "✓",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4",
+        "VSW",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/eamars/stealthburner_crazy_dragon_toolhead",
       "authorSlug": "eamars",
@@ -2225,6 +2630,11 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/eddie/LED_Bar_Clip",
       "authorSlug": "eddie",
@@ -2243,6 +2653,9 @@
         "v2_4": "?",
         "trident": "?"
       },
+      "printerLabels": [
+        "V1.8"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/eddie/V1.8_12mm_Z_Mod",
       "authorSlug": "eddie",
@@ -2262,6 +2675,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/edwardyeeks/Tridentified_V2.4_Power_Inlet",
       "authorSlug": "edwardyeeks",
@@ -2280,6 +2696,9 @@
         "v2_4": "?",
         "trident": "✓"
       },
+      "printerLabels": [
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/elcrni/Trident_Internal_Spool_Holder",
       "authorSlug": "elcrni",
@@ -2299,6 +2718,11 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/elcrni/V2.4-Trident-Spool-Holders",
       "authorSlug": "elcrni",
@@ -2319,6 +2743,12 @@
         "trident": "✓",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2",
+        "V1.8",
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Electroleon/U2C_Mounting",
       "authorSlug": "Electroleon",
@@ -2338,6 +2768,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Ellis/15x15_Drag_Chain_End",
       "authorSlug": "Ellis",
@@ -2357,6 +2790,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Ellis/Badge_Retractor_Mount",
       "authorSlug": "Ellis",
@@ -2376,6 +2812,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Ellis/Bed_Fans",
       "authorSlug": "Ellis",
@@ -2395,6 +2834,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Ellis/Short_Z_Joints",
       "authorSlug": "Ellis",
@@ -2414,6 +2856,10 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Ellis/Single_MGN9H_Carriage",
       "authorSlug": "Ellis",
@@ -2433,6 +2879,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/ElPoPo/RemovableDoors",
       "authorSlug": "ElPoPo",
@@ -2451,6 +2900,10 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/EmJay276/stealthburner_dragon_UHF_toolhead",
       "authorSlug": "EmJay276",
@@ -2472,6 +2925,12 @@
         "v0_2": "✓",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V0.2",
+        "V1.8",
+        "V2.4",
+        "VSW"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Empusas/BTT_Filament_Motion_Sensor_Mount",
       "authorSlug": "Empusas",
@@ -2491,6 +2950,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Empusas/PowerSkirt_FN284-10-06",
       "authorSlug": "Empusas",
@@ -2510,6 +2972,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Empusas/Terminal_Blocks_NC933_SPL-62",
       "authorSlug": "Empusas",
@@ -2529,6 +2994,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/evandepol/Crydom-GN-Guard",
       "authorSlug": "evandepol",
@@ -2548,6 +3016,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/evandepol/Voron2.4-Cable-clamps",
       "authorSlug": "evandepol",
@@ -2568,6 +3039,12 @@
         "trident": "✓",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4",
+        "VSW",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/falo/lgx_lite_side_can",
       "authorSlug": "falo",
@@ -2587,6 +3064,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/falo/magnetic_grill_cover",
       "authorSlug": "falo",
@@ -2607,6 +3087,12 @@
         "trident": "✓",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4",
+        "VSW",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/falo/toolhead_pcb_to_can",
       "authorSlug": "falo",
@@ -2626,6 +3112,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4r2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Ferdi360/2.4_Bedfan_Backplates",
       "authorSlug": "Ferdi360",
@@ -2645,6 +3134,10 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Fiction/C270_mount",
       "authorSlug": "Fiction",
@@ -2663,6 +3156,10 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Fiction/Crossrail",
       "authorSlug": "Fiction",
@@ -2681,6 +3178,10 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Fiction/Exhaust_cover",
       "authorSlug": "Fiction",
@@ -2699,6 +3200,10 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Fiction/Exhaust_cover_SFS",
       "authorSlug": "Fiction",
@@ -2718,6 +3223,12 @@
         "trident": "✓",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4",
+        "VSW",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Fiction/LGX_Lite_toolhead_PCB_mount",
       "authorSlug": "Fiction",
@@ -2737,6 +3248,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/filotto78/6mm_slot_cover",
       "authorSlug": "filotto78",
@@ -2756,6 +3270,11 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/frankaf/mgn12-euclid",
       "authorSlug": "frankaf",
@@ -2775,6 +3294,9 @@
         "v2_4": "?",
         "trident": "?"
       },
+      "printerLabels": [
+        "V1.8"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/FreeformFez/FilteredPower",
       "authorSlug": "FreeformFez",
@@ -2794,6 +3316,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/GadgetAngel/Bed_Support_Alignment_Tools",
       "authorSlug": "GadgetAngel",
@@ -2815,6 +3340,12 @@
         "v0_2": "✓",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V0.2",
+        "V2.4",
+        "VSW",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/GadgetAngel/Cricut_Voron_Logos",
       "authorSlug": "GadgetAngel",
@@ -2834,6 +3365,11 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Galvanic/Bowden_Tube_Guide",
       "authorSlug": "Galvanic",
@@ -2853,6 +3389,9 @@
         "trident": "?",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "VSW"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/gamebofh/door-panels",
       "authorSlug": "gamebofh",
@@ -2873,6 +3412,12 @@
         "trident": "✓",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4",
+        "VSW",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/gauravmm/crazy_mozzie_cw2",
       "authorSlug": "gauravmm",
@@ -2893,6 +3438,9 @@
         "trident": "?",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "VSW"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/gen2eng/z_carriage_stop_pass_through",
       "authorSlug": "gen2eng",
@@ -2912,6 +3460,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/geoffreyyoung/dual_rail_guide",
       "authorSlug": "geoffreyyoung",
@@ -2932,6 +3483,12 @@
         "trident": "✓",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4",
+        "VSW",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/geoffreyyoung/lgx",
       "authorSlug": "geoffreyyoung",
@@ -2951,6 +3508,10 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/gerritwellen/manta-m8p-bracket",
       "authorSlug": "gerritwellen",
@@ -2969,6 +3530,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/GiulianoM/FlyF407ZG",
       "authorSlug": "GiulianoM",
@@ -2988,6 +3552,9 @@
         "trident": "?",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "VSW"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Gizzle/ender-3_pro_switchwire",
       "authorSlug": "Gizzle",
@@ -3008,6 +3575,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/golas/v0-extended-tophat-hinge",
       "authorSlug": "golas",
@@ -3028,6 +3598,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/golas/v0-trident-skirt-mix",
       "authorSlug": "golas",
@@ -3047,6 +3620,9 @@
         "v2_4": "?",
         "trident": "?"
       },
+      "printerLabels": [
+        "V0"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/GSL12/pocketwatch_nema17",
       "authorSlug": "GSL12",
@@ -3066,6 +3642,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/hartk1213/Voron0.2_2.8_WaveshareDisplay",
       "authorSlug": "hartk1213",
@@ -3086,6 +3665,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/hartk1213/Voron0.2_Rear_Keystone_Skirt",
       "authorSlug": "hartk1213",
@@ -3105,6 +3687,9 @@
         "v2_4": "?",
         "trident": "?"
       },
+      "printerLabels": [
+        "V0.1"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/hartk1213/Voron0_C14Inlet",
       "authorSlug": "hartk1213",
@@ -3123,6 +3708,9 @@
         "v2_4": "?",
         "trident": "?"
       },
+      "printerLabels": [
+        "V0.1"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/hartk1213/Voron0_deck_panel_with_logo_and_VORON0",
       "authorSlug": "hartk1213",
@@ -3141,6 +3729,9 @@
         "v2_4": "?",
         "trident": "?"
       },
+      "printerLabels": [
+        "V0.1"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/hartk1213/Voron0_display_dualcolor",
       "authorSlug": "hartk1213",
@@ -3159,6 +3750,9 @@
         "v2_4": "?",
         "trident": "?"
       },
+      "printerLabels": [
+        "V0.1"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/hartk1213/Voron0_ExtendedLegs",
       "authorSlug": "hartk1213",
@@ -3177,6 +3771,9 @@
         "v2_4": "?",
         "trident": "?"
       },
+      "printerLabels": [
+        "V0.1"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/hartk1213/Voron0_ExtrusionSkirt",
       "authorSlug": "hartk1213",
@@ -3195,6 +3792,9 @@
         "v2_4": "?",
         "trident": "?"
       },
+      "printerLabels": [
+        "V0.1"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/hartk1213/Voron0_Hinged_Top_Hat",
       "authorSlug": "hartk1213",
@@ -3213,6 +3813,9 @@
         "v2_4": "?",
         "trident": "?"
       },
+      "printerLabels": [
+        "V0.1"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/hartk1213/Voron0_MGN9C_X_Axis",
       "authorSlug": "hartk1213",
@@ -3231,6 +3834,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/hartk1213/Voron2.4_GE5C",
       "authorSlug": "hartk1213",
@@ -3249,6 +3855,10 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/hartk1213/Voron2.4_SexBolt_ZEndstop",
       "authorSlug": "hartk1213",
@@ -3268,6 +3878,10 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/hartk1213/Voron2.4_Trident_Pins_Mod",
       "authorSlug": "hartk1213",
@@ -3287,6 +3901,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/hartk1213/Voron2.4_Y_Endstop_Relocation",
       "authorSlug": "hartk1213",
@@ -3306,6 +3923,11 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/henrikssn/parametric_spool_holder",
       "authorSlug": "henrikssn",
@@ -3324,6 +3946,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/henrikssn/plug_panel_generic",
       "authorSlug": "henrikssn",
@@ -3343,6 +3968,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/hergtoler/exhaust_120mm_duct",
       "authorSlug": "hergtoler",
@@ -3362,6 +3990,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/hernsl/bottom_panel_mag_clip",
       "authorSlug": "hernsl",
@@ -3382,6 +4013,9 @@
         "trident": "?",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "VSW"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/hhammarstrand/afterburner_connector_cover_42STH20-1004AS",
       "authorSlug": "hhammarstrand",
@@ -3401,6 +4035,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/hijax_pl/corner_panel_clip",
       "authorSlug": "hijax_pl",
@@ -3419,6 +4056,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/hijax_pl/din_rail_mount",
       "authorSlug": "hijax_pl",
@@ -3438,6 +4078,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/hijax_pl/ender_compatible_controller_mount",
       "authorSlug": "hijax_pl",
@@ -3457,6 +4100,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Hobson318/Belt_Tension_Wrench",
       "authorSlug": "Hobson318",
@@ -3478,6 +4124,13 @@
         "v0_2": "✓",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V0.2",
+        "V1.8",
+        "V2.4",
+        "VSW",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Hobson318/Klipper_Expander_Mount",
       "authorSlug": "Hobson318",
@@ -3497,6 +4150,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/hoschi/FYSETC_Spider_DIN_Mount",
       "authorSlug": "hoschi",
@@ -3518,6 +4174,10 @@
         "v0_2": "✓",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V0.2",
+        "VSW"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/hymness1/10x11mm_chain_VSW",
       "authorSlug": "hymness1",
@@ -3538,6 +4198,9 @@
         "trident": "?",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "VSW"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/hymness1/Quickdraw_probe_Voron_Switchwire",
       "authorSlug": "hymness1",
@@ -3557,6 +4220,10 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Iakabos/C920_mount",
       "authorSlug": "Iakabos",
@@ -3576,6 +4243,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Iakabos/V0_beltchain",
       "authorSlug": "Iakabos",
@@ -3595,6 +4265,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/iblue/TophatExtractor",
       "authorSlug": "iblue",
@@ -3614,6 +4287,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4r2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Itzo1978/PEI_Stop",
       "authorSlug": "Itzo1978",
@@ -3633,6 +4309,9 @@
         "v2_4": "?",
         "trident": "?"
       },
+      "printerLabels": [
+        "V0"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/jangrewe/Bitter_USB_Cam",
       "authorSlug": "jangrewe",
@@ -3653,6 +4332,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/jappaj/FanSaver",
       "authorSlug": "jappaj",
@@ -3672,6 +4354,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/jasonc/Z_Idler_Shoulder_Bolt",
       "authorSlug": "jasonc",
@@ -3691,6 +4376,9 @@
         "trident": "?",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "VSW"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Jasrags/sw_fee_slot_filament_passthrough",
       "authorSlug": "Jasrags",
@@ -3710,6 +4398,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/jatson/plug_panel_schurter",
       "authorSlug": "jatson",
@@ -3729,6 +4420,10 @@
         "v2_4": "?",
         "trident": "?"
       },
+      "printerLabels": [
+        "V0",
+        "V0.1"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/jaysuk/4.3_fly_screen_mount",
       "authorSlug": "jaysuk",
@@ -3747,6 +4442,11 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/JD/RefillPlease",
       "authorSlug": "JD",
@@ -3766,6 +4466,10 @@
         "trident": "?",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V2.4",
+        "VSW"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/jeoje/4.3_Inch_Touchscreen_Mount",
       "authorSlug": "jeoje",
@@ -3785,6 +4489,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/jeoje/Molex_MLX_Microfit_Bed_Connector_Mount",
       "authorSlug": "jeoje",
@@ -3804,6 +4511,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/jeoje/Sturdy_Handles",
       "authorSlug": "jeoje",
@@ -3823,6 +4533,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/jeoje/Z_Chain_Guide_Thermistor_Mount",
       "authorSlug": "jeoje",
@@ -3842,6 +4555,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/JeremyRuhland/V2.4_Plug_Panel_Generic_Combo",
       "authorSlug": "JeremyRuhland",
@@ -3862,6 +4578,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/jgehrig/v0_lcdskirt",
       "authorSlug": "jgehrig",
@@ -3881,6 +4600,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/JJFX/CRTouch_Snap_Mount",
       "authorSlug": "JJFX",
@@ -3901,6 +4623,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/JNP/Back-Door",
       "authorSlug": "JNP",
@@ -3920,6 +4645,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/JNP/Deck_Panel_Rear",
       "authorSlug": "JNP",
@@ -3939,6 +4667,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/JNP/Drawer",
       "authorSlug": "JNP",
@@ -3958,6 +4689,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/JNP/Front-Door",
       "authorSlug": "JNP",
@@ -3977,6 +4711,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/JNP/HEPA-Filter",
       "authorSlug": "JNP",
@@ -3996,6 +4733,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/JNP/Mid-Panel",
       "authorSlug": "JNP",
@@ -4015,6 +4755,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/JNP/Neopixel-Y_Rails",
       "authorSlug": "JNP",
@@ -4034,6 +4777,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/JNP/Side-Panels",
       "authorSlug": "JNP",
@@ -4053,6 +4799,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/johanncc/Raspberry_Pi_Camera_Mount",
       "authorSlug": "johanncc",
@@ -4073,6 +4822,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Jon/1515_led_mount",
       "authorSlug": "Jon",
@@ -4092,6 +4844,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Jon/adxl345_skirt_keystone",
       "authorSlug": "Jon",
@@ -4111,6 +4866,9 @@
         "v2_4": "?",
         "trident": "?"
       },
+      "printerLabels": [
+        "V0.1"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Jon/V0.1_Z_Cover",
       "authorSlug": "Jon",
@@ -4131,6 +4889,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/joposter/v0_clippable_ledmounts",
       "authorSlug": "joposter",
@@ -4151,6 +4912,12 @@
         "trident": "✓",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2",
+        "V1.8",
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/JosAr/Klicky-Probe",
       "authorSlug": "JosAr",
@@ -4171,6 +4938,9 @@
         "trident": "?",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "VSW"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/KenadyDwag44/sw_lightbar",
       "authorSlug": "KenadyDwag44",
@@ -4190,6 +4960,10 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/KevinAkaSam/VEFACH",
       "authorSlug": "KevinAkaSam",
@@ -4210,6 +4984,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/khay/micro_backplate",
       "authorSlug": "khay",
@@ -4229,6 +5006,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/khay/V2-200_4020_Electronics_Fan",
       "authorSlug": "khay",
@@ -4248,6 +5028,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/khay/V2_3x_Keystone_Plugpanel",
       "authorSlug": "khay",
@@ -4267,6 +5050,9 @@
         "v2_4": "?",
         "trident": "✓"
       },
+      "printerLabels": [
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/KiloQubit/trident_schurter_power_inlet",
       "authorSlug": "KiloQubit",
@@ -4287,6 +5073,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/KiloQubit/V0_reverse_bowden_mount",
       "authorSlug": "KiloQubit",
@@ -4306,6 +5095,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/KiloQubit/VORON_2.4_Z_Chain_3_Hole_Mounts",
       "authorSlug": "KiloQubit",
@@ -4326,6 +5118,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/kirby/v0_sherpa_mini_direct_drive",
       "authorSlug": "kirby",
@@ -4344,6 +5139,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Koios/6mm_Glass",
       "authorSlug": "Koios",
@@ -4363,6 +5161,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Koios/C920_Mount",
       "authorSlug": "Koios",
@@ -4382,6 +5183,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Koios/LED_Mounts",
       "authorSlug": "Koios",
@@ -4402,6 +5206,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Koios/V0_C920_Tophat_Mount",
       "authorSlug": "Koios",
@@ -4422,6 +5229,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Kosh42EFG/kirigami_bed_front",
       "authorSlug": "Kosh42EFG",
@@ -4441,6 +5251,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Kruppes/Closed_Bottom",
       "authorSlug": "Kruppes",
@@ -4461,6 +5274,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Kruppes/Deck_Panel_inserts_logo",
       "authorSlug": "Kruppes",
@@ -4482,6 +5298,12 @@
         "v0_2": "✓",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V0.2",
+        "V1.8",
+        "V2.4",
+        "VSW"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Kruppes/Tension_Meter",
       "authorSlug": "Kruppes",
@@ -4503,6 +5325,13 @@
         "v0_2": "✓",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V0.2",
+        "V1.8",
+        "V2.4",
+        "VSW",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Kyleisah/CableGator",
       "authorSlug": "Kyleisah",
@@ -4522,6 +5351,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/lakai/Bruag_Skirts",
       "authorSlug": "lakai",
@@ -4541,6 +5373,11 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Le0n/Magnetic_Panels_with_Magnet_Inserts",
       "authorSlug": "Le0n",
@@ -4560,6 +5397,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/leandromarceddu/PowerSkirt",
       "authorSlug": "leandromarceddu",
@@ -4579,6 +5419,10 @@
         "v2_4": "?",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V2",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Liselotte111/Red_Lizard_K1_UHF",
       "authorSlug": "Liselotte111",
@@ -4598,6 +5442,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/littleferris/V0_Skirt_Inlet",
       "authorSlug": "littleferris",
@@ -4619,6 +5466,13 @@
         "v0_2": "✓",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V0.2",
+        "V1.8",
+        "V2.4",
+        "VSW",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/LJ/Scrubby",
       "authorSlug": "LJ",
@@ -4639,6 +5493,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/LoCoCNC/3mm_tophat_panel_parts",
       "authorSlug": "LoCoCNC",
@@ -4658,6 +5515,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/LoCoCNC/MGN7H_Shims",
       "authorSlug": "LoCoCNC",
@@ -4677,6 +5537,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/LoCoCNC/Mosquito_PTFE_Cutting_Jig",
       "authorSlug": "LoCoCNC",
@@ -4696,6 +5559,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/LoCoCNC/ssr_strap",
       "authorSlug": "LoCoCNC",
@@ -4715,6 +5581,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/LoCoCNC/Strain_Relief_w_Microfit",
       "authorSlug": "LoCoCNC",
@@ -4733,6 +5602,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/LoCoCNC/wire_grommets",
       "authorSlug": "LoCoCNC",
@@ -4751,6 +5623,10 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/LoganFraser/ComboInlet",
       "authorSlug": "LoganFraser",
@@ -4771,6 +5647,12 @@
         "trident": "✓",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2",
+        "V1.8",
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/LoganFraser/HorseshoeSpoolHolder",
       "authorSlug": "LoganFraser",
@@ -4789,6 +5671,10 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/LoganFraser/PiPlate",
       "authorSlug": "LoganFraser",
@@ -4808,6 +5694,9 @@
         "v2_4": "?",
         "trident": "✓"
       },
+      "printerLabels": [
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/LoganFraser/TridentInvertedElectronics",
       "authorSlug": "LoganFraser",
@@ -4827,6 +5716,11 @@
         "trident": "✓",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V2.4",
+        "VSW",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/LoganFraser/WagoMounts",
       "authorSlug": "LoganFraser",
@@ -4846,6 +5740,10 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Long/Mantis_Dual_5015",
       "authorSlug": "Long",
@@ -4864,6 +5762,10 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Lukas/SSD1306_Case_Front_Cover",
       "authorSlug": "Lukas",
@@ -4883,6 +5785,10 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Mac10goesBRRRT/BTT_PiTFT",
       "authorSlug": "Mac10goesBRRRT",
@@ -4901,6 +5807,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/madfabrications/Vertical_PSU_Mount",
       "authorSlug": "madfabrications",
@@ -4920,6 +5829,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/madros/V0_skirt_OLED",
       "authorSlug": "madros",
@@ -4938,6 +5850,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Majarspeed/Hartk_Mount_Galileo",
       "authorSlug": "Majarspeed",
@@ -4958,6 +5873,9 @@
         "trident": "?",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "VSW"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/MakeALeft/Switchwire_Front_Grill",
       "authorSlug": "MakeALeft",
@@ -4976,6 +5894,9 @@
         "v2_4": "?",
         "trident": "?"
       },
+      "printerLabels": [
+        "V0"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/MapleLeafMakers/Kirigami_Stealth_Bumper",
       "authorSlug": "MapleLeafMakers",
@@ -4995,6 +5916,9 @@
         "v2_4": "?",
         "trident": "?"
       },
+      "printerLabels": [
+        "V0"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/MapleLeafMakers/Matchstick_Diffusers",
       "authorSlug": "MapleLeafMakers",
@@ -5014,6 +5938,9 @@
         "v2_4": "?",
         "trident": "?"
       },
+      "printerLabels": [
+        "V0"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/MapleLeafMakers/Modesty_Mesh",
       "authorSlug": "MapleLeafMakers",
@@ -5033,6 +5960,9 @@
         "v2_4": "?",
         "trident": "✓"
       },
+      "printerLabels": [
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/MapleLeafMakers/Rainbow_Serial_Bumper",
       "authorSlug": "MapleLeafMakers",
@@ -5053,6 +5983,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/MapleLeafMakers/Stealth_Handles",
       "authorSlug": "MapleLeafMakers",
@@ -5072,6 +6005,9 @@
         "v2_4": "?",
         "trident": "?"
       },
+      "printerLabels": [
+        "V0"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/MapleLeafMakers/Umbilical_Collar",
       "authorSlug": "MapleLeafMakers",
@@ -5091,6 +6027,9 @@
         "v2_4": "?",
         "trident": "?"
       },
+      "printerLabels": [
+        "V0"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/MapleLeafMakers/URBI",
       "authorSlug": "MapleLeafMakers",
@@ -5110,6 +6049,9 @@
         "v2_4": "?",
         "trident": "?"
       },
+      "printerLabels": [
+        "V0.1"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/MasturMynd/V0.1-Stealth_Zero",
       "authorSlug": "MasturMynd",
@@ -5129,6 +6071,9 @@
         "v2_4": "?",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/MasturMynd/V2-2-Piece_Z_Tensioners",
       "authorSlug": "MasturMynd",
@@ -5149,6 +6094,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/MathematicalPotato/v0.1_belted_z_drive",
       "authorSlug": "MathematicalPotato",
@@ -5170,6 +6118,13 @@
         "v0_2": "✓",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V0.2",
+        "V1.8",
+        "V2.4",
+        "VSW",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Maverick/MiniSB_LGX_Lite",
       "authorSlug": "Maverick",
@@ -5191,6 +6146,13 @@
         "v0_2": "✓",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V0.2",
+        "V1.8",
+        "V2.4",
+        "VSW",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Maverick/MiniSB_Rapido",
       "authorSlug": "Maverick",
@@ -5211,6 +6173,13 @@
         "v0_2": "✓",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V0.2",
+        "V1.8",
+        "V2.4",
+        "VSW",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Maverick/MiniSB_Sharkfin",
       "authorSlug": "Maverick",
@@ -5230,6 +6199,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Maverick/V0.2_Stealth_Skirts",
       "authorSlug": "Maverick",
@@ -5249,6 +6221,12 @@
         "trident": "✓",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4",
+        "VSW",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/maximilian-foerg/AB_Turbo_Mod",
       "authorSlug": "maximilian-foerg",
@@ -5269,6 +6247,9 @@
         "trident": "?",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "VSW"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/maximilian-foerg/VSW_Double_60mm_Fan_Mount",
       "authorSlug": "maximilian-foerg",
@@ -5289,6 +6270,9 @@
         "trident": "?",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "VSW"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Mckurt/Switchwire_Y_Belt_Tensioner",
       "authorSlug": "Mckurt",
@@ -5308,6 +6292,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/MCMBen/Voron0_Block_and_Tackle_Z_Belt",
       "authorSlug": "MCMBen",
@@ -5328,6 +6315,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Mellow/V0_Fly-Gemini",
       "authorSlug": "Mellow",
@@ -5346,6 +6336,11 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/mikepthomas/MKS_Mosfet_Mount",
       "authorSlug": "mikepthomas",
@@ -5366,6 +6361,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/MikesMods/LGX_mount_for_V0.1_with_2nd_X_rail",
       "authorSlug": "MikesMods",
@@ -5385,6 +6383,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Minsekt/Rear_Umbilical",
       "authorSlug": "Minsekt",
@@ -5404,6 +6405,10 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/mjoaris/10x11_Cable_Chain_Endcaps",
       "authorSlug": "mjoaris",
@@ -5423,6 +6428,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/mjoaris/Mini12864_LCD_Mount_for_V2.4",
       "authorSlug": "mjoaris",
@@ -5442,6 +6450,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/mosher/m3_door_hinges",
       "authorSlug": "mosher",
@@ -5462,6 +6473,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/mpfl/V0.1_skirt_OLED",
       "authorSlug": "mpfl",
@@ -5481,6 +6495,10 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/MrBean66/SKR_PRO_Mount",
       "authorSlug": "MrBean66",
@@ -5501,6 +6519,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/MrDespair/MiniAB_Pinda",
       "authorSlug": "MrDespair",
@@ -5519,6 +6540,11 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Mrgl-Mrgl/LGX_Lite_Mount",
       "authorSlug": "Mrgl-Mrgl",
@@ -5539,6 +6565,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/MSA/V0-Belt-tension-helper",
       "authorSlug": "MSA",
@@ -5558,6 +6587,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/MSiemons/TophatHingeV0.1",
       "authorSlug": "MSiemons",
@@ -5577,6 +6609,12 @@
         "trident": "✓",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4",
+        "VSW",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/muradir/Zodiac_BMO_Stealthburner_Toolhead",
       "authorSlug": "muradir",
@@ -5597,6 +6635,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Nashuar/V0_Dragon_ToolheadStockScrews",
       "authorSlug": "Nashuar",
@@ -5615,6 +6656,9 @@
         "v2_4": "?",
         "trident": "?"
       },
+      "printerLabels": [
+        "V1.8"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/natewalck/v1.8_Jigs",
       "authorSlug": "natewalck",
@@ -5634,6 +6678,9 @@
         "v2_4": "?",
         "trident": "?"
       },
+      "printerLabels": [
+        "V0.1"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/nhchiu/V0.1_Movable_Pulley_Z",
       "authorSlug": "nhchiu",
@@ -5653,6 +6700,9 @@
         "v2_4": "?",
         "trident": "?"
       },
+      "printerLabels": [
+        "V0.1"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/nikolasbabetas/Neopixel_Holder",
       "authorSlug": "nikolasbabetas",
@@ -5672,6 +6722,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Nomsplease/60mm_Shaft_Jig",
       "authorSlug": "Nomsplease",
@@ -5691,6 +6744,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Nomsplease/V0_duet_wifi_mount",
       "authorSlug": "Nomsplease",
@@ -5711,6 +6767,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Nomsplease/V0_led_mounts",
       "authorSlug": "Nomsplease",
@@ -5731,6 +6790,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Nomsplease/V0_panel_mounts",
       "authorSlug": "Nomsplease",
@@ -5750,6 +6812,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Nomsplease/V0_pi_zero_camera_mount",
       "authorSlug": "Nomsplease",
@@ -5769,6 +6834,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Nomsplease/V0_pocket_watch_rear_relocation",
       "authorSlug": "Nomsplease",
@@ -5787,6 +6855,10 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Oakman/BTT_24V_UPS_Metal_DIN_Mount",
       "authorSlug": "Oakman",
@@ -5805,6 +6877,10 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Oakman/FYSETC_Spider_Metal_DIN_Mount",
       "authorSlug": "Oakman",
@@ -5823,6 +6899,10 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Oakman/RPI_Metal_DIN_Mount",
       "authorSlug": "Oakman",
@@ -5842,6 +6922,11 @@
         "trident": "✓",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V2.4",
+        "VSW",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/OboMaker3D/C17-EXT",
       "authorSlug": "OboMaker3D",
@@ -5861,6 +6946,11 @@
         "trident": "✓",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V2.4",
+        "VSW",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/OboMaker3D/C17-EXT-CARTRIDGE",
       "authorSlug": "OboMaker3D",
@@ -5879,6 +6969,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/ommy/roller_brackets",
       "authorSlug": "ommy",
@@ -5898,6 +6991,10 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/oxno/rbp_zero_braket",
       "authorSlug": "oxno",
@@ -5917,6 +7014,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/padok/chain_anchor-ADXL345_mount",
       "authorSlug": "padok",
@@ -5936,6 +7036,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Phalanx/Other-V2-Idlers",
       "authorSlug": "Phalanx",
@@ -5955,6 +7058,9 @@
         "v2_4": "?",
         "trident": "?"
       },
+      "printerLabels": [
+        "V1.8"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/piet206/V1.8._Z_Rails_Mod",
       "authorSlug": "piet206",
@@ -5975,6 +7081,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Polar-Ted/V0.1_Its_Not_a_Sexbolt_switch",
       "authorSlug": "Polar-Ted",
@@ -5994,6 +7103,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Polar-Ted/V0_Two_Piece_Back_Panel",
       "authorSlug": "Polar-Ted",
@@ -6014,6 +7126,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Polared/Power_Inlet_w_Keystone_Insert",
       "authorSlug": "Polared",
@@ -6032,6 +7147,9 @@
         "v2_4": "?",
         "trident": "?"
       },
+      "printerLabels": [
+        "V0"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/ponkotsu1/V0_Launchpad_Skirt",
       "authorSlug": "ponkotsu1",
@@ -6051,6 +7169,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4r2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/ppak10/Cable_Port_Flush_Mount_Skirt",
       "authorSlug": "ppak10",
@@ -6070,6 +7191,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4r2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/ppak10/Enclosed_Z_Chain_Guide",
       "authorSlug": "ppak10",
@@ -6090,6 +7214,9 @@
         "trident": "?",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "VSW"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/prasadp4009/SW_SB_CRTouch",
       "authorSlug": "prasadp4009",
@@ -6109,6 +7236,10 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Printopal/Magnetic_top_panel",
       "authorSlug": "Printopal",
@@ -6127,6 +7258,11 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/PsychoShaft/C92X_PsycHoShafts_Mount",
       "authorSlug": "PsychoShaft",
@@ -6146,6 +7282,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/QuackProfit/V0-Adafruit-Y_Rails",
       "authorSlug": "QuackProfit",
@@ -6165,6 +7304,10 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/quattroerik/front_door_m3_180_deg_3mm",
       "authorSlug": "quattroerik",
@@ -6184,6 +7327,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/randell/Door_Hinges",
       "authorSlug": "randell",
@@ -6203,6 +7349,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/randell/Microswitch_Endstop",
       "authorSlug": "randell",
@@ -6222,6 +7371,10 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/raymondh/LargeSpoolHolders",
       "authorSlug": "raymondh",
@@ -6242,6 +7395,13 @@
         "v0_2": "✓",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V0.2",
+        "V1.8",
+        "V2.4",
+        "VSW",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/reapola/MKS_CANable_Pro_mount",
       "authorSlug": "reapola",
@@ -6262,6 +7422,9 @@
         "trident": "?",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "VSW"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Reemuson/SW_CYD_Screen_Case",
       "authorSlug": "Reemuson",
@@ -6282,6 +7445,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/reQu1em00/Kirigami_LED_Bed_Front",
       "authorSlug": "reQu1em00",
@@ -6301,6 +7467,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/revnull/rpi_7in_display_mount",
       "authorSlug": "revnull",
@@ -6320,6 +7489,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Rhastlyn/60mmFanCover",
       "authorSlug": "Rhastlyn",
@@ -6339,6 +7511,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Rhastlyn/WansviewCameraMount",
       "authorSlug": "Rhastlyn",
@@ -6358,6 +7533,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/richardjm/adxl-chain",
       "authorSlug": "richardjm",
@@ -6377,6 +7555,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/richardjm/back-plate",
       "authorSlug": "richardjm",
@@ -6396,6 +7577,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/richardjm/led-mounts",
       "authorSlug": "richardjm",
@@ -6415,6 +7599,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/richardjm/picam-corner",
       "authorSlug": "richardjm",
@@ -6434,6 +7621,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/richardjm/snap-latch-2020",
       "authorSlug": "richardjm",
@@ -6453,6 +7643,10 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V2.4r2",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/RikersBeard/RS-50-5_Bracket",
       "authorSlug": "RikersBeard",
@@ -6473,6 +7667,9 @@
         "trident": "?",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "VSW"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/rngSplat/SW_Deck_Plate",
       "authorSlug": "rngSplat",
@@ -6492,6 +7689,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/roboticator24/4inch_touchscreen_mount_for_v2.4",
       "authorSlug": "roboticator24",
@@ -6511,6 +7711,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/RockNLol/RockNRoll",
       "authorSlug": "RockNLol",
@@ -6530,6 +7733,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/rsheng118/BTT_octopus_DIN_vertical_mount",
       "authorSlug": "rsheng118",
@@ -6548,6 +7754,9 @@
         "v2_4": "?",
         "trident": "?"
       },
+      "printerLabels": [
+        "V0"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/ruiqimao/V0.2_MGN9C_X",
       "authorSlug": "ruiqimao",
@@ -6568,6 +7777,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/ryandam/Cable_management_duct",
       "authorSlug": "ryandam",
@@ -6588,6 +7800,12 @@
         "trident": "✓",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4",
+        "VSW",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/sammynorway/LGX-stealthburner-connector-cover",
       "authorSlug": "sammynorway",
@@ -6607,6 +7825,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/samwiseg0/4channel_relay_under_deck_mount",
       "authorSlug": "samwiseg0",
@@ -6626,6 +7847,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/samwiseg0/ab_plug_microfit_1x4",
       "authorSlug": "samwiseg0",
@@ -6645,6 +7869,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/samwiseg0/corner_cable_hide",
       "authorSlug": "samwiseg0",
@@ -6664,6 +7891,10 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/samwiseg0/esp8266_nodemcu_din_mount",
       "authorSlug": "samwiseg0",
@@ -6685,6 +7916,13 @@
         "v0_2": "✓",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V0.2",
+        "V1.8",
+        "V2.4",
+        "VSW",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/samwiseg0/extrusion_thermistor_mount",
       "authorSlug": "samwiseg0",
@@ -6706,6 +7944,13 @@
         "v0_2": "✓",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V0.2",
+        "V1.8",
+        "V2.4",
+        "VSW",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/samwiseg0/lrs_screw_terminal_cover",
       "authorSlug": "samwiseg0",
@@ -6725,6 +7970,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/samwiseg0/microfit_2x3_skirt_connector_adxl",
       "authorSlug": "samwiseg0",
@@ -6744,6 +7992,10 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/samwiseg0/voyager_gtx_din_mount",
       "authorSlug": "samwiseg0",
@@ -6763,6 +8015,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/scanlory/clip_on_door_frame",
       "authorSlug": "scanlory",
@@ -6782,6 +8037,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/ScramblerUSA/SideSkirtPowerSwitch",
       "authorSlug": "ScramblerUSA",
@@ -6802,6 +8060,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/See1807/Voron_V0_Exhaust_and_LED_Mod",
       "authorSlug": "See1807",
@@ -6822,6 +8083,9 @@
         "trident": "?",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "VSW"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/sgr33n/300mm-x-extrusion-endcap",
       "authorSlug": "sgr33n",
@@ -6841,6 +8105,9 @@
         "v2_4": "?",
         "trident": "✓"
       },
+      "printerLabels": [
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Shiftingtech/Trident_dual_power_switch",
       "authorSlug": "Shiftingtech",
@@ -6860,6 +8127,11 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/ShinyPants/Orange_Pi_3_LTS_DIN",
       "authorSlug": "ShinyPants",
@@ -6879,6 +8151,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Shteeeeeve/V01-LED-Tophat",
       "authorSlug": "Shteeeeeve",
@@ -6898,6 +8173,10 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V2.4r2",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Sjack1209/Fridge_Door_Light_Switch",
       "authorSlug": "Sjack1209",
@@ -6916,6 +8195,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Slidr/PanzerBalls2.4",
       "authorSlug": "Slidr",
@@ -6934,6 +8216,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Slidr/PanzerChain2.4",
       "authorSlug": "Slidr",
@@ -6952,6 +8237,10 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/slitte/PCB_Probe",
       "authorSlug": "slitte",
@@ -6970,6 +8259,10 @@
         "v2_4": "✓",
         "trident": "✓"
       },
+      "printerLabels": [
+        "V2.4",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/slitte/ssd_bracket",
       "authorSlug": "slitte",
@@ -6989,6 +8282,9 @@
         "trident": "?",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "VSW"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/sloscotty/SW_Wall_Plate",
       "authorSlug": "sloscotty",
@@ -7009,6 +8305,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/sloscotty/TopHat_Cam_Extension",
       "authorSlug": "sloscotty",
@@ -7029,6 +8328,12 @@
         "trident": "✓",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4",
+        "VSW",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/spacelab2021/Orbiter-Clockwork",
       "authorSlug": "spacelab2021",
@@ -7048,6 +8353,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Spaghetti-Bolognese/LCD_case_mod",
       "authorSlug": "Spaghetti-Bolognese",
@@ -7066,6 +8374,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Spaghetti-Bolognese/Z_drive_motor_mount",
       "authorSlug": "Spaghetti-Bolognese",
@@ -7085,6 +8396,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/sse018/Octopus_DIN_Rail_bracket",
       "authorSlug": "sse018",
@@ -7105,6 +8419,11 @@
         "trident": "?",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4",
+        "VSW"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/strayr/stealthburner_creality_toolhead",
       "authorSlug": "strayr",
@@ -7125,6 +8444,10 @@
         "trident": "?",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V2.4",
+        "VSW"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/sttts/Waveshare-5.5-inch-HDMI-AMOLED",
       "authorSlug": "sttts",
@@ -7144,6 +8467,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/StvPtrsn/320mm_Build",
       "authorSlug": "StvPtrsn",
@@ -7163,6 +8489,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/StvPtrsn/Keystone_Jack_Filtered_Mains_Panel",
       "authorSlug": "StvPtrsn",
@@ -7184,6 +8513,13 @@
         "v0_2": "✓",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V0.2",
+        "V1.8",
+        "V2.4",
+        "VSW",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/StvPtrsn/Parts_Jigs_and_Mods",
       "authorSlug": "StvPtrsn",
@@ -7202,6 +8538,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/StvPtrsn/Side_Fan_Support_No_Tape",
       "authorSlug": "StvPtrsn",
@@ -7221,6 +8560,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Takuya/USBCameraMount",
       "authorSlug": "Takuya",
@@ -7239,6 +8581,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/tallman5/z-locks",
       "authorSlug": "tallman5",
@@ -7257,6 +8602,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/tameike/DIN_Rail_2020_holder",
       "authorSlug": "tameike",
@@ -7275,6 +8623,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/tameike/DIN_Rail_SKR_1.3_90deg",
       "authorSlug": "tameike",
@@ -7294,6 +8645,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/tameike/Jetpack_V0",
       "authorSlug": "tameike",
@@ -7313,6 +8667,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/tameike/V0_TR_Mounting_Frame",
       "authorSlug": "tameike",
@@ -7331,6 +8688,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/tayto-chip/skirt_switch_mod",
       "authorSlug": "tayto-chip",
@@ -7350,6 +8710,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4r2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/techprolet/2020_aplic_cam_mount",
       "authorSlug": "techprolet",
@@ -7370,6 +8733,11 @@
         "trident": "?",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4",
+        "VSW"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/teookie/AB_dial_indicator_mount",
       "authorSlug": "teookie",
@@ -7388,6 +8756,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/teookie/skr_brace",
       "authorSlug": "teookie",
@@ -7406,6 +8777,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/th0mpy/beefy-din",
       "authorSlug": "th0mpy",
@@ -7425,6 +8799,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/TheSquiffy/V0_Belts_holder",
       "authorSlug": "TheSquiffy",
@@ -7443,6 +8820,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/TiagoBarata/Logitech_C270_Mount",
       "authorSlug": "TiagoBarata",
@@ -7462,6 +8842,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Tircown/DIN_mount_RS-15-5",
       "authorSlug": "Tircown",
@@ -7480,6 +8863,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Tircown/Display_mount_5inch",
       "authorSlug": "Tircown",
@@ -7499,6 +8885,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Tircown/Raspberry_plug_panel",
       "authorSlug": "Tircown",
@@ -7518,6 +8907,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Tircown/V01_skirt_buttons",
       "authorSlug": "Tircown",
@@ -7537,6 +8929,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/togi/exhaust_housing_side_fitting",
       "authorSlug": "togi",
@@ -7556,6 +8951,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/top_gun_de/mount_for_umbilical",
       "authorSlug": "top_gun_de",
@@ -7576,6 +8974,9 @@
         "trident": "?",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "VSW"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Triano/Ender_3Pro_Switchwire",
       "authorSlug": "Triano",
@@ -7596,6 +8997,9 @@
         "trident": "?",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "VSW"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Ultrawaffles/Ender_3_to_SW",
       "authorSlug": "Ultrawaffles",
@@ -7616,6 +9020,12 @@
         "trident": "✓",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4",
+        "VSW",
+        "VT"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/VinnyCordeiro/RGB_LED_grid_for_SB",
       "authorSlug": "VinnyCordeiro",
@@ -7635,6 +9045,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/warriorofwire/slenderfan",
       "authorSlug": "warriorofwire",
@@ -7654,6 +9067,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4r2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/watt-this/in-situ_linear_rail_greasing",
       "authorSlug": "watt-this",
@@ -7674,6 +9090,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Weaslus/Electronics-Bay-Seperator",
       "authorSlug": "Weaslus",
@@ -7693,6 +9112,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/whoppingpochard/extrusion_backers",
       "authorSlug": "whoppingpochard",
@@ -7712,6 +9134,10 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/wile-e1/Deck_Panel_Support_Clips",
       "authorSlug": "wile-e1",
@@ -7731,6 +9157,11 @@
         "trident": "?",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4",
+        "VSW"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/wile-e1/Stealthburner_CW1_PCB_Cover",
       "authorSlug": "wile-e1",
@@ -7751,6 +9182,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/wrez/astrodyne-inlet",
       "authorSlug": "wrez",
@@ -7771,6 +9205,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/xbst_/ADXL345_V0_Mount",
       "authorSlug": "xbst_",
@@ -7790,6 +9227,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/xbst_/Bed_Hinge",
       "authorSlug": "xbst_",
@@ -7809,6 +9249,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/xbst_/Duct_Mount",
       "authorSlug": "xbst_",
@@ -7829,6 +9272,11 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2",
+        "V1.8",
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/xbst_/DuetZero",
       "authorSlug": "xbst_",
@@ -7849,6 +9297,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/xbst_/Easy_Access_Rear_Panels_v0",
       "authorSlug": "xbst_",
@@ -7868,6 +9319,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/xbst_/Flat_Skirts",
       "authorSlug": "xbst_",
@@ -7887,6 +9341,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/xbst_/Hat_LED_Mount",
       "authorSlug": "xbst_",
@@ -7907,6 +9364,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/xbst_/HOYMK_SSR_Mount",
       "authorSlug": "xbst_",
@@ -7925,6 +9385,10 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/xbst_/LED_Holder",
       "authorSlug": "xbst_",
@@ -7944,6 +9408,10 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/xbst_/Max31865_DIN_Mount",
       "authorSlug": "xbst_",
@@ -7962,6 +9430,10 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/xbst_/Omron_DIN_Mount",
       "authorSlug": "xbst_",
@@ -7980,6 +9452,10 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/xbst_/Relay_DIN_Mount",
       "authorSlug": "xbst_",
@@ -7999,6 +9475,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/xbst_/V0_Electronic_Panel",
       "authorSlug": "xbst_",
@@ -8019,6 +9498,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/xbst_/V0_M4_Mod",
       "authorSlug": "xbst_",
@@ -8039,6 +9521,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/xbst_/V0_Picam",
       "authorSlug": "xbst_",
@@ -8059,6 +9544,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/xbst_/V0_Screw_Front_Hinge_Mod",
       "authorSlug": "xbst_",
@@ -8078,6 +9566,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/xbst_/V0_Skirt_Buttons",
       "authorSlug": "xbst_",
@@ -8097,6 +9588,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/xbst_/V2.4_Fanless_Middle_Skirt",
       "authorSlug": "xbst_",
@@ -8115,6 +9609,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/xbst_/V2.4_Skirt_Buttons",
       "authorSlug": "xbst_",
@@ -8135,6 +9632,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/xbst_/ZipClip_v0",
       "authorSlug": "xbst_",
@@ -8153,6 +9653,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/xceled/Single_Panel_Magnet_Mount",
       "authorSlug": "xceled",
@@ -8173,6 +9676,9 @@
         "trident": "?",
         "switchwire": "✓"
       },
+      "printerLabels": [
+        "VSW"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/yenda/vsw_more_robust_belt_paths",
       "authorSlug": "yenda",
@@ -8192,6 +9698,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/yeri/V0_Magnetic_Panels",
       "authorSlug": "yeri",
@@ -8210,6 +9719,9 @@
         "v2_4": "?",
         "trident": "?"
       },
+      "printerLabels": [
+        "V1.8"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/yeri/V1_3Z",
       "authorSlug": "yeri",
@@ -8230,6 +9742,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Zen3D/V0_1515_T-nut",
       "authorSlug": "Zen3D",
@@ -8250,6 +9765,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Zen3D/V0_Handle",
       "authorSlug": "Zen3D",
@@ -8270,6 +9788,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Zen3D/V0_MidPanel_HexPattern",
       "authorSlug": "Zen3D",
@@ -8290,6 +9811,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/Zen3D/V0_Skirt",
       "authorSlug": "Zen3D",
@@ -8310,6 +9834,9 @@
         "trident": "?",
         "v0_2": "✓"
       },
+      "printerLabels": [
+        "V0.2"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/zruncho/V0_No_Drop_Nuts",
       "authorSlug": "zruncho",
@@ -8329,6 +9856,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/ZZP8202/Double_GEAR_ratio_Z",
       "authorSlug": "ZZP8202",
@@ -8348,6 +9878,9 @@
         "v2_4": "✓",
         "trident": "?"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "current",
       "repoPath": "printer_mods/ZZP8202/Pull-out_electrical_store",
       "authorSlug": "ZZP8202",
@@ -8370,6 +9903,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/3D_Black/Fan_Covers",
       "authorSlug": "3D_Black",
@@ -8390,6 +9928,9 @@
         "v2_1": "?",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/agsolino/RunOutFilamentHolder",
       "authorSlug": "agsolino",
@@ -8410,6 +9951,9 @@
         "v2_1": "?",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/agsolino/RS25-5-Rotated",
       "authorSlug": "agsolino",
@@ -8430,6 +9974,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/andreq/Mobius_Shaft_Jig",
       "authorSlug": "andreq",
@@ -8450,6 +9999,10 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Armstr0ng/Led_extrusions_mount",
       "authorSlug": "Armstr0ng",
@@ -8470,6 +10023,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/ArmyAg08/Logitech_C270_Mounts",
       "authorSlug": "ArmyAg08",
@@ -8490,6 +10048,10 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/ArmyAg08/Panels",
       "authorSlug": "ArmyAg08",
@@ -8510,6 +10072,9 @@
         "v2_1": "✗",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Badnoob/Serial_Plate",
       "authorSlug": "Badnoob",
@@ -8530,6 +10095,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/bryansj/RPi_Frame_with_Heatsink_90deg",
       "authorSlug": "bryansj",
@@ -8550,6 +10120,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/bryansj/Keystone_Jack_Universal_Skirt_Insert",
       "authorSlug": "bryansj",
@@ -8570,6 +10145,10 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/bryansj/Befenybay_Chain_Anchors",
       "authorSlug": "bryansj",
@@ -8590,6 +10169,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/blamm/jigs",
       "authorSlug": "blamm",
@@ -8610,6 +10194,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/blamm/hepa_filter",
       "authorSlug": "blamm",
@@ -8630,6 +10219,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/blamm/relay_bracket",
       "authorSlug": "blamm",
@@ -8650,6 +10244,9 @@
         "v2_1": "?",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/cadriel/triangle_lab_filament_sensor_mount",
       "authorSlug": "cadriel",
@@ -8670,6 +10267,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Cerulean/Respooler",
       "authorSlug": "Cerulean",
@@ -8690,6 +10292,10 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/chilicoke/Low_profile_exhaust_duct_adapter",
       "authorSlug": "chilicoke",
@@ -8710,6 +10316,9 @@
         "v2_1": "?",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/christophmuellerorg/duet_maestro_frame_mount_skirt",
       "authorSlug": "christophmuellerorg",
@@ -8730,6 +10339,9 @@
         "v2_1": "?",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/christophmuellerorg/fysetc_panel_due_5_integrated_voron2.2_display_holder",
       "authorSlug": "christophmuellerorg",
@@ -8750,6 +10362,9 @@
         "v2_1": "?",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/christophmuellerorg/mains_plug_panel_for_RND_165-00057",
       "authorSlug": "christophmuellerorg",
@@ -8770,6 +10385,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Danowar/Dual_Mobuis_Mount",
       "authorSlug": "Danowar",
@@ -8790,6 +10410,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Danowar/F6_Board_Mount",
       "authorSlug": "Danowar",
@@ -8810,6 +10435,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Danowar/Humidity_Sensor_Bracket",
       "authorSlug": "Danowar",
@@ -8830,6 +10460,10 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Danowar/Load_Cell_Spool_Holder",
       "authorSlug": "Danowar",
@@ -8850,6 +10484,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Danowar/TL_2-to-1_Mosquito_Toolhead_Adapter",
       "authorSlug": "Danowar",
@@ -8870,6 +10509,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Danowar/Tablet_Mount",
       "authorSlug": "Danowar",
@@ -8890,6 +10534,9 @@
         "v2_1": "✗",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Danowar/V2.2_Wrench",
       "authorSlug": "Danowar",
@@ -8910,6 +10557,10 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Danowar/AltZChain",
       "authorSlug": "Danowar",
@@ -8930,6 +10581,7 @@
         "v2_1": "?",
         "v2_2": "?"
       },
+      "printerLabels": [],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/daveidmx/30mm_Fan_Adapter",
       "authorSlug": "daveidmx",
@@ -8950,6 +10602,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Dunar/Panel_Rest",
       "authorSlug": "Dunar",
@@ -8970,6 +10627,7 @@
         "v2_1": "?",
         "v2_2": "?"
       },
+      "printerLabels": [],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/etherwalker/Pi_Zero_Camera_Mount",
       "authorSlug": "etherwalker",
@@ -8990,6 +10648,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/exquyre/Anet_12864_display",
       "authorSlug": "exquyre",
@@ -9010,6 +10673,10 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/exquyre/LED_bar_mount",
       "authorSlug": "exquyre",
@@ -9030,6 +10697,7 @@
         "v2_1": "?",
         "v2_2": "?"
       },
+      "printerLabels": [],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/exquyre/cable_cover",
       "authorSlug": "exquyre",
@@ -9050,6 +10718,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/exquyre/einsy+ramps",
       "authorSlug": "exquyre",
@@ -9070,6 +10743,9 @@
         "v2_1": "✓",
         "v2_2": "✗"
       },
+      "printerLabels": [
+        "V2.1"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/FHeilmann/VORON2.1_5mm_parts",
       "authorSlug": "FHeilmann",
@@ -9090,6 +10766,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Fulg/PanelDue5",
       "authorSlug": "Fulg",
@@ -9110,6 +10791,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/GSL12/wago_221_mount",
       "authorSlug": "GSL12",
@@ -9130,6 +10816,9 @@
         "v2_1": "?",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Gamsche/skirt_keystone",
       "authorSlug": "Gamsche",
@@ -9150,6 +10839,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Glowtape/MKS_GenL_1.0_Mounting_Bracket",
       "authorSlug": "Glowtape",
@@ -9170,6 +10864,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/GustavtheMighty/4.3-Paneldue_Case",
       "authorSlug": "GustavtheMighty",
@@ -9190,6 +10889,10 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Iakabos/Mini12864_display_mount",
       "authorSlug": "Iakabos",
@@ -9210,6 +10913,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/hackdoggo/BMGobius",
       "authorSlug": "hackdoggo",
@@ -9230,6 +10938,7 @@
         "v2_1": "?",
         "v2_2": "?"
       },
+      "printerLabels": [],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/hiemmer/Tool_Holders",
       "authorSlug": "hiemmer",
@@ -9250,6 +10959,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/JaredC01/Mini_12864_Voron_Knob",
       "authorSlug": "JaredC01",
@@ -9270,6 +10984,10 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/JaredC01/Keystone_Power_Panel",
       "authorSlug": "JaredC01",
@@ -9290,6 +11008,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/JaredC01/Mosfet_Mounts",
       "authorSlug": "JaredC01",
@@ -9310,6 +11033,10 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Jasperkm/5mm_panel_mounting",
       "authorSlug": "Jasperkm",
@@ -9330,6 +11057,10 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Jasperkm/Brush_holder",
       "authorSlug": "Jasperkm",
@@ -9350,6 +11081,10 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Jasperkm/Cable_management",
       "authorSlug": "Jasperkm",
@@ -9370,6 +11105,10 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Jasperkm/Exhaust_fan_guard",
       "authorSlug": "Jasperkm",
@@ -9390,6 +11129,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Jasperkm/Fire_alarm_mount",
       "authorSlug": "Jasperkm",
@@ -9410,6 +11154,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Jasperkm/LED_strip_holder",
       "authorSlug": "Jasperkm",
@@ -9430,6 +11179,10 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Jasperkm/Panel_key_wrench",
       "authorSlug": "Jasperkm",
@@ -9450,6 +11203,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Jasperkm/Simple_tool_holder",
       "authorSlug": "Jasperkm",
@@ -9470,6 +11228,10 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Jasperkm/Skirt_mods",
       "authorSlug": "Jasperkm",
@@ -9490,6 +11252,9 @@
         "v2_1": "✓",
         "v2_2": "?"
       },
+      "printerLabels": [
+        "V2.1"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Jass_on/Voron_2.1.1_Tempered_Glass",
       "authorSlug": "Jass_on",
@@ -9510,6 +11275,9 @@
         "v2_1": "✓",
         "v2_2": "?"
       },
+      "printerLabels": [
+        "V2.1"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Jass_on/Rear_panel_clips",
       "authorSlug": "Jass_on",
@@ -9530,6 +11298,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Jass_on/SKR_1.3_Cooling_Bracket_v2",
       "authorSlug": "Jass_on",
@@ -9550,6 +11323,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/JeJeff/VORON2.1/2020_5mm_Slot_Cover",
       "authorSlug": "JeJeff",
@@ -9570,6 +11348,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/JeJeff/VORON2.1/Cable_Tie_Mount",
       "authorSlug": "JeJeff",
@@ -9590,6 +11373,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/JeJeff/VORON2.1/Mains_Plug_Panel_with_RJ45_Panel_Mount",
       "authorSlug": "JeJeff",
@@ -9610,6 +11398,9 @@
         "v2_1": "✓",
         "v2_2": "?"
       },
+      "printerLabels": [
+        "V2.1"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Jink/VORON_2.1/Coroplast_Mount",
       "authorSlug": "Jink",
@@ -9630,6 +11421,9 @@
         "v2_1": "✓",
         "v2_2": "?"
       },
+      "printerLabels": [
+        "V2.1"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Jink/VORON_2.1/Filament_Runout_Sensor_Mount",
       "authorSlug": "Jink",
@@ -9650,6 +11444,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Jink/VORON_2.1/Left_Handed_Ramps_Mount",
       "authorSlug": "Jink",
@@ -9670,6 +11469,9 @@
         "v2_1": "✓",
         "v2_2": "?"
       },
+      "printerLabels": [
+        "V2.1"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Jink/VORON_2.1/Spool_Holder_With_Scale",
       "authorSlug": "Jink",
@@ -9690,6 +11492,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Jink/VORON_2.1/WAGO_Mount",
       "authorSlug": "Jink",
@@ -9710,6 +11517,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/JustinVoelker/Mains_Plug_Panel_with_RJ45",
       "authorSlug": "JustinVoelker",
@@ -9730,6 +11542,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/K1JWG/PanelDue7iLogo",
       "authorSlug": "K1JWG",
@@ -9750,6 +11567,10 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/manfre/cable_chains",
       "authorSlug": "manfre",
@@ -9770,6 +11591,9 @@
         "v2_1": "✗",
         "v2_2": "✗"
       },
+      "printerLabels": [
+        "V1.6"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/masgar/VoltAmpMeter_Panel_Insert",
       "authorSlug": "masgar",
@@ -9790,6 +11614,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/masgar/BTT_SKR_Mini_v1.1_mounting_frame",
       "authorSlug": "masgar",
@@ -9810,6 +11639,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/masgar/2-in-1_hotend_housing",
       "authorSlug": "masgar",
@@ -9830,6 +11664,10 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/meteyou/gcode_buttons",
       "authorSlug": "meteyou",
@@ -9850,6 +11688,9 @@
         "v2_1": "✗",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/mildw4ve/Beltchain_Remake",
       "authorSlug": "mildw4ve",
@@ -9870,6 +11711,9 @@
         "v2_1": "✗",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/mildw4ve/IR_Probe_Mount_V2.2",
       "authorSlug": "mildw4ve",
@@ -9890,6 +11734,10 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Nashuar/LEDBERG_LED_Mount",
       "authorSlug": "Nashuar",
@@ -9910,6 +11758,9 @@
         "v2_1": "?",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Nashuar/7.0-WaveShare_Screen",
       "authorSlug": "Nashuar",
@@ -9930,6 +11781,9 @@
         "v2_1": "✓",
         "v2_2": "?"
       },
+      "printerLabels": [
+        "V2.1"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/nemgrea/magnetic_split_front_door",
       "authorSlug": "nemgrea",
@@ -9950,6 +11804,7 @@
         "v2_1": "?",
         "v2_2": "?"
       },
+      "printerLabels": [],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/nemgrea/5mm_coroplast_hardware",
       "authorSlug": "nemgrea",
@@ -9970,6 +11825,7 @@
         "v2_1": "?",
         "v2_2": "?"
       },
+      "printerLabels": [],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/nemgrea/toolhead_indicator_mounts",
       "authorSlug": "nemgrea",
@@ -9990,6 +11846,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/OrkusMG/Waveshare5inchHDMILCDscreenCover",
       "authorSlug": "OrkusMG",
@@ -10010,6 +11871,7 @@
         "v2_1": "?",
         "v2_2": "?"
       },
+      "printerLabels": [],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/OrkusMG/DragonToolhead",
       "authorSlug": "OrkusMG",
@@ -10030,6 +11892,7 @@
         "v2_1": "?",
         "v2_2": "?"
       },
+      "printerLabels": [],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/OrkusMG/VoronFrontSwivelLED",
       "authorSlug": "OrkusMG",
@@ -10050,6 +11913,10 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/PhilLeMint/c920_Mount",
       "authorSlug": "PhilLeMint",
@@ -10070,6 +11937,10 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/PhilLeMint/Panel_Mounting",
       "authorSlug": "PhilLeMint",
@@ -10090,6 +11961,10 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/PhilLeMint/Dual_LED_Light_Mount",
       "authorSlug": "PhilLeMint",
@@ -10110,6 +11985,10 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/PhilLeMint/Velocity_Stack",
       "authorSlug": "PhilLeMint",
@@ -10130,6 +12009,10 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/PhilLeMint/Indicator_Mount",
       "authorSlug": "PhilLeMint",
@@ -10150,6 +12033,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/pnokel/Cable_Zipper",
       "authorSlug": "pnokel",
@@ -10170,6 +12058,9 @@
         "v2_1": "✓",
         "v2_2": "?"
       },
+      "printerLabels": [
+        "V2.1"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/pnokel/Coroplast_holders",
       "authorSlug": "pnokel",
@@ -10190,6 +12081,7 @@
         "v2_1": "✗",
         "v2_2": "✗"
       },
+      "printerLabels": [],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/pnokel/Toothed_Idler",
       "authorSlug": "pnokel",
@@ -10210,6 +12102,9 @@
         "v2_1": "✓",
         "v2_2": "✗"
       },
+      "printerLabels": [
+        "V2.1"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/przybybr/V2_1OmronMount",
       "authorSlug": "przybybr",
@@ -10230,6 +12125,7 @@
         "v2_1": "?",
         "v2_2": "?"
       },
+      "printerLabels": [],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Railgunner/10mmBMGx2",
       "authorSlug": "Railgunner",
@@ -10250,6 +12146,9 @@
         "v2_1": "?",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/randommen96/LCD_bracket_extended",
       "authorSlug": "randommen96",
@@ -10270,6 +12169,9 @@
         "v2_1": "?",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/randommen96/Led_strip_mount_DIODER",
       "authorSlug": "randommen96",
@@ -10290,6 +12192,9 @@
         "v2_1": "?",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/randommen96/PSU_bracket",
       "authorSlug": "randommen96",
@@ -10310,6 +12215,9 @@
         "v2_1": "?",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/randommen96/Raspi_cam_mount",
       "authorSlug": "randommen96",
@@ -10330,6 +12238,10 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/schlank/turbocharger",
       "authorSlug": "schlank",
@@ -10350,6 +12262,9 @@
         "v2_1": "?",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/schlank/minima",
       "authorSlug": "schlank",
@@ -10370,6 +12285,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Seamen/RAMPS-Extender_holder",
       "authorSlug": "Seamen",
@@ -10390,6 +12310,9 @@
         "v2_1": "?",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Slidr/PanzerChain",
       "authorSlug": "Slidr",
@@ -10410,6 +12333,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Sparreau/5v_psupply_mount",
       "authorSlug": "Sparreau",
@@ -10430,6 +12358,9 @@
         "v2_1": "✓",
         "v2_2": "✗"
       },
+      "printerLabels": [
+        "V2.1"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Sparreau/FSR_circuit_mount",
       "authorSlug": "Sparreau",
@@ -10450,6 +12381,10 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Sparreau/z_rail_stop",
       "authorSlug": "Sparreau",
@@ -10470,6 +12405,10 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Sparreau/bed_extrusion_spacer",
       "authorSlug": "Sparreau",
@@ -10490,6 +12429,7 @@
         "v2_1": "?",
         "v2_2": "?"
       },
+      "printerLabels": [],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Sparreau/dial_indicator_fan_mount",
       "authorSlug": "Sparreau",
@@ -10510,6 +12450,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Sparreau/mains_plug_panel",
       "authorSlug": "Sparreau",
@@ -10530,6 +12475,9 @@
         "v2_1": "✓",
         "v2_2": "✗"
       },
+      "printerLabels": [
+        "V2.1"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Sparreau/z_idler_frame_extra_tab",
       "authorSlug": "Sparreau",
@@ -10550,6 +12498,9 @@
         "v2_1": "✓",
         "v2_2": "?"
       },
+      "printerLabels": [
+        "V2.1"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/sporadic/10x15_Chain_Z_Mounts",
       "authorSlug": "sporadic",
@@ -10570,6 +12521,10 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/sporadic/30A_Relay_Mount",
       "authorSlug": "sporadic",
@@ -10590,6 +12545,10 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/sporadic/Dual_RS-25_Mount",
       "authorSlug": "sporadic",
@@ -10610,6 +12569,10 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/sporadic/Dual_SKR_1.3_Mount",
       "authorSlug": "sporadic",
@@ -10630,6 +12593,10 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/sporadic/Wago_221_Mounts",
       "authorSlug": "sporadic",
@@ -10650,6 +12617,9 @@
         "v2_1": "✓",
         "v2_2": "?"
       },
+      "printerLabels": [
+        "V2.1"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Stephan/M12_probeholder",
       "authorSlug": "Stephan",
@@ -10670,6 +12640,9 @@
         "v2_1": "✓",
         "v2_2": "?"
       },
+      "printerLabels": [
+        "V2.1"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Stephan/bltouch_mount",
       "authorSlug": "Stephan",
@@ -10690,6 +12663,9 @@
         "v2_1": "✓",
         "v2_2": "?"
       },
+      "printerLabels": [
+        "V2.1"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/steve450/Corner_Brackets",
       "authorSlug": "steve450",
@@ -10710,6 +12686,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/synfinatic/Duet-Fan-Mount",
       "authorSlug": "synfinatic",
@@ -10730,6 +12711,9 @@
         "v2_1": "✓",
         "v2_2": "?"
       },
+      "printerLabels": [
+        "V2.1"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/synfinatic/E-Stop-Switch",
       "authorSlug": "synfinatic",
@@ -10750,6 +12734,9 @@
         "v2_1": "✓",
         "v2_2": "?"
       },
+      "printerLabels": [
+        "V2.1"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/synfinatic/Filament-DryBox",
       "authorSlug": "synfinatic",
@@ -10770,6 +12757,10 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/synfinatic/LED-Mount",
       "authorSlug": "synfinatic",
@@ -10790,6 +12781,7 @@
         "v2_1": "?",
         "v2_2": "?"
       },
+      "printerLabels": [],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/synfinatic/PS-Extra-Bracket",
       "authorSlug": "synfinatic",
@@ -10810,6 +12802,7 @@
         "v2_1": "?",
         "v2_2": "?"
       },
+      "printerLabels": [],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/synfinatic/RJ45-Mount",
       "authorSlug": "synfinatic",
@@ -10830,6 +12823,10 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Trippinonaduck/SwitchHolder",
       "authorSlug": "Trippinonaduck",
@@ -10850,6 +12847,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/Trippinonaduck/LRS_75_5",
       "authorSlug": "Trippinonaduck",
@@ -10870,6 +12872,9 @@
         "v2_1": "✓",
         "v2_2": "✗"
       },
+      "printerLabels": [
+        "V2.1"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/warriorofwire/openbuilds_drag_chain_2.1",
       "authorSlug": "warriorofwire",
@@ -10890,6 +12895,9 @@
         "v2_1": "✗",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/warriorofwire/openbuilds_drag_chain_2.2",
       "authorSlug": "warriorofwire",
@@ -10910,6 +12918,10 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/warriorofwire/bmg_direct_drive",
       "authorSlug": "warriorofwire",
@@ -10930,6 +12942,9 @@
         "v2_1": "✓",
         "v2_2": "?"
       },
+      "printerLabels": [
+        "V2.1"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/wile.e.coyote/coroplast_support",
       "authorSlug": "wile.e.coyote",
@@ -10950,6 +12965,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/wile.e.coyote/dual_buck_bracket",
       "authorSlug": "wile.e.coyote",
@@ -10970,6 +12990,10 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/wile.e.coyote/nozzle_scrubber_mount",
       "authorSlug": "wile.e.coyote",
@@ -10990,6 +13014,11 @@
         "v2_1": "✓",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V1.6",
+        "V2.1",
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/wile.e.coyote/wago_mounts",
       "authorSlug": "wile.e.coyote",
@@ -11010,6 +13039,9 @@
         "v2_1": "?",
         "v2_2": "✓"
       },
+      "printerLabels": [
+        "V2.2"
+      ],
       "catalogSection": "legacy",
       "repoPath": "legacy_printers/printer_mods/XIle/Afterburner_Umbilical",
       "authorSlug": "XIle",
@@ -11028,6 +13060,9 @@
         "trident": "?",
         "switchwire": "✗"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "orphaned",
       "repoPath": "orphaned_mods/LED_mount",
       "authorSlug": "42bios",
@@ -11046,6 +13081,9 @@
         "trident": "?",
         "switchwire": "✗"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "orphaned",
       "repoPath": "orphaned_mods/Badnoob/Rail_Alignment",
       "authorSlug": "Badnoob",
@@ -11064,6 +13102,9 @@
         "trident": "?",
         "switchwire": "✗"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "orphaned",
       "repoPath": "orphaned_mods/Chaoticlab/Tool_free_tensioner",
       "authorSlug": "Chaoticlab",
@@ -11082,6 +13123,10 @@
         "trident": "?",
         "switchwire": "✗"
       },
+      "printerLabels": [
+        "V1.8",
+        "V2.4"
+      ],
       "catalogSection": "orphaned",
       "repoPath": "orphaned_mods/edwardyeeks/Decontaminator_Purge_Bucket_&_Nozzle_Scrubber",
       "authorSlug": "edwardyeeks",
@@ -11100,6 +13145,9 @@
         "trident": "?",
         "switchwire": "✗"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "orphaned",
       "repoPath": "orphaned_mods/edwardyeeks/V2.4_z_drive_motor_tensioner_mod",
       "authorSlug": "edwardyeeks",
@@ -11118,6 +13166,9 @@
         "trident": "?",
         "switchwire": "✗"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "orphaned",
       "repoPath": "orphaned_mods/MarcPot/UHP_PSU_Bracket_Clip",
       "authorSlug": "MarcPot",
@@ -11136,6 +13187,9 @@
         "trident": "?",
         "switchwire": "✗"
       },
+      "printerLabels": [
+        "V2.4"
+      ],
       "catalogSection": "orphaned",
       "repoPath": "orphaned_mods/MarcPot/Skirt_Mods",
       "authorSlug": "MarcPot",
@@ -11154,6 +13208,9 @@
         "trident": "✗",
         "switchwire": "✗"
       },
+      "printerLabels": [
+        "V0"
+      ],
       "catalogSection": "orphaned",
       "repoPath": "orphaned_mods/Maverick/V0.2_Handles",
       "authorSlug": "Maverick",

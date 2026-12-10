@@ -7,8 +7,9 @@ import { useMemo, useState, useEffect, useRef, useCallback } from "react";
 import { useRouter } from "next/router";
 
 import type { Mod, ModsData } from "@/lib/types";
-import { buildModSearchIndex, searchMods } from "@/lib/modSearch";
-import { FilterPanel, type PrinterKey, type SortOption } from "@/components/FilterPanel";
+import { buildModSearchIndex, searchModGroups } from "@/lib/modSearch";
+import { printerKeys, type PrinterKey } from "@/lib/printers";
+import { FilterPanel, type SortOption } from "@/components/FilterPanel";
 import { ModGrid } from "@/components/ModGrid";
 
 interface HomeProps {
@@ -17,7 +18,6 @@ interface HomeProps {
 }
 
 const PAGE_SIZE = 24;
-const PRINTER_KEYS: PrinterKey[] = ["v0", "v0_1", "v1_8", "v2_4", "trident", "v0_2", "switchwire", "v1_6", "v2_1", "v2_2"];
 
 export default function Home({ mods, lastUpdated }: HomeProps) {
   const router = useRouter();
@@ -36,7 +36,7 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
     setSearch(params.get("q") ?? "");
     setSortBy(sort === "title" || sort === "creator" || sort === "recent" ? sort : "relevance");
     setSelectedPrinters((params.get("printers") ?? "").split(",")
-      .filter((value): value is PrinterKey => PRINTER_KEYS.includes(value as PrinterKey)));
+      .filter((value): value is PrinterKey => printerKeys.includes(value as PrinterKey)));
     setQueryLoaded(true);
   }, [isReady]);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
@@ -46,21 +46,22 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
   const searchIndex = useMemo(() => buildModSearchIndex(mods), [mods]);
   const searchResult = useMemo(
     () => {
-      const strict = searchMods(searchIndex, search, sortBy, selectedPrinters, false);
-      const mods = strict.length ? strict : searchMods(searchIndex, search, sortBy, selectedPrinters);
-      return { mods, approximate: !strict.length && mods.length > 0 };
+      const count = (groups: ReturnType<typeof searchModGroups>) => groups.listed.length + groups.revisionUnspecified.length;
+      const strict = searchModGroups(searchIndex, search, sortBy, selectedPrinters, false);
+      const groups = count(strict) ? strict : searchModGroups(searchIndex, search, sortBy, selectedPrinters);
+      return { ...groups, total: count(groups), approximate: !count(strict) && count(groups) > 0 };
     },
     [searchIndex, search, sortBy, selectedPrinters],
   );
-  const filteredMods = searchResult.mods;
-  const visibleMods = useMemo(
-    () => filteredMods.slice(0, visibleCount),
-    [filteredMods, visibleCount],
-  );
-  const hasMore = visibleCount < filteredMods.length;
+  const { listed, revisionUnspecified, total } = searchResult;
+  // Paging fills the listed group first, then the unspecified group.
+  const visibleListed = listed.slice(0, visibleCount);
+  const visibleUnspecified = revisionUnspecified.slice(0, Math.max(0, visibleCount - listed.length));
+  const shownCount = visibleListed.length + visibleUnspecified.length;
+  const hasMore = visibleCount < total;
   const loadMore = useCallback(() => {
-    setVisibleCount((count) => Math.min(count + PAGE_SIZE, filteredMods.length));
-  }, [filteredMods.length]);
+    setVisibleCount((count) => Math.min(count + PAGE_SIZE, total));
+  }, [total]);
 
   const handleSearchChange = (value: string) => {
     setSearch(value);
@@ -112,7 +113,7 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
 
     observer.observe(sentinel);
     return () => observer.disconnect();
-  }, [hasMore, loadMore, visibleMods.length]);
+  }, [hasMore, loadMore, shownCount]);
 
   const handleTogglePrinter = (printer: PrinterKey) => {
     setSelectedPrinters((prev) =>
@@ -206,18 +207,18 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
             sortBy={sortBy}
             onSortChange={handleSortChange}
             totalMods={mods.length}
-            filteredMods={filteredMods.length}
+            filteredMods={total}
             lastUpdated={lastUpdated}
           />
 
           {searchResult.approximate ? (
             <p role="status" className="text-sm text-amber-300">Showing close spelling matches for ?{search}?.</p>
           ) : null}
-          <ModGrid mods={visibleMods} onClearFilters={clearFilters} />
+          <ModGrid mods={visibleListed} revisionUnspecified={visibleUnspecified} onClearFilters={clearFilters} />
 
           <div className="flex flex-col items-center gap-4">
             <p className="text-sm text-zinc-400">
-              Showing {visibleMods.length} of {filteredMods.length} matching mods
+              Showing {shownCount} of {total} matching mods
             </p>
             {hasMore ? (
               <>
@@ -250,7 +251,7 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
               installation notes.
             </p>
             <p className="mt-3">
-              Compatibility labels are a browsing aid, not a fit guarantee for your exact printer build. Check the creator’s
+              “Listed for” repeats the printer names in the source catalog. It is a browsing aid, not a fit guarantee for your exact printer build. Check the creator’s
               notes and current source listing before printing or installing a mod. Voron Mod Hub is an independent project,
               not an official Voron Design product.
             </p>
