@@ -7,10 +7,13 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:search": "node --import tsx --test scripts/mod-search.test.ts",
+    "test:search": "node --import tsx --test scripts/mod-search.test.ts scripts/catalog.test.ts",
+    "test:ui": "node --test scripts/search-ui.test.mjs",
+    "test:accuracy": "node --import tsx scripts/search-accuracy.ts && node --import tsx scripts/search-benchmark.ts",
+    "refresh:catalog": "tsx scripts/refresh-catalog.ts",
     "parse": "tsx scripts/parseReadme.ts",
     "build:static": "next build",
-    "smoke": "npm run test:search && npm run lint && npm run build:static"
+    "smoke": "npm run test:search && npm run test:accuracy && npm run lint && npm run build:static"
   },
   "dependencies": {
     "next": "16.0.1",
@@ -26,6 +29,7 @@
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^9",
     "eslint-config-next": "16.0.1",
+    "playwright": "^1.65.2",
     "tailwindcss": "^4",
     "tsx": "^4.20.6",
     "typescript": "^5"

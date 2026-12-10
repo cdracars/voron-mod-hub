@@ -8,6 +8,11 @@ import type { PrinterKey } from "./FilterPanel";
 const COMPATIBILITY_ORDER: { key: PrinterKey; label: string }[] = [
   { key: "v0", label: "V0" },
   { key: "v0_1", label: "V0.1" },
+  { key: "v0_2", label: "V0.2" },
+  { key: "switchwire", label: "Switchwire" },
+  { key: "v1_6", label: "V1.6" },
+  { key: "v2_1", label: "V2.1" },
+  { key: "v2_2", label: "V2.2" },
   { key: "v1_8", label: "V1.8" },
   { key: "v2_4", label: "V2.4" },
   { key: "trident", label: "Trident" },
@@ -71,6 +76,9 @@ export function ModCard({ mod }: ModCardProps) {
             )}
           </Link>
           <div>
+            {mod.catalogSection && mod.catalogSection !== "current" ? (
+              <p className="mb-2 text-xs text-amber-300">{mod.catalogSection === "legacy" ? "Legacy printer mod" : "Orphaned mod"}</p>
+            ) : null}
             {mod.authorSlug ? (
               <a
                 href={`https://github.com/${mod.authorSlug}`}
@@ -120,7 +128,7 @@ export function ModCard({ mod }: ModCardProps) {
         <div className="mt-2 flex flex-col gap-4 border-t border-zinc-800 p-5 pt-4">
           <div className="flex flex-wrap gap-2">
             {COMPATIBILITY_ORDER.map(({ key, label }) => {
-              const status = mod.compatibility[key];
+              const status = mod.compatibility[key] ?? "?";
               const badgeStyle = STATUS_STYLES[status] ?? STATUS_STYLES["?"];
               return (
                 <span

@@ -2,6 +2,11 @@ export type CompatibilityFlag = "✓" | "✗" | "?";
 
 export interface Compatibility {
   v0: CompatibilityFlag;
+  v0_2?: CompatibilityFlag;
+  switchwire?: CompatibilityFlag;
+  v1_6?: CompatibilityFlag;
+  v2_1?: CompatibilityFlag;
+  v2_2?: CompatibilityFlag;
   v1_8: CompatibilityFlag;
   v2_4: CompatibilityFlag;
   trident: CompatibilityFlag;
@@ -9,6 +14,7 @@ export interface Compatibility {
 }
 
 export interface Mod {
+  catalogSection?: "current" | "legacy" | "orphaned";
   creator: string;
   title: string;
   description: string;

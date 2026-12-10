@@ -72,7 +72,7 @@ test("recovers verified Stealthburner and toolhead mods from the checked-in cata
 
 test("matches printer aliases and plurals across catalog fields", () => {
   const index = buildModSearchIndex([mod("Fan Mount")]);
-  for (const query of ["v2.4 fan", "Voron 2.4 fans", "v2_4 mount", "v24 fan"]) {
+  for (const query of ["v2.4 fan", "Voron 2.4 fans", "v2_4 mount", "v24 fan", "2.4 fan"]) {
     assert.equal(searchMods(index, query).length, 1, query);
   }
   assert.equal(searchMods(index, "v0.1 fan").length, 0);
@@ -83,4 +83,31 @@ test("recovers a single typo only when strict matching has no results", () => {
   assert.deepEqual(titles(searchMods(index, "spool hodler")), ["Spool Holder"]);
   assert.deepEqual(titles(searchMods(index, "spool holder")), ["Spool Holder"]);
   assert.deepEqual(searchMods(index, "spool unrelated"), []);
+});
+
+
+test("keeps literal exact names first when camel-case aliases collide", () => {
+  const index = buildModSearchIndex([mod("WagoMounts"), mod("Wago Mounts")]);
+  assert.equal(searchMods(index, "Wago Mounts")[0].title, "Wago Mounts");
+  assert.equal(searchMods(index, "WagoMounts")[0].title, "WagoMounts");
+});
+
+test("finds arbitrarily separated exact names and exposes strict typo control", () => {
+  const index = buildModSearchIndex([mod("HorseshoeSpoolHolder"), mod("Spool Holder")]);
+  assert.equal(searchMods(index, "horse shoe spool holder")[0].title, "HorseshoeSpoolHolder");
+  assert.deepEqual(searchMods(index, "spool hodler", "relevance", [], false), []);
+});
+
+
+test("keeps printer versions indivisible across title, description, and compatibility", () => {
+  const index = buildModSearchIndex([
+    mod("Fan bracket", "Casey", "V1.1 fan controller"),
+    { ...mod("Legacy fan", "Other"), compatibility: { ...compatibility, v2_4: "?", v2_1: "\u2713" as const } },
+  ]);
+  for (const query of ["v2.1 fan", "V2_1 fan", "v2-1 fan", "2.1 fan", "v21 fan"]) {
+    assert.deepEqual(titles(searchMods(index, query, "relevance", [], false)), ["Legacy fan"], query);
+  }
+  const { mods } = JSON.parse(readFileSync(new URL("../public/mods.json", import.meta.url), "utf8")) as ModsData;
+  assert.ok(!searchMods(buildModSearchIndex(mods), "v2.1 fan", "relevance", [], false)
+    .some(({ title }) => title === "C17-EXT Filter HEPA Carbon"));
 });

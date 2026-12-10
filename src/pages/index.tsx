@@ -17,7 +17,7 @@ interface HomeProps {
 }
 
 const PAGE_SIZE = 24;
-const PRINTER_KEYS: PrinterKey[] = ["v0", "v0_1", "v1_8", "v2_4", "trident"];
+const PRINTER_KEYS: PrinterKey[] = ["v0", "v0_1", "v1_8", "v2_4", "trident", "v0_2", "switchwire", "v1_6", "v2_1", "v2_2"];
 
 export default function Home({ mods, lastUpdated }: HomeProps) {
   const router = useRouter();
@@ -44,10 +44,15 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
   const sentinelRef = useRef<HTMLDivElement | null>(null);
   const lastQueryStringRef = useRef("");
   const searchIndex = useMemo(() => buildModSearchIndex(mods), [mods]);
-  const filteredMods = useMemo(
-    () => searchMods(searchIndex, search, sortBy, selectedPrinters),
+  const searchResult = useMemo(
+    () => {
+      const strict = searchMods(searchIndex, search, sortBy, selectedPrinters, false);
+      const mods = strict.length ? strict : searchMods(searchIndex, search, sortBy, selectedPrinters);
+      return { mods, approximate: !strict.length && mods.length > 0 };
+    },
     [searchIndex, search, sortBy, selectedPrinters],
   );
+  const filteredMods = searchResult.mods;
   const visibleMods = useMemo(
     () => filteredMods.slice(0, visibleCount),
     [filteredMods, visibleCount],
@@ -205,6 +210,9 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
             lastUpdated={lastUpdated}
           />
 
+          {searchResult.approximate ? (
+            <p role="status" className="text-sm text-amber-300">Showing close spelling matches for ?{search}?.</p>
+          ) : null}
           <ModGrid mods={visibleMods} onClearFilters={clearFilters} />
 
           <div className="flex flex-col items-center gap-4">
