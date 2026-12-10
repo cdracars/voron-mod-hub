@@ -18,7 +18,7 @@ test("exported search supports typing, filters, shared URLs, typo feedback and r
     if (!file.startsWith(root + path.sep)) { response.writeHead(403).end(); return; }
     try {
       const body = await fs.readFile(file);
-      const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json" };
+      const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml" };
       response.setHeader("Content-Type", types[path.extname(file)] ?? "application/octet-stream");
       response.end(body);
     } catch { response.writeHead(404).end(); }
@@ -33,6 +33,14 @@ test("exported search supports typing, filters, shared URLs, typo feedback and r
     page.on("pageerror", (error) => errors.push(error.message));
     const origin = `http://127.0.0.1:${server.address().port}`;
     await page.goto(`${origin}${basePath}/`);
+    const faviconPath = await page.locator('link[rel="icon"]').getAttribute("href");
+    const favicon = await page.request.get(new URL(faviconPath, page.url()).href);
+    assert.equal(favicon.status(), 200);
+    assert.match(favicon.headers()["content-type"], /image\/svg\+xml/);
+    await page.waitForFunction(() => {
+      const mark = document.querySelector("header img");
+      return mark?.complete && mark.naturalWidth > 0;
+    });
     await page.getByRole("searchbox").fill("horseshoe spool holder");
     await page.waitForFunction(() => document.querySelector("article h3")?.textContent === "HorseshoeSpoolHolder");
     await page.getByRole("searchbox").fill("spool hodler");
