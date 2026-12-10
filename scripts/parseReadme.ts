@@ -39,8 +39,8 @@ async function ensureImageDir() {
 
 async function fileExists(filePath: string) {
   try {
-    await fs.access(filePath);
-    return true;
+    const stat = await fs.stat(filePath);
+    return stat.isFile() && stat.size > 0;
   } catch {
     return false;
   }
@@ -54,9 +54,10 @@ async function downloadBuffer(url: string) {
 }
 
 type ImageCacheEntry = {
-  image: string;
-  sourceKey: string;
-  version: number;
+  image: string | null;
+  sourceKey?: string;
+  version?: number;
+  retry?: true;
 };
 
 type ImageCache = Record<string, ImageCacheEntry>;
@@ -222,6 +223,7 @@ async function addPreviewImages(
   let cacheHits = 0;
   let downloads = 0;
   let gifConversions = 0;
+  let retainedPreviews = 0;
 
   for (let i = 0; i < mods.length; i += IMAGE_FETCH_CONCURRENCY) {
     const batch = mods.slice(i, i + IMAGE_FETCH_CONCURRENCY);
@@ -232,35 +234,49 @@ async function addPreviewImages(
         if (!source) return;
         const key = sourceKey(source);
         const entry = cache[mod.sourcePath];
-        if (entry?.version === PREVIEW_CACHE_VERSION && entry.sourceKey === key && entry.image &&
-            (!isLocalImage(entry.image) || (await fileExists(getLocalImagePath(entry.image))))) {
-          mod.image = entry.image;
-          if (isLocalImage(entry.image)) usedLocalImages.add(entry.image);
+        const priorImage = entry?.image &&
+          (!isLocalImage(entry.image) || (await fileExists(getLocalImagePath(entry.image))))
+          ? entry.image : undefined;
+        function useImage(image: string) {
+          mod.image = image;
+          if (isLocalImage(image)) usedLocalImages.add(image);
+        }
+
+        if (priorImage && entry.version === PREVIEW_CACHE_VERSION && entry.sourceKey === key && !entry.retry) {
+          useImage(priorImage);
           cacheHits += 1;
           return;
         }
 
-        // Do not cache absence: the old negative cache could obscure new previews
-        // and temporary upstream failures for as long as a table date was unchanged.
-        const image = await findPreview(source);
-        if (!image) {
-          delete cache[mod.sourcePath];
+        const outcome = await findPreview(source);
+        if (outcome.retry && priorImage) {
+          // Retain the bytes and old key, so even a changed source is retried.
+          // Mark the JPEG used before the cleanup pass.
+          useImage(priorImage);
+          retainedPreviews += 1;
+          return;
+        }
+
+        if (!outcome.value) {
+          if (!outcome.retry) delete cache[mod.sourcePath];
           return;
         }
 
         downloads += 1;
-        const finalImage = await maybeMaterializeImage(image);
-        cache[mod.sourcePath] = { image: finalImage, sourceKey: key, version: PREVIEW_CACHE_VERSION };
-        mod.image = finalImage;
+        const finalImage = await maybeMaterializeImage(outcome.value);
+        cache[mod.sourcePath] = {
+          image: finalImage, sourceKey: key, version: PREVIEW_CACHE_VERSION,
+          ...(outcome.retry ? { retry: true } : {}),
+        };
+        useImage(finalImage);
         if (isLocalImage(finalImage)) {
-          usedLocalImages.add(finalImage);
           gifConversions += 1;
         }
       }),
     );
   }
 
-  return { usedLocalImages, stats: { cacheHits, downloads, gifConversions } };
+  return { usedLocalImages, stats: { cacheHits, downloads, gifConversions, retainedPreviews } };
 }
 
 async function cleanupUnusedLocalImages(usedImages: Set<string>) {
@@ -306,7 +322,7 @@ async function main() {
   await fs.writeFile(outputPath, JSON.stringify(payload, null, 2) + "\n", "utf-8");
   console.log(`Wrote ${mods.length} mods to ${outputPath}`);
   console.log(
-    `Image cache hits: ${stats.cacheHits}, fetched readmes: ${stats.downloads}, GIFs converted: ${stats.gifConversions}`,
+    `Image cache hits: ${stats.cacheHits}, fetched readmes: ${stats.downloads}, GIFs converted: ${stats.gifConversions}, retained previews: ${stats.retainedPreviews}`,
   );
   await saveImageCache(imageCache);
   await cleanupUnusedLocalImages(usedLocalImages ?? new Set());

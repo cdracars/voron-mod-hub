@@ -44,7 +44,7 @@ npm run smoke       # Lint + static build (matches CI smoke step)
 1. `scripts/parseReadme.ts` downloads `printer_mods/README.md` (override with `VORON_USERS_README_URL`).
 2. The script walks the markdown table, carries forward blank creator cells, infers compatibility flags for the five primary printer families, and stores the result in `public/mods.json` with a `lastUpdated` timestamp.
 3. The importer uses the upstream repository tree to find each mod’s README with its actual filename and case. It prefers images from `.metadata.yml`, then images in the README, then a verified image already in the mod folder. Repository assets and GitHub attachments are checked before selection; other external README image URLs are linked as-is.
-4. A versioned cache reuses successful choices when the relevant source files have not changed. Missing previews are retried on future runs. Trusted GIFs may be cached as JPGs in `public/mod-images/`.
+4. A versioned cache reuses successful choices when the relevant source files have not changed. Transient upstream failures keep the last known-good preview and its file; future runs retry the lookup. Confirmed absence does not retain a stale preview. Trusted GIFs may be cached as JPGs in `public/mod-images/`.
 5. The Next.js page reads `public/mods.json` at build time via `getStaticProps` and hydrates the client-side filters. To audit one upstream snapshot in a scratch directory, set `VORON_USERS_REVISION` to the VoronUsers Git commit SHA.
 
 ### GitHub Pages Workflow

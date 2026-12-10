@@ -81,12 +81,21 @@ function extractReadmeImages(markdown: string) {
   return [...markdown.matchAll(references)].map((match) => match[1] ?? match[2]);
 }
 
-async function readText(file: SourceFile) {
+// A failed lookup is not evidence an author removed their preview.
+type Lookup<T> = { value?: T; retry: boolean };
+
+function retryStatus(status: number) {
+  // Only an explicit missing response confirms absent content. Auth/proxy,
+  // throttling, timeouts and upstream failures should all be retried.
+  return status !== 404 && status !== 410 && (status < 200 || status >= 300);
+}
+
+async function readText(file: SourceFile): Promise<Lookup<string>> {
   try {
     const response = await fetch(rawUrl(file.path), { signal: AbortSignal.timeout(PREVIEW_TIMEOUT_MS) });
-    return response.ok ? await response.text() : "";
+    return response.ok ? { value: await response.text(), retry: false } : { retry: retryStatus(response.status) };
   } catch {
-    return "";
+    return { retry: true };
   }
 }
 
@@ -105,27 +114,36 @@ async function probe(u: string, method: "HEAD" | "GET") {
   }
 }
 
-async function selectImage(url: string) {
-  // Keep support for existing external README images without fetching arbitrary
-  // URLs from CI. Only probe repository-owned assets and GitHub attachments.
-  if (!isTrustedImageUrl(url)) return url;
-  const result = await probe(url, "HEAD");
-  if (result.image) return url;
+async function selectImage(url: string): Promise<Lookup<string>> {
+  // Keep supporting external README image links without fetching arbitrary
+  // URLs from CI. Only probe repository assets and GitHub attachments.
+  if (!isTrustedImageUrl(url)) return { value: url, retry: false };
+  let result = await probe(url, "HEAD");
+  if (result.image) return { value: url, retry: false };
   const attachment = isAttachment(new URL(url));
   if (attachment || result.status === 405 || result.status === 403 ||
       (result.status >= 200 && result.status < 300 && !result.type)) {
-    if ((await probe(url, "GET")).image) return url;
+    result = await probe(url, "GET");
+    if (result.image) return { value: url, retry: false };
   }
   if (url.startsWith(RAW) && result.status >= 200 && result.status < 300 &&
       /^(?:text\/plain|application\/octet-stream)$/i.test(result.type)) {
     const lfs = MEDIA + url.slice(RAW.length);
-    if ((await probe(lfs, "HEAD")).image) return lfs;
+    const media = await probe(lfs, "HEAD");
+    if (media.image) return { value: lfs, retry: false };
+    return { retry: retryStatus(media.status) };
   }
-  return undefined;
+  return { retry: retryStatus(result.status) };
 }
 
-export async function findPreview(source: ModSources) {
+export async function findPreview(source: ModSources): Promise<Lookup<string>> {
   const seen = new Set<string>();
+  let retry = false;
+  function observe<T>(outcome: Lookup<T>) {
+    retry ||= outcome.retry;
+    return outcome.value;
+  }
+
   async function candidates(references: string[], parent: string) {
     for (const value of references) {
       let url: string | undefined;
@@ -136,7 +154,7 @@ export async function findPreview(source: ModSources) {
       }
       if (!url || seen.has(url)) continue;
       seen.add(url);
-      const selected = await selectImage(url);
+      const selected = observe(await selectImage(url));
       if (selected) return selected;
     }
     return undefined;
@@ -144,19 +162,25 @@ export async function findPreview(source: ModSources) {
 
   if (source.metadata) {
     let images: string[] = [];
-    try {
-      const doc = load(await readText(source.metadata), { schema: JSON_SCHEMA }) as { images?: unknown } | undefined;
-      if (Array.isArray(doc?.images)) images = doc.images.filter((x): x is string => typeof x === "string");
-    } catch {
-      // Optional descriptive metadata must not prevent a README preview.
+    const text = observe(await readText(source.metadata));
+    if (text !== undefined) {
+      try {
+        const doc = load(text, { schema: JSON_SCHEMA }) as { images?: unknown } | undefined;
+        if (Array.isArray(doc?.images)) images = doc.images.filter((x): x is string => typeof x === "string");
+      } catch {
+        // Malformed upstream metadata cannot establish what its author intended.
+        // Still try other sources, and don't cache a degraded answer as final.
+        retry = true;
+      }
     }
     const selected = await candidates(images, source.metadata.path);
-    if (selected) return selected;
+    if (selected) return { value: selected, retry };
   }
 
   if (source.readme) {
-    const selected = await candidates(extractReadmeImages(await readText(source.readme)), source.readme.path);
-    if (selected) return selected;
+    const text = observe(await readText(source.readme));
+    const selected = await candidates(extractReadmeImages(text ?? ""), source.readme.path);
+    if (selected) return { value: selected, retry };
   }
 
   // Prefer images chosen by the author; as a last resort, reuse an actual
@@ -168,8 +192,8 @@ export async function findPreview(source: ModSources) {
   for (const entry of entries) {
     const url = rawUrl(entry.path);
     if (seen.has(url)) continue;
-    const selected = await selectImage(url);
-    if (selected) return selected;
+    const selected = observe(await selectImage(url));
+    if (selected) return { value: selected, retry };
   }
-  return undefined;
+  return { retry };
 }
