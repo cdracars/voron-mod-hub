@@ -1,7 +1,7 @@
 import { useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
 
 import type { ModSort } from "@/lib/modSearch";
-import { suggestPrinters, type PrinterKey } from "@/lib/printers";
+import { suggestPrinters, type PrinterKey, type PrinterMode } from "@/lib/printers";
 
 export type SortOption = ModSort;
 
@@ -37,6 +37,8 @@ interface FilterPanelProps {
   activePrinters: PrinterKey[];
   onTogglePrinter: (printer: PrinterKey) => void;
   onAcceptPrinter: (printer: PrinterKey, remainingSearch: string) => void;
+  matchMode: PrinterMode;
+  onMatchModeChange: (mode: PrinterMode) => void;
   onClearFilters: () => void;
   sortBy: SortOption;
   onSortChange: (value: SortOption) => void;
@@ -47,6 +49,11 @@ interface FilterPanelProps {
   printerChooserRef: RefObject<HTMLButtonElement | null>;
   copyLink: ReactNode;
 }
+
+const matchOptions: { value: PrinterMode; label: string; help: string }[] = [
+  { value: "all", label: "All", help: "All selected printers: each result is listed for every printer you choose." },
+  { value: "any", label: "Any", help: "Any selected printer: each result is listed for at least one printer you choose." },
+];
 
 const sortOptions: { value: SortOption; label: string }[] = [
   { value: "relevance", label: "Best Match" },
@@ -62,6 +69,8 @@ export function FilterPanel(props: FilterPanelProps) {
     activePrinters,
     onTogglePrinter,
     onAcceptPrinter,
+    matchMode,
+    onMatchModeChange,
     onClearFilters,
     sortBy,
     onSortChange,
@@ -146,6 +155,23 @@ export function FilterPanel(props: FilterPanelProps) {
               <span aria-hidden="true">×</span>
             </button>
           ))}
+          {activePrinters.length > 1 ? (
+            <div role="radiogroup" aria-label="Match selected printers" className="match-mode">
+              <span aria-hidden="true">Match</span>
+              {matchOptions.map(({ value, label }) => (
+                <label key={value}>
+                  <input
+                    type="radio"
+                    name="match"
+                    value={value}
+                    checked={matchMode === value}
+                    onChange={() => onMatchModeChange(value)}
+                  />
+                  {label}
+                </label>
+              ))}
+            </div>
+          ) : null}
           {hasActiveFilters ? (
             <button type="button" className="text-button" onClick={onClearFilters}>
               Clear filters
@@ -155,7 +181,7 @@ export function FilterPanel(props: FilterPanelProps) {
 
         <fieldset id="printer-chooser" className="printer-chooser" hidden={!chooserOpen}>
           <legend className="sr-only">Printer compatibility</legend>
-          <p>All selected printers: each result is listed for every printer you choose. A family includes its revisions.</p>
+          <p>{matchOptions.find(({ value }) => value === matchMode)?.help} A family includes its revisions.</p>
           <div className="printer-options">
             {options.map(([printerKey, label]) => (
               <label key={printerKey}>

@@ -1,3 +1,4 @@
+import type { PrinterMode } from "@/lib/printers";
 import type { Mod } from "@/lib/types";
 import { ModCard } from "./ModCard";
 
@@ -6,24 +7,26 @@ interface ModGridProps {
   revisionUnspecified: Mod[];
   search: string;
   activePrinterNames: string[];
+  matchMode: PrinterMode;
   onClearSearch: () => void;
   onRemovePrinters: () => void;
 }
 
-function formatList(items: string[]): string {
-  if (items.length <= 2) return items.join(" and ");
-  return `${items.slice(0, -1).join(", ")}, and ${items[items.length - 1]}`;
+function formatList(items: string[], mode: PrinterMode): string {
+  const joiner = mode === "any" ? "or" : "and";
+  if (items.length <= 2) return items.join(` ${joiner} `);
+  return `${items.slice(0, -1).join(", ")}, ${joiner} ${items[items.length - 1]}`;
 }
 
-function emptyStateMessage(query: string, printers: string[]): string {
+function emptyStateMessage(query: string, printers: string[], mode: PrinterMode): string {
   if (query && printers.length > 0) {
-    return `No mods match “${query}” listed for ${formatList(printers)}.`;
+    return `No mods match “${query}” listed for ${formatList(printers, mode)}.`;
   }
   if (query) {
     return `No mods match “${query}”.`;
   }
   if (printers.length > 0) {
-    return `No mods are listed for ${formatList(printers)}.`;
+    return `No mods are listed for ${formatList(printers, mode)}.`;
   }
   return "No mods match the current filters.";
 }
@@ -43,6 +46,7 @@ export function ModGrid({
   revisionUnspecified,
   search,
   activePrinterNames,
+  matchMode,
   onClearSearch,
   onRemovePrinters,
 }: ModGridProps) {
@@ -53,7 +57,7 @@ export function ModGrid({
 
     return (
       <div className="empty-state">
-        <p>{emptyStateMessage(trimmedSearch, activePrinterNames)}</p>
+        <p>{emptyStateMessage(trimmedSearch, activePrinterNames, matchMode)}</p>
         {hasSearch || hasPrinters ? (
           <div className="empty-state-actions">
             {hasSearch ? (

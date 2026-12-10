@@ -8,7 +8,7 @@ import { useRouter } from "next/router";
 
 import type { Mod, ModsData } from "@/lib/types";
 import { buildModSearchIndex, searchModGroups } from "@/lib/modSearch";
-import { printerKeys, type PrinterKey } from "@/lib/printers";
+import { printerKeys, type PrinterKey, type PrinterMode } from "@/lib/printers";
 import { FilterPanel, printerDisplayName, type SortOption } from "@/components/FilterPanel";
 import { ModGrid } from "@/components/ModGrid";
 import { CopyLink } from "@/components/CopyLink";
@@ -25,6 +25,8 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
   const { isReady, pathname, replace } = router;
   const [search, setSearch] = useState("");
   const [selectedPrinters, setSelectedPrinters] = useState<PrinterKey[]>([]);
+  // Only meaningful for two or more printers, so it returns to All whenever fewer remain.
+  const [matchMode, setMatchMode] = useState<PrinterMode>("all");
   const [sortBy, setSortBy] = useState<SortOption>("relevance");
   const [queryLoaded, setQueryLoaded] = useState(false);
   // The page takes input before the router is ready, and those edits outrank the shared URL.
@@ -58,9 +60,12 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (!edited.search) setSearch(params.get("q") ?? "");
     if (!edited.sort) setSortBy(sort === "title" || sort === "creator" || sort === "recent" ? sort : "relevance");
+    // The mode belongs to the printers: once a visitor has chosen their own, the link's mode no longer applies.
     if (!edited.printers) {
-      setSelectedPrinters((params.get("printers") ?? "").split(",")
-        .filter((value): value is PrinterKey => printerKeys.includes(value as PrinterKey)));
+      const shared = [...new Set((params.get("printers") ?? "").split(","))]
+        .filter((value): value is PrinterKey => printerKeys.includes(value as PrinterKey));
+      setSelectedPrinters(shared);
+      setMatchMode(shared.length > 1 && params.get("match") === "any" ? "any" : "all");
     }
     // Compare later changes with the real URL, so an early edit that empties it still updates it.
     lastQueryStringRef.current = params.toString();
@@ -75,11 +80,12 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
   const searchResult = useMemo(
     () => {
       const count = (groups: ReturnType<typeof searchModGroups>) => groups.listed.length + groups.revisionUnspecified.length;
-      const strict = searchModGroups(searchIndex, search, sortBy, selectedPrinters, false);
-      const groups = count(strict) ? strict : searchModGroups(searchIndex, search, sortBy, selectedPrinters);
+      const strict = searchModGroups(searchIndex, search, sortBy, selectedPrinters, false, matchMode);
+      const groups = count(strict) ? strict
+        : searchModGroups(searchIndex, search, sortBy, selectedPrinters, true, matchMode);
       return { ...groups, total: count(groups), approximate: !count(strict) && count(groups) > 0 };
     },
-    [searchIndex, search, sortBy, selectedPrinters],
+    [searchIndex, search, sortBy, selectedPrinters, matchMode],
   );
   const { listed, revisionUnspecified, total } = searchResult;
   // The one description of the current view, for both the address bar and Copy link. Defaults are left out.
@@ -87,9 +93,10 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
     const params = new URLSearchParams();
     if (search.trim()) params.set("q", search.trim());
     if (selectedPrinters.length) params.set("printers", selectedPrinters.join(","));
+    if (matchMode === "any") params.set("match", matchMode);
     if (sortBy !== "relevance") params.set("sort", sortBy);
     return params.toString();
-  }, [search, selectedPrinters, sortBy]);
+  }, [search, selectedPrinters, matchMode, sortBy]);
   // Paging fills the listed group first, then the unspecified group.
   const visibleListed = listed.slice(0, visibleCount);
   const visibleUnspecified = revisionUnspecified.slice(0, Math.max(0, visibleCount - listed.length));
@@ -142,6 +149,7 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
     pendingFocusIndexRef.current = null;
     setSearch("");
     setSelectedPrinters([]);
+    setMatchMode("all");
     setSortBy("relevance");
     setVisibleCount(PAGE_SIZE);
     searchInputRef.current?.focus();
@@ -159,6 +167,7 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
     editedRef.current.printers = true;
     pendingFocusIndexRef.current = null;
     setSelectedPrinters([]);
+    setMatchMode("all");
     setVisibleCount(PAGE_SIZE);
     printerChooserRef.current?.focus();
   };
@@ -166,9 +175,17 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
   const handleTogglePrinter = (printer: PrinterKey) => {
     editedRef.current.printers = true;
     pendingFocusIndexRef.current = null;
-    setSelectedPrinters((prev) =>
-      prev.includes(printer) ? prev.filter((item) => item !== printer) : [...prev, printer],
-    );
+    const next = selectedPrinters.includes(printer)
+      ? selectedPrinters.filter((item) => item !== printer)
+      : [...selectedPrinters, printer];
+    setSelectedPrinters(next);
+    if (next.length < 2) setMatchMode("all");
+    setVisibleCount(PAGE_SIZE);
+  };
+
+  const handleMatchModeChange = (mode: PrinterMode) => {
+    pendingFocusIndexRef.current = null;
+    setMatchMode(mode);
     setVisibleCount(PAGE_SIZE);
   };
 
@@ -257,6 +274,8 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
           activePrinters={selectedPrinters}
           onTogglePrinter={handleTogglePrinter}
           onAcceptPrinter={handleAcceptPrinter}
+          matchMode={matchMode}
+          onMatchModeChange={handleMatchModeChange}
           onClearFilters={clearFilters}
           sortBy={sortBy}
           onSortChange={handleSortChange}
@@ -279,6 +298,7 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
             revisionUnspecified={visibleUnspecified}
             search={search}
             activePrinterNames={selectedPrinters.map(printerDisplayName)}
+            matchMode={matchMode}
             onClearSearch={handleClearSearch}
             onRemovePrinters={handleRemovePrinters}
           />

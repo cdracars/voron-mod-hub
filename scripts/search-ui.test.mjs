@@ -704,3 +704,167 @@ test("a refused clipboard reports the failure and offers the link to copy by han
     assert.equal(await copyStatus(page).count(), 0);
   });
 });
+
+const matchControl = (page) => page.getByRole("radiogroup", { name: "Match selected printers" });
+const matchRadio = (page, name) => matchControl(page).getByRole("radio", { name, exact: true });
+const titles = (entries) => entries.map(({ title }) => title);
+const viewParams = (page) => [...new URL(page.url()).searchParams];
+
+test("All and Any are offered for two printers, and a copied Any link restores the union", async () => {
+  await withExportedSite(async (openTab) => {
+    const page = await openTab("?q=fan&sort=title", { viewport: { width: 390, height: 844 } });
+    await choosePrinters(page);
+    await box(page, "Voron V2.4r2").check();
+    assert.equal(await matchControl(page).count(), 0);
+    await box(page, "Voron Trident").check();
+    assert.equal(await matchRadio(page, "All").isChecked(), true);
+    await page.waitForURL((url) => url.searchParams.get("printers") === "rev_v2_4r2,trident");
+    assert.equal(new URL(page.url()).searchParams.has("match"), false);
+    await choosePrinters(page);
+    assert.ok(await onScreen(matchControl(page)));
+    assert.ok(await onScreen(page.locator("article h3").first()));
+    const all = await results(page);
+    const allFamily = await results(unspecified(page));
+
+    // What each printer lists alone is the independent source for the union.
+    const alone = await Promise.all(["rev_v2_4r2", "trident"].map(async (key) => {
+      const tab = await openTab(`?q=fan&sort=title&printers=${key}`);
+      const family = await results(unspecified(tab));
+      return { family, explicit: (await results(tab)).filter(({ title }) => !titles(family).includes(title)) };
+    }));
+    const explicit = new Set(alone.flatMap((view) => titles(view.explicit)));
+    const familyOnly = new Set(alone.flatMap((view) => titles(view.family)).filter((title) => !explicit.has(title)));
+
+    // The keyboard reaches Any from All, and focus stays on the control.
+    await matchRadio(page, "All").focus();
+    await page.keyboard.press("ArrowRight");
+    assert.equal(await matchRadio(page, "Any").isChecked(), true);
+    await page.waitForURL((url) => url.searchParams.get("match") === "any");
+    const focus = await activeFocus(page);
+    assert.deepEqual([focus.text, focus.visible, focus.outlined], ["Any", true, true]);
+
+    const any = await results(page);
+    const anyFamily = await results(unspecified(page));
+    const anyListed = any.slice(0, any.length - anyFamily.length);
+    assert.deepEqual(any.slice(anyListed.length), anyFamily);
+    assert.equal(new Set(titles(any)).size, any.length);
+    assert.deepEqual(titles(anyListed), titles(anyListed).toSorted((a, b) => a.localeCompare(b)));
+    assert.deepEqual(titles(anyFamily), titles(anyFamily).toSorted((a, b) => a.localeCompare(b)));
+    assert.deepEqual(new Set(titles(anyListed)), explicit);
+    assert.deepEqual(new Set(titles(anyFamily)), familyOnly);
+    // A Trident listing that names only the V2.4 family moves to the main group, with its labels unchanged.
+    const mixed = allFamily.find(({ labels }) => labels.some((label) => label.includes("Trident")));
+    assert.ok(mixed.labels.includes("V2.4") && !mixed.labels.includes("V2.4r2"), mixed.title);
+    assert.deepEqual(anyListed.find(({ title }) => title === mixed.title), mixed);
+    assert.ok(any.length > all.length);
+
+    const link = await copiedLink(page);
+    assert.deepEqual([...link.searchParams], [["q", "fan"], ["printers", "rev_v2_4r2,trident"], ["match", "any"], ["sort", "title"]]);
+    const recipient = await openTab(link.href);
+    assert.equal(await matchRadio(recipient, "Any").isChecked(), true);
+    assert.deepEqual(await results(recipient), any);
+    assert.deepEqual(viewParams(recipient), [...link.searchParams]);
+
+    await matchRadio(page, "All").check();
+    await page.waitForURL((url) => !url.searchParams.has("match"));
+    assert.deepEqual(await results(page), all);
+  });
+});
+
+test("Any ends when fewer than two printers remain, and the next pair starts at All", async () => {
+  await withExportedSite(async (openTab) => {
+    const page = await openTab("?printers=switchwire,trident&match=any");
+    const expectAll = async () => {
+      assert.equal(await matchRadio(page, "All").isChecked(), true);
+      await page.waitForURL((url) => !url.searchParams.has("match"));
+    };
+    const paging = page.getByRole("status").filter({ hasText: /matching mods/ });
+    assert.equal(await matchRadio(page, "Any").isChecked(), true);
+    await page.getByRole("button", { name: "Load more" }).click();
+    await page.waitForFunction(() => document.querySelectorAll("article").length > 24);
+    // A mode change starts the new result list from its first batch.
+    await matchRadio(page, "All").check();
+    assert.match(await paging.textContent(), /^Showing (\d|1\d|2[0-4]) of/);
+    await matchRadio(page, "Any").check();
+    assert.match(await paging.textContent(), /^Showing 24 of/);
+
+    // Removing a chip.
+    await page.getByRole("button", { name: "Remove Voron Trident filter" }).click();
+    await page.waitForURL((url) => url.searchParams.get("printers") === "switchwire" && !url.searchParams.has("match"));
+    assert.equal(await matchControl(page).count(), 0);
+    await choosePrinters(page);
+    await box(page, "Voron Trident").check();
+    await expectAll();
+
+    // Unchecking in the chooser.
+    await matchRadio(page, "Any").check();
+    await box(page, "Voron Trident").uncheck();
+    await box(page, "Voron Trident").check();
+    await expectAll();
+
+    // Resetting every filter.
+    await matchRadio(page, "Any").check();
+    await page.getByRole("button", { name: "Clear filters", exact: true }).click();
+    await page.waitForURL((url) => url.search === "");
+    await box(page, "Voron Switchwire").check();
+    await box(page, "Voron Trident").check();
+    await expectAll();
+
+    // Clearing a search keeps Any, and removing printers from a zero result ends it.
+    await matchRadio(page, "Any").check();
+    await page.getByRole("searchbox").fill("zzzzunfindablepart");
+    assert.match(await page.locator(".empty-state").textContent(), /Switchwire or Trident/);
+    await page.getByRole("button", { name: "Clear search", exact: true }).click();
+    assert.equal(await matchRadio(page, "Any").isChecked(), true);
+    await page.getByRole("searchbox").fill("zzzzunfindablepart");
+    await page.getByRole("button", { name: "Remove printer filters", exact: true }).click();
+    await box(page, "Voron Switchwire").check();
+    await box(page, "Voron Trident").check();
+    await page.getByRole("searchbox").fill("");
+    await expectAll();
+  });
+});
+
+test("links without a mode keep All, and a mode without two printers is dropped", async () => {
+  await withExportedSite(async (openTab) => {
+    const older = await openTab("?printers=rev_v2_4r2,trident");
+    assert.equal(await matchRadio(older, "All").isChecked(), true);
+    assert.equal(new URL(older.url()).searchParams.has("match"), false);
+
+    for (const query of ["?printers=trident&match=any", "?printers=trident,trident&match=any", "?match=any"]) {
+      const page = await openTab(query);
+      await page.waitForURL((url) => !url.searchParams.has("match"));
+      assert.equal(await matchControl(page).count(), 0, query);
+    }
+  });
+});
+
+test("a mode chosen before the router is ready survives, and an untouched shared mode restores", async () => {
+  await withExportedSite(async (openTab) => {
+    const pickTwo = async (page) => {
+      await waitUntilInteractive(page);
+      await box(page, "Voron Switchwire").check();
+      await box(page, "Voron Trident").check();
+    };
+
+    const chosen = await openTab("?q=fan", { holdRouter: true });
+    await pickTwo(chosen);
+    await matchRadio(chosen, "Any").check();
+    chosen.releaseRouter();
+    await chosen.waitForURL((url) => url.searchParams.get("match") === "any" && url.searchParams.get("q") === "fan");
+    assert.equal(await matchRadio(chosen, "Any").isChecked(), true);
+
+    // The visitor saw All selected beside their own printers, so the link's mode must not replace it.
+    const own = await openTab("?printers=v2_4,trident&match=any", { holdRouter: true });
+    await pickTwo(own);
+    own.releaseRouter();
+    await own.waitForURL((url) => url.searchParams.get("printers") === "switchwire,trident" && !url.searchParams.has("match"));
+    assert.equal(await matchRadio(own, "All").isChecked(), true);
+
+    const typed = await openTab("?printers=v2_4,trident&match=any", { holdScripts: true });
+    await typed.getByRole("searchbox").fill("skirt");
+    typed.releaseScripts();
+    await typed.waitForURL((url) => url.searchParams.get("q") === "skirt" && url.searchParams.get("match") === "any");
+    assert.equal(await matchRadio(typed, "Any").isChecked(), true);
+  });
+});

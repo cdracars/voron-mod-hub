@@ -1,4 +1,4 @@
-import { matchPrinter, type PrinterKey } from "./printers";
+import { matchPrinter, type PrinterKey, type PrinterMode } from "./printers";
 import type { Mod } from "./types";
 
 export type ModSort = "relevance" | "title" | "creator" | "recent";
@@ -121,11 +121,13 @@ export function searchModGroups(
   sort: ModSort = "relevance",
   printers: readonly PrinterKey[] = [],
   allowTypos = true,
+  mode: PrinterMode = "all",
 ): { listed: Mod[]; revisionUnspecified: Mod[] } {
   const phrase = normalize(query);
   const terms = [...new Set(words(phrase))];
   const ranked = index
-    .filter(({ mod }) => printers.every((printer) => matchPrinter(mod, printer)))
+    .filter(({ mod }) => !printers.length ||
+      printers[mode === "any" ? "some" : "every"]((printer) => matchPrinter(mod, printer)))
     .map((entry) => ({ entry, score: score(entry, phrase, terms, allowTypos) +
       (entry.mod.title.trim().toLowerCase() === query.trim().toLowerCase() ? 100 : 0) }))
     .filter((result) => result.score >= 0);
@@ -139,7 +141,10 @@ export function searchModGroups(
       return b.entry.date - a.entry.date || a.entry.order - b.entry.order;
     })
     .map(({ entry }) => entry.mod);
-  // Any selection resting on a family-only listing leaves the whole result unspecified.
-  const unspecified = (mod: Mod) => printers.some((printer) => matchPrinter(mod, printer) === "revisionUnspecified");
+  // In All, one selection resting on a family-only listing leaves the whole result unspecified.
+  // In Any, one explicit match is enough to place it in the listed group.
+  const unspecified = (mod: Mod) => mode === "any"
+    ? printers.length > 0 && !printers.some((printer) => matchPrinter(mod, printer) === "listed")
+    : printers.some((printer) => matchPrinter(mod, printer) === "revisionUnspecified");
   return { listed: sorted.filter((mod) => !unspecified(mod)), revisionUnspecified: sorted.filter(unspecified) };
 }

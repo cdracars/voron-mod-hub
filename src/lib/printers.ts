@@ -4,6 +4,8 @@ import type { Compatibility, Mod } from "./types";
 export type RevisionKey = "rev_v0_1" | "rev_v0_2" | "rev_v2_4r2";
 export type PrinterKey = keyof Compatibility | RevisionKey;
 export type PrinterMatch = "listed" | "revisionUnspecified";
+/** Whether a result must be listed for all selected printers, or for any of them. */
+export type PrinterMode = "all" | "any";
 
 // A listing that names a sibling revision is exact evidence, so its family label no longer counts.
 const revisions: Record<RevisionKey, { label: string; family: string; anyRevision: RegExp }> = {

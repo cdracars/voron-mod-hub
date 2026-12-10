@@ -8,7 +8,7 @@ Voron Mod Hub is a static Next.js experience for browsing the community-maintain
 - 📦 **Static export ready** – `npm run build:static` emits an `out/` folder that deploys directly to GitHub Pages.
 - 🚀 **Daily rebuilds** – a GitHub Actions workflow (push, schedule, manual) refreshes the data, commits it when necessary, builds, and deploys.
 - 🖼 **Automatic previews** – nightly builds try to grab the first image from each mod’s README so cards feel more visual without any manual curation.
-- ☀️ **Theme + permalinked filters** – visitors can toggle light/dark/system modes and share URLs (`?q=query&printers=v2_4`) that restore search/filter state automatically. Exact revisions have their own keys (`printers=rev_v2_4r2`) and list family-only matches under **Revision unspecified**; `v0_1` and `v0_2` links shared earlier still show explicit listings only.
+- ☀️ **Theme + permalinked filters** – visitors can toggle light/dark/system modes and share URLs (`?q=query&printers=v2_4`) that restore search/filter state automatically. Exact revisions have their own keys (`printers=rev_v2_4r2`) and list family-only matches under **Revision unspecified**. With two or more printers, **All** (the default) or **Any** chooses how they combine, and **Any** adds `match=any` to the link; `v0_1` and `v0_2` links shared earlier still show explicit listings only.
 
 ## Project Structure
 ```

@@ -114,3 +114,42 @@ test("part words, other revisions and ordinary numbers offer no filter", () => {
     "v2 fan", "24v fan", "mini-vt",
   ]) assert.deepEqual(suggested(query), [], query);
 });
+
+// One listing for each kind of evidence a V2.4r2 and Trident selection can meet.
+const mixedFleet: [title: string, labels: string][] = [
+  ["A both explicit", "V2.4r2, VT"], ["B Trident and V2.4 family", "V2.4, VT"], ["C V2.4 family", "V2.4"],
+  ["D Trident", "VT"], ["E revision", "V2.4r2"], ["F neither", "V0.2"], ["G sibling revision", "V2.4r1"],
+];
+
+test("All and Any follow the match matrix for a mixed Trident and V2.4r2 selection", () => {
+  const index = indexOf(mixedFleet);
+  const match = (mode?: "all" | "any") => {
+    const found = searchModGroups(index, "", "title", ["rev_v2_4r2", "trident"], false, mode);
+    return { listed: found.listed.map((mod) => mod.title), unspecified: found.revisionUnspecified.map((mod) => mod.title) };
+  };
+  const all = { listed: ["A both explicit"], unspecified: ["B Trident and V2.4 family"] };
+  assert.deepEqual(match(), all);
+  assert.deepEqual(match("all"), all);
+  // Each listing appears once, and an exact match to either selection is enough for the main group.
+  assert.deepEqual(match("any"), {
+    listed: ["A both explicit", "B Trident and V2.4 family", "D Trident", "E revision"],
+    unspecified: ["C V2.4 family"],
+  });
+});
+
+test("Any keeps family-only support for every selected revision unspecified, sorted within each group", () => {
+  const index = indexOf([
+    ["Alpha", "V0", "zed"], ["Bravo", "V2.4", "amy"], ["Charlie", "V0.2", "dana"], ["Delta", "V2.4r2", "bo"], ["Echo", "VT"],
+  ]);
+  const any = (sort: ModSort) => {
+    const found = searchModGroups(index, "", sort, ["rev_v0_2", "rev_v2_4r2"], true, "any");
+    return { listed: found.listed.map((mod) => mod.title), unspecified: found.revisionUnspecified.map((mod) => mod.title) };
+  };
+  assert.deepEqual(any("title"), { listed: ["Charlie", "Delta"], unspecified: ["Alpha", "Bravo"] });
+  assert.deepEqual(any("creator"), { listed: ["Delta", "Charlie"], unspecified: ["Bravo", "Alpha"] });
+});
+
+test("Any with no printer selected still lists the whole catalog", () => {
+  const index = indexOf(mixedFleet);
+  assert.equal(searchModGroups(index, "", "title", [], true, "any").listed.length, mixedFleet.length);
+});
