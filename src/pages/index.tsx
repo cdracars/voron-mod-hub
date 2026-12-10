@@ -7,6 +7,7 @@ import { useMemo, useState, useEffect, useRef, useCallback } from "react";
 import { useRouter } from "next/router";
 
 import type { Mod, ModsData } from "@/lib/types";
+import { buildModSearchIndex, searchMods } from "@/lib/modSearch";
 import { FilterPanel, type PrinterKey, type SortOption } from "@/components/FilterPanel";
 import { ModGrid } from "@/components/ModGrid";
 
@@ -15,15 +16,6 @@ interface HomeProps {
   lastUpdated: string;
 }
 
-const sorters: Record<SortOption, (a: Mod, b: Mod) => number> = {
-  title: (a, b) => a.title.localeCompare(b.title),
-  creator: (a, b) => a.creator.localeCompare(b.creator),
-  recent: (a, b) => {
-    const aTime = a.lastChanged ? new Date(a.lastChanged).getTime() : 0;
-    const bTime = b.lastChanged ? new Date(b.lastChanged).getTime() : 0;
-    return bTime - aTime;
-  },
-};
 const PAGE_SIZE = 24;
 const PRINTER_KEYS: PrinterKey[] = ["v0", "v0_1", "v1_8", "v2_4", "trident"];
 
@@ -32,7 +24,7 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
   const { isReady, pathname, replace } = router;
   const [search, setSearch] = useState("");
   const [selectedPrinters, setSelectedPrinters] = useState<PrinterKey[]>([]);
-  const [sortBy, setSortBy] = useState<SortOption>("recent");
+  const [sortBy, setSortBy] = useState<SortOption>("relevance");
   const [queryLoaded, setQueryLoaded] = useState(false);
   useEffect(() => {
     if (!isReady) return;
@@ -42,7 +34,7 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
     // One hydration pass synchronizes static HTML with external URL state.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setSearch(params.get("q") ?? "");
-    setSortBy(sort === "title" || sort === "creator" ? sort : "recent");
+    setSortBy(sort === "title" || sort === "creator" || sort === "recent" ? sort : "relevance");
     setSelectedPrinters((params.get("printers") ?? "").split(",")
       .filter((value): value is PrinterKey => PRINTER_KEYS.includes(value as PrinterKey)));
     setQueryLoaded(true);
@@ -51,23 +43,11 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
   const [showScrollTop, setShowScrollTop] = useState(false);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
   const lastQueryStringRef = useRef("");
-  const filteredMods = useMemo(() => {
-    const normalizedSearch = search.trim().toLowerCase();
-
-    const scoped = mods
-      .filter((mod) => {
-        if (!normalizedSearch) return true;
-        return [mod.title, mod.description, mod.creator]
-          .join(" ")
-          .toLowerCase()
-          .includes(normalizedSearch);
-      })
-      .filter((mod) =>
-        selectedPrinters.every((printer) => mod.compatibility[printer] === "✓"),
-      );
-
-    return scoped.sort(sorters[sortBy]);
-  }, [mods, search, selectedPrinters, sortBy]);
+  const searchIndex = useMemo(() => buildModSearchIndex(mods), [mods]);
+  const filteredMods = useMemo(
+    () => searchMods(searchIndex, search, sortBy, selectedPrinters),
+    [searchIndex, search, sortBy, selectedPrinters],
+  );
   const visibleMods = useMemo(
     () => filteredMods.slice(0, visibleCount),
     [filteredMods, visibleCount],
@@ -105,7 +85,7 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
   const clearFilters = () => {
     setSearch("");
     setSelectedPrinters([]);
-    setSortBy("recent");
+    setSortBy("relevance");
     setVisibleCount(PAGE_SIZE);
   };
 
@@ -141,7 +121,7 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
     const params = new URLSearchParams();
     if (search.trim()) params.set("q", search.trim());
     if (selectedPrinters.length) params.set("printers", selectedPrinters.join(","));
-    if (sortBy !== "recent") params.set("sort", sortBy);
+    if (sortBy !== "relevance") params.set("sort", sortBy);
     const queryString = params.toString();
     if (queryString === lastQueryStringRef.current) return;
     lastQueryStringRef.current = queryString;
