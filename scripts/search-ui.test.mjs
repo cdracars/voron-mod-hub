@@ -5,11 +5,16 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { chromium } from "playwright";
 
-test("exported search supports typing, filters, shared URLs, typo feedback and reset", async () => {
+test("exported search supports typing, filters, shared URLs, typo feedback and reset", { timeout: 60000 }, async () => {
   const root = path.resolve("out");
+  const html = await fs.readFile(path.join(root, "index.html"), "utf8");
+  const buildData = JSON.parse(html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/)[1]);
+  const basePath = (buildData.assetPrefix ?? "").replace(/\/$/, "");
   const server = http.createServer(async (request, response) => {
     const pathname = decodeURIComponent(new URL(request.url, "http://localhost").pathname);
-    const file = path.resolve(root, `.${pathname === "/" ? "/index.html" : pathname}`);
+    if (basePath && !pathname.startsWith(`${basePath}/`)) { response.writeHead(404).end(); return; }
+    const relativePath = pathname.slice(basePath.length);
+    const file = path.resolve(root, `.${relativePath === "/" ? "/index.html" : relativePath}`);
     if (!file.startsWith(root + path.sep)) { response.writeHead(403).end(); return; }
     try {
       const body = await fs.readFile(file);
@@ -23,10 +28,11 @@ test("exported search supports typing, filters, shared URLs, typo feedback and r
   try {
     browser = await chromium.launch({ headless: true });
     const page = await browser.newPage();
+    page.setDefaultTimeout(10000);
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
     const origin = `http://127.0.0.1:${server.address().port}`;
-    await page.goto(origin);
+    await page.goto(`${origin}${basePath}/`);
     await page.getByRole("searchbox").fill("horseshoe spool holder");
     await page.waitForFunction(() => document.querySelector("article h3")?.textContent === "HorseshoeSpoolHolder");
     await page.getByRole("searchbox").fill("spool hodler");

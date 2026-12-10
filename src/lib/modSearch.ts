@@ -17,10 +17,10 @@ const combiningMark = new RegExp("\\p{M}", "gu");
 
 function normalize(value: string) {
   return value.normalize("NFKD").replace(/([a-z])([A-Z][a-z])/g, "$1 $2").toLowerCase().replace(combiningMark, "")
-    .replace(/\b(?:voron\s*)?v([012])[._ -]([012468])\b/g, "v$1 $2")
-    .replace(/\bv([012])([012468])\b/g, "v$1 $2")
+    .replace(/_/g, " ")
     .replace(/\bvoron\s*([012])\b/g, "v$1")
-    .replace(/\b(?:0[._][12]|1[._][68]|2[._][124])\b/g, (match) => `v${match.replace(/[._]/, " ")}`)
+    .replace(/\b(?:voron\s*)?v([012])[. -]([012468])\b/g, "v$1$2")
+    .replace(/\b(?:0[._][12]|1[._][68]|2[._][124])\b/g, (match) => `v${match.replace(/[._]/, "")}`)
     .replace(/\bvsw\b/g, "switchwire").replace(/\bvt\b/g, "trident")
     .replace(/\bvoron\s+(?=v?\d|trident)/g, "")
     .replace(nonWord, " ").trim().split(" ")
@@ -73,7 +73,8 @@ export function buildModSearchIndex(mods: readonly Mod[]): IndexedMod[] {
       mod, title, creator, titleWords, order,
       allWords: [...new Set([...titleWords, ...words(creator), ...words(normalize(mod.description)),
         ...words(normalize(mod.repoPath ?? "")),
-        ...(mod.title.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []),
+        ...(mod.title.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [])
+          .map((word) => word.replace(/^voron([012])$/, "v$1")),
         ...Object.entries(mod.compatibility).filter(([, flag]) => flag === "\u2713")
           .flatMap(([printer]) => words(normalize(printer))),
       ])],
