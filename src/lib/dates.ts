@@ -6,5 +6,10 @@ const moment = new Intl.DateTimeFormat("en-US", {
   timeZone: "UTC", timeZoneName: "short",
 });
 
-export const formatDay = (iso: string) => day.format(new Date(iso));
-export const formatMoment = (iso: string) => moment.format(new Date(iso));
+function formatDate(iso: string, formatter: Intl.DateTimeFormat): string | undefined {
+  const date = new Date(iso);
+  return Number.isNaN(date.getTime()) ? undefined : formatter.format(date);
+}
+
+export const formatDay = (iso: string) => formatDate(iso, day);
+export const formatMoment = (iso: string) => formatDate(iso, moment);

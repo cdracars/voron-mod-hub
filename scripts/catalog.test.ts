@@ -4,6 +4,13 @@ import test from "node:test";
 import type { Mod, ModsData } from "../src/lib/types";
 import { parseCatalog, resolveCatalogSources, type UpstreamTreeEntry } from "./catalog";
 import { resolvePreviewImages, type ImageCache } from "./previews";
+import { formatDay, formatMoment } from "../src/lib/dates";
+
+test("malformed upstream dates are omitted without preventing a catalog render", () => {
+  assert.equal(formatDay("not a date"), undefined);
+  assert.equal(formatMoment(""), undefined);
+  assert.equal(formatDay("2024-01-08T16:38:25+00:00"), "Jan 8, 2024");
+});
 
 test("reads all pinned upstream sections and preserves compatibility evidence", () => {
   const current = parseCatalog(readFileSync("data/search/current-catalog.md", "utf8"), "printer_mods", "current");
