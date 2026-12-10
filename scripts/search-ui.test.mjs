@@ -18,7 +18,7 @@ async function withExportedSite(journey) {
     if (!file.startsWith(root + path.sep)) { response.writeHead(403).end(); return; }
     try {
       const body = await fs.readFile(file);
-      const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml" };
+      const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".jpg": "image/jpeg" };
       response.setHeader("Content-Type", types[path.extname(file)] ?? "application/octet-stream");
       response.end(body);
     } catch { response.writeHead(404).end(); }
@@ -29,10 +29,11 @@ async function withExportedSite(journey) {
     browser = await chromium.launch({ headless: true });
     const errors = [];
     // A new context per tab, so a shared link restores from its URL alone.
-    const openTab = async (query = "") => {
-      const context = await browser.newContext();
+    const openTab = async (query = "", { viewport, failImages = false } = {}) => {
+      const context = await browser.newContext(viewport ? { viewport } : {});
       // Remote preview images are not under test and can stall the load event.
       await context.route((url) => url.hostname !== "127.0.0.1", (route) => route.abort());
+      if (failImages) await context.route("**/mod-images/**", (route) => route.abort());
       const page = await context.newPage();
       page.setDefaultTimeout(10000);
       page.on("pageerror", (error) => errors.push(error.message));
@@ -64,10 +65,13 @@ test("exported search supports typing, filters, shared URLs, typo feedback and r
     await page.getByRole("searchbox").fill("spool hodler");
     await page.getByText(/Showing close spelling matches/).waitFor();
     await page.getByRole("button", { name: "Clear filters", exact: true }).click();
+    await choosePrinters(page);
     await page.getByRole("checkbox", { name: "Voron Switchwire", exact: true }).check();
     await page.waitForURL(/printers=switchwire/);
     const shared = page.url();
     await page.reload();
+    await page.getByRole("button", { name: "Remove Voron Switchwire filter" }).waitFor();
+    await choosePrinters(page);
     await page.getByRole("checkbox", { name: "Voron Switchwire", exact: true }).waitFor();
     await page.waitForFunction(() => document.querySelector('input[aria-label="Voron Switchwire"]').checked);
     const { mods } = JSON.parse(await fs.readFile("public/mods.json", "utf8"));
@@ -92,6 +96,7 @@ async function results(scope) {
     labels: await card.getByRole("list", { name: "Listed for" }).getByRole("listitem").allTextContents(),
   })));
 }
+const choosePrinters = (page) => page.getByRole("button", { name: "Choose printers" }).click();
 const box = (page, name) => page.getByRole("checkbox", { name, exact: true });
 const unspecified = (page) => page.getByRole("region", { name: "Revision unspecified" });
 const byTitle = (entries) => entries.map(({ title }) => title).toSorted((a, b) => a.localeCompare(b));
@@ -99,6 +104,7 @@ const byTitle = (entries) => entries.map(({ title }) => title).toSorted((a, b) =
 test("a revision selection groups source evidence and restores in a fresh tab", async () => {
   await withExportedSite(async (openTab) => {
     const page = await openTab();
+    await choosePrinters(page);
     await page.getByText(/All selected printers/).waitFor();
     await box(page, "Voron V2.4r2").check();
     await page.getByLabel("Sort by").selectOption("title");
@@ -117,6 +123,7 @@ test("a revision selection groups source evidence and restores in a fresh tab", 
 
     const recipient = await openTab(new URL(page.url()).search);
     await unspecified(recipient).waitFor();
+    await choosePrinters(recipient);
     assert.equal(await box(recipient, "Voron V2.4r2").isChecked(), true);
     assert.equal(await box(recipient, "Voron V2.4").isChecked(), false);
     assert.deepEqual(await results(recipient), all);
@@ -126,6 +133,7 @@ test("a revision selection groups source evidence and restores in a fresh tab", 
 test("an older shared revision key keeps its explicit-only scope and shows source aliases", async () => {
   await withExportedSite(async (openTab) => {
     const page = await openTab("?printers=v0_2");
+    await choosePrinters(page);
     const legacy = box(page, "Voron V0.2, explicit listings only");
     await legacy.waitFor();
     assert.equal(await legacy.isChecked(), true);
@@ -182,5 +190,113 @@ test("shows one primary source action for verified READMEs, folder fallbacks, an
     assert.deepEqual(await absentCard.getByRole("list", { name: "Listed for" }).getByRole("listitem").allTextContents(), ["V2.4"]);
     assert.equal((await sourceLinks(absentCard)).length, 0);
     await absentCard.getByText("Source unavailable").waitFor();
+  });
+});
+
+// Whether the whole element is on screen before any scrolling.
+const onScreen = (locator) => locator.evaluate((element) => {
+  const { top, bottom, height } = element.getBoundingClientRect();
+  return height > 0 && top >= 0 && bottom <= window.innerHeight;
+});
+
+test("a phone shows three mod titles with search, printer choice and sort before scrolling", async () => {
+  await withExportedSite(async (openTab) => {
+    const page = await openTab("", { viewport: { width: 390, height: 844 } });
+    const titles = await page.locator("article h3").all();
+    assert.equal((await Promise.all(titles.slice(0, 3).map(onScreen))).filter(Boolean).length, 3);
+    assert.ok(await onScreen(page.getByRole("searchbox")));
+    assert.ok(await onScreen(page.getByRole("button", { name: "Choose printers" })));
+    assert.ok(await onScreen(page.getByLabel("Sort by")));
+    assert.equal(await box(page, "Voron Trident").isVisible(), false);
+  });
+});
+
+test("the closed printer chooser keeps active printers as removable chips", async () => {
+  await withExportedSite(async (openTab) => {
+    const page = await openTab("?printers=switchwire,rev_v2_4r2");
+    const chip = page.getByRole("button", { name: "Remove Voron Switchwire filter" });
+    await chip.waitFor();
+    const chooser = page.getByRole("button", { name: "Choose printers" });
+    assert.equal(await chooser.getAttribute("aria-expanded"), "false");
+
+    await chooser.click();
+    assert.equal(await box(page, "Voron Switchwire").isChecked(), true);
+    await box(page, "Voron Switchwire").press("Escape");
+    assert.equal(await chooser.getAttribute("aria-expanded"), "false");
+    assert.equal(await chooser.evaluate((element) => element === document.activeElement), true);
+
+    await chip.click();
+    await page.waitForURL((url) => url.searchParams.get("printers") === "rev_v2_4r2");
+    assert.equal(await chip.count(), 0);
+    assert.equal(await chooser.evaluate((element) => element === document.activeElement), true);
+  });
+});
+
+// "CYD Screen Case" ships a local preview; "Fan Covers" by 3D_Black has none.
+test("previews show the whole part, and missing or failed previews leave a text-only row", async () => {
+  await withExportedSite(async (openTab) => {
+    const find = async (page, query, title) => {
+      await page.getByRole("searchbox").fill(query);
+      await page.waitForFunction((expected) => document.querySelector("article h3")?.textContent === expected, title);
+      return page.getByRole("article").first();
+    };
+
+    const page = await openTab();
+    const preview = (await find(page, "CYD screen case", "CYD Screen Case")).locator("img");
+    await preview.evaluate((image) => image.decode());
+    assert.equal(await preview.evaluate((image) => getComputedStyle(image).objectFit), "contain");
+    const missing = await find(page, "3D_Black Fan Covers", "Fan Covers");
+    assert.equal(await missing.locator("img").count(), 0);
+    assert.equal(await missing.getByText(/preview/i).count(), 0);
+
+    const offline = await openTab("?q=CYD+screen+case", { failImages: true });
+    await offline.waitForFunction(() => document.querySelector("article h3")?.textContent === "CYD Screen Case");
+    await offline.getByRole("article").first().locator("img").waitFor({ state: "detached" });
+    assert.equal(await offline.getByRole("article").first().getByText(/preview/i).count(), 0);
+  });
+});
+
+test("long unbroken names stay inside the page at phone, tablet and desktop widths", async () => {
+  await withExportedSite(async (openTab) => {
+    for (const width of [320, 390, 768, 1440]) {
+      const page = await openTab("?printers=v2_4,trident", { viewport: { width, height: 844 } });
+      await page.getByRole("button", { name: "Remove Voron Trident filter" }).waitFor();
+      await choosePrinters(page);
+      await page.getByRole("article").first().evaluate((card) => {
+        const long = "Unbroken".repeat(40);
+        for (const element of card.querySelectorAll("h3, p, li, p a")) element.textContent = long;
+      });
+      const overflow = await page.evaluate(() => {
+        const limit = document.documentElement.clientWidth;
+        return [...document.querySelectorAll("body *")]
+          .filter((element) => !element.closest(".sr-only") && element.getBoundingClientRect().right > limit + 0.5)
+          .map((element) => element.tagName + "." + element.className);
+      });
+      assert.deepEqual(overflow, [], `overflow at ${width}px`);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), true);
+    }
+  });
+});
+
+test("keyboard focus stays visible from the header to the first result", async () => {
+  await withExportedSite(async (openTab) => {
+    const page = await openTab("", { viewport: { width: 390, height: 844 } });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const reached = [];
+    // Header link, search, printer chooser, sort, creator and the first source action.
+    for (let step = 0; step < 8 && !reached.some((name) => name.startsWith("Open ")); step += 1) {
+      await page.keyboard.press("Tab");
+      const focused = await page.evaluate(() => {
+        const element = document.activeElement;
+        const style = getComputedStyle(element);
+        return {
+          name: element.getAttribute("aria-label") ?? element.labels?.[0]?.textContent ?? element.textContent,
+          outlined: style.outlineStyle !== "none" && parseFloat(style.outlineWidth) >= 2,
+        };
+      });
+      assert.ok(focused.outlined, `no visible focus on ${focused.name}`);
+      reached.push(focused.name.trim());
+    }
+    assert.ok(reached.some((name) => name.startsWith("Open ")), reached.join(" | "));
   });
 });

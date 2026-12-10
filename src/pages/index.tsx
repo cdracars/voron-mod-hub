@@ -80,7 +80,8 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
 
   const scrollToTop = () => {
     if (typeof window === "undefined") return;
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
   };
 
   const handleSortChange = (value: SortOption) => {
@@ -143,6 +144,10 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
     );
   }, [isReady, queryLoaded, pathname, replace, search, selectedPrinters, sortBy]);
 
+  const formattedUpdate = lastUpdated
+    ? new Date(lastUpdated).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })
+    : undefined;
+
   return (
     <>
       <Head>
@@ -174,111 +179,77 @@ export default function Home({ mods, lastUpdated }: HomeProps) {
         <meta name="twitter:image" content="https://cdracars.github.io/voron-mod-hub/social-preview.png" />
         <meta name="twitter:image:alt" content="Voron Mod Hub: search the community VoronUsers catalog and filter by printer family." />
       </Head>
-      <a
-        className="github-corner"
-        href="https://github.com/cdracars/voron-mod-hub"
-        target="_blank"
-        rel="noreferrer"
-        aria-label="View Voron Mod Hub source on GitHub"
-      >
-        <svg viewBox="0 0 250 250" aria-hidden="true">
-          <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z" />
-          <path className="octo-arm" d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" />
-          <path className="octo-body" d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.6 C171.4,40.6 176.1,42.5 178.8,56.2 C183.8,58.6 187.2,61.8 189.8,65.4 C203.1,64.1 206.7,69.9 206.7,69.9 C203.7,78.2 197.8,81.0 196.1,81.4 C196.4,87.8 194.4,93.4 189.8,98.1 C173.7,114.2 159.5,107.5 149.9,99.4 C150.1,101.8 149.3,104.9 146.9,108.1 L133.0,121.9 C131.9,123.0 133.3,126.8 133.4,126.8 Z" />
-        </svg>
-      </a>
-      <main className="min-h-screen bg-zinc-950 px-4 py-6 text-zinc-100 sm:px-8 sm:py-8">
-        <div className="mx-auto flex w-full max-w-screen-2xl flex-col gap-6">
-          <header className="catalog-header">
-            <Image src="favicon.svg" alt="" width={48} height={48} priority className="size-12 shrink-0" />
-            <div>
-              <p className="catalog-eyebrow">VORON MOD HUB</p>
-              <h1>Find a mod that fits your Voron.</h1>
-              <p className="catalog-intro">An unofficial, community-built index of the VoronUsers catalog.</p>
-            </div>
-          </header>
-
-          <FilterPanel
-            search={search}
-            onSearchChange={handleSearchChange}
-            activePrinters={selectedPrinters}
-            onTogglePrinter={handleTogglePrinter}
-            onClearFilters={clearFilters}
-            sortBy={sortBy}
-            onSortChange={handleSortChange}
-            totalMods={mods.length}
-            filteredMods={total}
-            lastUpdated={lastUpdated}
-          />
-
-          {searchResult.approximate ? (
-            <p role="status" className="text-sm text-amber-300">Showing close spelling matches for ?{search}?.</p>
-          ) : null}
-          <ModGrid mods={visibleListed} revisionUnspecified={visibleUnspecified} onClearFilters={clearFilters} />
-
-          <div className="flex flex-col items-center gap-4">
-            <p className="text-sm text-zinc-400">
-              Showing {shownCount} of {total} matching mods
-            </p>
-            {hasMore ? (
-              <>
-                <button
-                  type="button"
-                  onClick={loadMore}
-                  className="rounded-full bg-emerald-500 px-6 py-2 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300"
-                >
-                  Load more
-                </button>
-                <div ref={sentinelRef} className="h-1 w-full" aria-hidden />
-              </>
-            ) : (
-              <div className="h-1 w-full" aria-hidden />
-            )}
+      <header className="site-header">
+        <div className="site-header-inner">
+          <Image src="favicon.svg" alt="" width={40} height={40} priority />
+          <div>
+            <h1>Voron Mod Hub</h1>
+            <p>Unofficial index of the VoronUsers catalog</p>
           </div>
-          <section
-            aria-labelledby="catalog-notes-heading"
-            className="mx-auto w-full max-w-3xl border-t border-zinc-800 py-8 text-sm leading-6 text-zinc-400"
+          <a
+            href="https://github.com/cdracars/voron-mod-hub"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="View Voron Mod Hub source on GitHub"
           >
-            <h2
-              id="catalog-notes-heading"
-              className="mb-2 text-lg font-semibold text-zinc-100"
-            >
-              About the catalog and compatibility
-            </h2>
-            <p>
-              Mod listings come from the community-maintained VoronUsers catalog and are refreshed automatically. Use the
-              printer filters to narrow the list, then open a mod’s original page for its requirements, revisions, and
-              installation notes.
-            </p>
-            <p className="mt-3">
-              “Listed for” repeats the printer names in the source catalog. It is a browsing aid, not a fit guarantee for your exact printer build. Check the creator’s
-              notes and current source listing before printing or installing a mod. Voron Mod Hub is an independent project,
-              not an official Voron Design product.
-            </p>
-          </section>
+            <svg viewBox="0 0 16 16" width="24" height="24" fill="currentColor" aria-hidden="true">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
+            </svg>
+          </a>
         </div>
+      </header>
+      <main className="page">
+        <FilterPanel
+          search={search}
+          onSearchChange={handleSearchChange}
+          activePrinters={selectedPrinters}
+          onTogglePrinter={handleTogglePrinter}
+          onClearFilters={clearFilters}
+          sortBy={sortBy}
+          onSortChange={handleSortChange}
+          totalMods={mods.length}
+          filteredMods={total}
+        />
+
+        {searchResult.approximate ? (
+          <p role="status" className="close-matches">Showing close spelling matches for “{search}”.</p>
+        ) : null}
+        <h2 className="sr-only">Results</h2>
+        <ModGrid mods={visibleListed} revisionUnspecified={visibleUnspecified} onClearFilters={clearFilters} />
+
+        <div className="paging">
+          <p>
+            Showing {shownCount} of {total} matching mods
+          </p>
+          {hasMore ? (
+            <>
+              <button type="button" onClick={loadMore} className="button">
+                Load more
+              </button>
+              <div ref={sentinelRef} className="h-1 w-full" aria-hidden />
+            </>
+          ) : (
+            <div className="h-1 w-full" aria-hidden />
+          )}
+        </div>
+        <section aria-labelledby="catalog-notes-heading" className="catalog-notes">
+          <h2 id="catalog-notes-heading">About the catalog and compatibility</h2>
+          <p>
+            Mod listings come from the community-maintained VoronUsers catalog and are refreshed automatically. Use the
+            printer filters to narrow the list, then open a mod’s original page for its requirements, revisions, and
+            installation notes.
+          </p>
+          <p>
+            “Listed for” repeats the printer names in the source catalog. It is a browsing aid, not a fit guarantee for your exact printer build. Check the creator’s
+            notes and current source listing before printing or installing a mod. Voron Mod Hub is an independent project,
+            not an official Voron Design product.
+          </p>
+          {formattedUpdate ? <p>Catalog refreshed {formattedUpdate}</p> : null}
+        </section>
       </main>
       {showScrollTop ? (
-        <button
-          type="button"
-          onClick={scrollToTop}
-          aria-label="Scroll back to top"
-          className="fixed bottom-6 right-6 flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-emerald-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-        >
-          <svg
-            aria-hidden
-            viewBox="0 0 24 24"
-            className="h-5 w-5"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={2.2}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M5 12l7-7 7 7" />
-            <path d="M12 5v14" />
-          </svg>
-          Top
+        <button type="button" onClick={scrollToTop} aria-label="Scroll back to top" className="button scroll-top">
+          <span aria-hidden="true">↑</span> Top
         </button>
       ) : null}
     </>

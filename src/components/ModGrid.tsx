@@ -9,7 +9,7 @@ interface ModGridProps {
 
 function Results({ mods }: { mods: Mod[] }) {
   return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+    <div className="mod-list">
       {mods.map((mod) => (
         <ModCard key={mod.repoPath ?? mod.link} mod={mod} />
       ))}
@@ -20,12 +20,12 @@ function Results({ mods }: { mods: Mod[] }) {
 export function ModGrid({ mods, revisionUnspecified, onClearFilters }: ModGridProps) {
   if (mods.length === 0 && revisionUnspecified.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-zinc-700 bg-zinc-900 p-8 text-center text-zinc-300">
+      <div className="empty-state">
         <p>No mods match the current filters.</p>
         <button
           type="button"
           onClick={onClearFilters}
-          className="mt-4 min-h-11 rounded-full bg-emerald-500 px-4 py-2 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300"
+          className="button"
         >
           Clear filters and show all mods
         </button>
@@ -37,12 +37,10 @@ export function ModGrid({ mods, revisionUnspecified, onClearFilters }: ModGridPr
     <>
       {mods.length > 0 ? <Results mods={mods} /> : null}
       {revisionUnspecified.length > 0 ? (
-        <section aria-labelledby="revision-unspecified-heading" className="flex flex-col gap-4">
+        <section aria-labelledby="revision-unspecified-heading" className="unspecified">
           <div>
-            <h2 id="revision-unspecified-heading" className="text-lg font-semibold text-amber-300">
-              Revision unspecified
-            </h2>
-            <p className="text-sm text-zinc-400">
+            <h2 id="revision-unspecified-heading">Revision unspecified</h2>
+            <p>
               The source lists these for the printer family without naming an exact revision.
             </p>
           </div>
