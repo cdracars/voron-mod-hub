@@ -1,6 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#090b0a"/><circle cx="1020" cy="100" r="260" fill="#121a16"/><path d="M0 505h1200v125H0z" fill="#102018"/>
-  <g font-family="Arial,sans-serif"><text x="80" y="110" fill="#34d399" font-size="24" font-weight="700" letter-spacing="4">COMMUNITY VORON MOD CATALOG</text><text x="80" y="220" fill="#f0fdf4" font-size="82" font-weight="700">Voron Mod Hub</text><text x="80" y="287" fill="#a7b8ae" font-size="31">Search mods. Filter by printer family.</text>
-  <g transform="translate(775 230)" fill="none" stroke="#34d399" stroke-width="12" stroke-linejoin="round"><path d="M80 190V80l100-55 100 55v110l-100 55z"/><path d="M80 80l100 58 100-58M180 138v107" stroke="#a7b8ae"/><circle cx="290" cy="195" r="52" stroke="#f0fdf4"/><path d="m328 233 48 48" stroke="#f0fdf4"/></g>
-  <text x="80" y="566" fill="#f0fdf4" font-size="26" font-weight="700">Find community-made mods for your printer</text><text x="1110" y="566" fill="#34d399" font-size="20" text-anchor="end">VoronUsers catalog</text></g>
+  <rect width="1200" height="630" fill="#202321"/>
+  <image href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNzUiIGhlaWdodD0iNjQiIHZpZXdCb3g9IjAgMCAyNzUgNjQiPg0KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxMCIgZmlsbD0iIzIwMjMyMSIvPg0KICA8cGF0aCBkPSJNMjAgOEg1NlYyNkw0OCAzNFYxNkgyNEwxNiAyNFY0OEg0MEw1NiAzMlY0NEw0NCA1Nkg4VjIwWiIgZmlsbD0iI2Y3ZjdmMiIvPg0KICA8cGF0aCBkPSJNMzAgMjRINDBWMzRMMzIgNDJIMjRWMzBaIiBmaWxsPSIjZWY0MzM1Ii8+DQogIDx0ZXh0IHg9IjgwIiB5PSIyMCIgZmlsbD0iI2M2YzhjNiIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI3MDAiIGxldHRlci1zcGFjaW5nPSIyIj5WT1JPTjwvdGV4dD4NCiAgPHRleHQgeD0iNzgiIHk9IjUwIiBmaWxsPSIjZWY0MzM1IiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMSIgZm9udC13ZWlnaHQ9IjcwMCIgbGV0dGVyLXNwYWNpbmc9Ii0wLjgiPk1PRCBIVUI8L3RleHQ+DQo8L3N2Zz4NCg==" x="76" y="88" width="825" height="192"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="80" y="376" fill="#f7f7f2" font-size="44" font-weight="700">Find community-made mods for your printer.</text>
+    <text x="80" y="434" fill="#c6c8c6" font-size="28">Search the VoronUsers catalog by name, creator or printer.</text>
+    <text x="80" y="560" fill="#c6c8c6" font-size="22">An independent community project</text>
+  </g>
 </svg>
