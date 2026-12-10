@@ -56,8 +56,10 @@ test("exported search supports typing, filters, shared URLs, typo feedback and r
     await page.getByRole("checkbox", { name: "Voron Switchwire", exact: true }).waitFor();
     await page.waitForFunction(() => document.querySelector('input[aria-label="Voron Switchwire"]').checked);
     const { mods } = JSON.parse(await fs.readFile("public/mods.json", "utf8"));
-    for (const href of await page.locator("article a").filter({ hasText: "Open repository" }).evaluateAll((links) => links.map((link) => link.href))) {
-      assert.equal(mods.find((mod) => mod.link === href).compatibility.switchwire, "\u2713");
+    const primaryLinks = await page.locator("article a").filter({ hasText: /^Open (?:README|mod folder)/ }).evaluateAll((links) => links.map((link) => link.href));
+    assert.ok(primaryLinks.length > 0);
+    for (const href of primaryLinks) {
+      assert.equal(mods.find((mod) => mod.readmeUrl === href || mod.link === href).compatibility.switchwire, "\u2713");
     }
     assert.equal(page.url(), shared);
     await page.getByRole("searchbox").fill("zzzzunfindablepart");
@@ -123,5 +125,47 @@ test("an older shared revision key keeps its explicit-only scope and shows sourc
     await page.getByRole("searchbox").fill("CYD screen case");
     await page.waitForFunction(() => document.querySelector("article h3")?.textContent === "CYD Screen Case");
     assert.deepEqual((await results(page))[0].labels, ["VSW (Switchwire)"]);
+  });
+});
+
+test("shows one primary source action for verified READMEs, folder fallbacks, and unavailable sources", async () => {
+  await withExportedSite(async (openTab) => {
+    const page = await openTab();
+    const sourceLinks = (card) =>
+      card.locator('a[href*="github.com/VoronDesign/VoronUsers"]').evaluateAll((links) =>
+        links.map((link) => ({ text: link.textContent?.trim(), href: link.href })),
+      );
+
+    await page.getByRole("searchbox").fill("3mm Top Hat Panels Clips");
+    await page.waitForFunction(() => document.querySelector("article h3")?.textContent === "3mm Top Hat Panels Clips");
+    const clipsCard = page.getByRole("article").first();
+    const clipsPrimary = clipsCard.getByRole("link", { name: /Open README/ });
+    assert.equal(
+      await clipsPrimary.getAttribute("href"),
+      "https://github.com/VoronDesign/VoronUsers/blob/main/printer_mods/LoCoCNC/3mm_tophat_panel_parts/Readme.md",
+    );
+    assert.equal((await sourceLinks(clipsCard)).length, 1);
+    assert.equal(await clipsCard.getByRole("link", { name: "LoCoCNC", exact: true }).getAttribute("href"), "https://github.com/LoCoCNC");
+
+    await page.getByRole("searchbox").fill("3D_Black Fan Covers");
+    await page.waitForFunction(() => document.querySelector("article h3")?.textContent === "Fan Covers");
+    const folderCard = page.getByRole("article").first();
+    const folderPrimary = folderCard.getByRole("link", { name: /Open mod folder/ });
+    assert.equal(
+      await folderPrimary.getAttribute("href"),
+      "https://github.com/VoronDesign/VoronUsers/tree/main/legacy_printers/printer_mods/3D_Black/Fan_Covers",
+    );
+    assert.equal(await folderCard.getByRole("link", { name: /Open README/ }).count(), 0);
+    assert.equal((await sourceLinks(folderCard)).length, 1);
+    assert.equal(await folderCard.getByRole("link", { name: "3D_Black", exact: true }).getAttribute("href"), "https://github.com/3D_Black");
+    assert.deepEqual(await folderCard.getByRole("list", { name: "Listed for" }).getByRole("listitem").allTextContents(), ["V1.6", "V2.1", "V2.2"]);
+
+    await page.getByRole("searchbox").fill("edwardyeeks V2.4 Z Drive Motor Tensioner Mod");
+    await page.waitForFunction(() => document.querySelector("article h3")?.textContent === "V2.4 Z Drive Motor Tensioner Mod");
+    const absentCard = page.getByRole("article").first();
+    assert.equal(await absentCard.getByRole("link", { name: "edwardyeeks", exact: true }).getAttribute("href"), "https://github.com/edwardyeeks");
+    assert.deepEqual(await absentCard.getByRole("list", { name: "Listed for" }).getByRole("listitem").allTextContents(), ["V2.4"]);
+    assert.equal((await sourceLinks(absentCard)).length, 0);
+    await absentCard.getByText("Source unavailable").waitFor();
   });
 });

@@ -1,5 +1,5 @@
 {
-  "catalogSha256": "16d46e8d5fb380c52b41f2960b0d7f1b0f3906973abdb6a157e3e6dca8913f9d",
+  "catalogSha256": "d09e176cd520d895bf2a3702fc73e03f718d5ec2cd8ea0ccb2c86bbab8519e6c",
   "judgmentsSha256": "7df08f0355e5cae9382477ad57b3be77a6473269e50e4ff577ba6d1b86eade14",
   "scope": "100 manually authored known-item queries. Only the specifically named source mod is judged relevant. Precision@5 uses a fixed denominator of five, including unfilled slots.",
   "cases": 100,
